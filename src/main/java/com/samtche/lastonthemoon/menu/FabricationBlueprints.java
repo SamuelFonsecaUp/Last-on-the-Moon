@@ -130,8 +130,7 @@ public final class FabricationBlueprints {
             new Blueprint("titanium_block", Category.BUILDING,
                     () -> ModBlocks.TITANIUM_BLOCK.get().asItem(), 1,
                     List.of(
-                            new IngredientCost(ModItems.TITANIUM_INGOT, 4),
-                            new IngredientCost(ModItems.TITANIUM_IRON_ALLOY_INGOT, 4)
+                            new IngredientCost(ModItems.TITANIUM_IRON_ALLOY_INGOT, 8)
                     )),
             // Equipment blueprints (extensible for future Tier 2 suits & gadgets)
             new Blueprint("circuit_tier_1", Category.EQUIPMENT,

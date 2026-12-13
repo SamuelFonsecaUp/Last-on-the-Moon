@@ -121,7 +121,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RAW_SILICON.get());
                         output.accept(ModItems.LUNAR_DUST.get());
                         output.accept(ModItems.RAW_ILMENITE.get());
-                        output.accept(ModItems.TITANIUM_INGOT.get());
                         output.accept(ModItems.HELIUM3_CRYSTAL.get());
                         output.accept(ModItems.HELIUM3_DUST.get());
                         output.accept(ModItems.SCRAP_METAL.get());

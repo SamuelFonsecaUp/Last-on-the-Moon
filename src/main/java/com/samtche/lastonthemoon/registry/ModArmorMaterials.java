@@ -35,7 +35,7 @@ public final class ModArmorMaterials {
                     }),
                     10,
                     SoundEvents.ARMOR_EQUIP_IRON,
-                    () -> Ingredient.of(Items.IRON_INGOT, ModItems.TITANIUM_INGOT.get()),
+                    () -> Ingredient.of(Items.IRON_INGOT, ModItems.TITANIUM_IRON_ALLOY_INGOT.get()),
                     List.of(new ArmorMaterial.Layer(
                             ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "basic_eva")
                     )),

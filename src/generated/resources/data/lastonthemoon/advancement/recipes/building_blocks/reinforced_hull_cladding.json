@@ -7,11 +7,11 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_titanium_ingot": {
+    "has_titanium_iron_alloy_ingot": {
       "conditions": {
         "items": [
           {
-            "items": "lastonthemoon:titanium_ingot"
+            "items": "lastonthemoon:titanium_iron_alloy_ingot"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_titanium_ingot"
+      "has_titanium_iron_alloy_ingot"
     ]
   ],
   "rewards": {

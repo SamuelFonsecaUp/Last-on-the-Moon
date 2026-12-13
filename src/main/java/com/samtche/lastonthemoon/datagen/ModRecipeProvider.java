@@ -29,11 +29,6 @@ public class ModRecipeProvider extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         // --- Smelting & Blasting ---
-        oreSmelting(output, List.of(ModItems.RAW_ILMENITE.get(), ModBlocks.LUNAR_ILMENITE_ORE.get()),
-                RecipeCategory.MISC, ModItems.TITANIUM_INGOT.get(), 0.7F, 200, "titanium_ingot");
-        oreBlasting(output, List.of(ModItems.RAW_ILMENITE.get(), ModBlocks.LUNAR_ILMENITE_ORE.get()),
-                RecipeCategory.MISC, ModItems.TITANIUM_INGOT.get(), 0.7F, 100, "titanium_ingot");
-
         oreSmelting(output, List.of(ModBlocks.LUNAR_QUARTZ_ORE.get(), ModItems.RAW_LUNAR_QUARTZ.get()),
                 RecipeCategory.MISC, ModItems.LUNAR_QUARTZ_CRYSTAL.get(), 0.7F, 200, "lunar_quartz_crystal");
         oreBlasting(output, List.of(ModBlocks.LUNAR_QUARTZ_ORE.get(), ModItems.RAW_LUNAR_QUARTZ.get()),
@@ -44,9 +39,9 @@ public class ModRecipeProvider extends RecipeProvider {
         oreBlasting(output, List.of(ModBlocks.LUNAR_CARBON_ORE.get(), ModItems.RAW_LUNAR_CARBON.get()),
                 RecipeCategory.MISC, ModItems.REFINED_CARBON_INGOT.get(), 0.7F, 100, "refined_carbon_ingot");
 
-        oreSmelting(output, List.of(ModItems.RAW_ILMENITE.get()),
+        oreSmelting(output, List.of(ModItems.RAW_ILMENITE.get(), ModBlocks.LUNAR_ILMENITE_ORE.get()),
                 RecipeCategory.MISC, ModItems.TITANIUM_IRON_ALLOY_INGOT.get(), 0.8F, 200, "titanium_iron_alloy_ingot");
-        oreBlasting(output, List.of(ModItems.RAW_ILMENITE.get()),
+        oreBlasting(output, List.of(ModItems.RAW_ILMENITE.get(), ModBlocks.LUNAR_ILMENITE_ORE.get()),
                 RecipeCategory.MISC, ModItems.TITANIUM_IRON_ALLOY_INGOT.get(), 0.8F, 100, "titanium_iron_alloy_ingot");
 
         oreSmelting(output, List.of(ModItems.LUNAR_ICE_SHARD.get(), ModBlocks.LUNAR_ICE.get()),
@@ -107,14 +102,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TTT")
                 .pattern("TTT")
                 .pattern("TTT")
-                .define('T', ModItems.TITANIUM_INGOT.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.TITANIUM_INGOT.get(), 9)
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.TITANIUM_IRON_ALLOY_INGOT.get(), 9)
                 .requires(ModBlocks.TITANIUM_BLOCK.get())
                 .unlockedBy("has_titanium_block", has(ModBlocks.TITANIUM_BLOCK.get()))
-                .save(output, LunaDesolate.MODID + ":titanium_ingot_from_block");
+                .save(output, LunaDesolate.MODID + ":titanium_iron_alloy_ingot_from_block");
 
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LUNAR_REGOLITH.get())
                 .pattern("DD")
@@ -148,9 +143,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TPT")
                 .pattern("ITI")
                 .define('I', Items.IRON_INGOT)
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('P', ModBlocks.POLISHED_LUNAR_BASALT.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.LUNAR_PANEL.get())
@@ -170,7 +165,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("CGC")
                 .pattern("HSH")
                 .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('C', ModItems.LUNAR_QUARTZ_CRYSTAL.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
                 .define('H', ModBlocks.REINFORCED_HULL_CLADDING.get())
@@ -236,7 +231,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("SDS")
                 .define('S', ModItems.RAW_SILICON.get())
                 .define('D', ModItems.LUNAR_DUST.get())
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .unlockedBy("has_raw_silicon", has(ModItems.RAW_SILICON.get()))
                 .save(output);
 
@@ -246,47 +241,47 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TGS")
                 .pattern("ITI")
                 .define('I', Items.IRON_INGOT)
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
                 .define('S', ModItems.RAW_SILICON.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         // --- Tier 1 EVA Suit ---
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BASIC_EVA_HELMET.get())
                 .pattern("TTT")
                 .pattern("TGS")
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
                 .define('S', ModItems.RAW_SILICON.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BASIC_EVA_CHESTPLATE.get())
                 .pattern("T T")
                 .pattern("ISI")
                 .pattern("TIT")
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('I', Items.IRON_INGOT)
                 .define('S', ModItems.SCRAP_METAL.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BASIC_EVA_LEGGINGS.get())
                 .pattern("TTT")
                 .pattern("I I")
                 .pattern("T T")
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.BASIC_EVA_BOOTS.get())
                 .pattern("T T")
                 .pattern("I I")
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('I', Items.IRON_INGOT)
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         // --- Hard Sci-Fi Components, Machines & Generators ---
@@ -326,7 +321,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("ATA")
                 .define('C', ModItems.CIRCUIT_TIER_2.get())
                 .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('G', Items.GOLD_INGOT)
                 .unlockedBy("has_circuit_tier_2", has(ModItems.CIRCUIT_TIER_2.get()))
                 .save(output);
@@ -358,11 +353,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("BFB")
                 .pattern("ICI")
                 .define('I', Items.IRON_INGOT)
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('B', ModBlocks.LUNAR_BASALT_BRICKS.get())
                 .define('F', Items.BLAST_FURNACE)
                 .define('C', ModItems.SCRAP_METAL.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.OXYGEN_SEALER.get())
@@ -381,7 +376,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TCT")
                 .pattern("W W")
                 .pattern("TBT")
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('W', Items.COPPER_INGOT)
                 .define('B', ModBlocks.REINFORCED_HULL_CLADDING.get())
@@ -473,11 +468,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TGT")
                 .pattern("TST")
                 .pattern("TOT")
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
                 .define('S', ModItems.RAW_SILICON.get())
                 .define('O', ModItems.OXYGEN_TANK_BASIC.get())
-                .unlockedBy("has_titanium_ingot", has(ModItems.TITANIUM_INGOT.get()))
+                .unlockedBy("has_titanium_iron_alloy_ingot", has(ModItems.TITANIUM_IRON_ALLOY_INGOT.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.OXYGEN_TANK_TIER3.get())
@@ -521,7 +516,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TBT")
                 .define('S', ModItems.RAW_SILICON.get())
                 .define('I', Items.IRON_INGOT)
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('B', ModBlocks.LUNAR_ICE.get())
                 .unlockedBy("has_raw_silicon", has(ModItems.RAW_SILICON.get()))
                 .save(output);
@@ -531,7 +526,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TCT")
                 .define('S', ModItems.RAW_SILICON.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('C', ModItems.HELIUM3_CRYSTAL.get())
                 .unlockedBy("has_raw_silicon", has(ModItems.RAW_SILICON.get()))
                 .save(output);
@@ -540,7 +535,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("STS")
                 .pattern("IMI")
                 .define('S', ModItems.RAW_SILICON.get())
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('I', Items.IRON_INGOT)
                 .define('M', ModItems.SCRAP_METAL.get())
                 .unlockedBy("has_scrap_metal", has(ModItems.SCRAP_METAL.get()))
@@ -551,7 +546,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TCT")
                 .define('S', ModItems.RAW_SILICON.get())
                 .define('R', ModItems.CRIMSON_SHARD.get())
-                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('C', ModItems.SCRAP_METAL.get())
                 .unlockedBy("has_crimson_shard", has(ModItems.CRIMSON_SHARD.get()))
                 .save(output);

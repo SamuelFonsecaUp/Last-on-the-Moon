@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_raw_ilmenite": {
+    "has_lunar_ilmenite_ore": {
       "conditions": {
         "items": [
           {
-            "items": "lastonthemoon:raw_ilmenite"
+            "items": "lastonthemoon:lunar_ilmenite_ore"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "minecraft:titanium_ingot_from_blasting_raw_ilmenite"
+        "recipe": "minecraft:titanium_iron_alloy_ingot_from_blasting_lunar_ilmenite_ore"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_raw_ilmenite"
+      "has_lunar_ilmenite_ore"
     ]
   ],
   "rewards": {
     "recipes": [
-      "minecraft:titanium_ingot_from_blasting_raw_ilmenite"
+      "minecraft:titanium_iron_alloy_ingot_from_blasting_lunar_ilmenite_ore"
     ]
   }
 }

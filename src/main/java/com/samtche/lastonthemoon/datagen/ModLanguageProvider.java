@@ -132,7 +132,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.RAW_SILICON, "Silício Bruto");
             addItem(ModItems.LUNAR_DUST, "Poeira Lunar");
             addItem(ModItems.RAW_ILMENITE, "Ilmenita Bruta");
-            addItem(ModItems.TITANIUM_INGOT, "Barra de Titânio");
             addItem(ModItems.HELIUM3_CRYSTAL, "Cristal de Hélio-3");
             add("tooltip.lastonthemoon.helium3_crystal.desc", "Combustível de Fusão Lunar de Alta Pureza");
             add("tooltip.lastonthemoon.helium3_crystal.usage", "Utilizado em geradores de plasma, reatores nucleares e tecnologia quântica.");
@@ -276,7 +275,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.RAW_SILICON, "Raw Silicon");
             addItem(ModItems.LUNAR_DUST, "Lunar Dust");
             addItem(ModItems.RAW_ILMENITE, "Raw Ilmenite");
-            addItem(ModItems.TITANIUM_INGOT, "Titanium Ingot");
             addItem(ModItems.HELIUM3_CRYSTAL, "Helium-3 Crystal");
             add("tooltip.lastonthemoon.helium3_crystal.desc", "High-Purity Lunar Fusion Fuel");
             add("tooltip.lastonthemoon.helium3_crystal.usage", "Used in plasma generators, nuclear reactors, and quantum tech.");

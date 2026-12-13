@@ -88,7 +88,6 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_SILICON = ITEMS.registerSimpleItem("raw_silicon");
     public static final DeferredItem<Item> LUNAR_DUST = ITEMS.registerSimpleItem("lunar_dust");
     public static final DeferredItem<Item> RAW_ILMENITE = ITEMS.registerSimpleItem("raw_ilmenite");
-    public static final DeferredItem<Item> TITANIUM_INGOT = ITEMS.registerSimpleItem("titanium_ingot");
     public static final DeferredItem<Helium3CrystalItem> HELIUM3_CRYSTAL = ITEMS.register(
             "helium3_crystal",
             () -> new Helium3CrystalItem(new Item.Properties().rarity(Rarity.RARE))

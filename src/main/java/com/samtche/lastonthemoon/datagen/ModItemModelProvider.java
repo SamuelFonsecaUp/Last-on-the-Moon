@@ -44,7 +44,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.RAW_SILICON.get());
         basicItem(ModItems.LUNAR_DUST.get());
         basicItem(ModItems.RAW_ILMENITE.get());
-        basicItem(ModItems.TITANIUM_INGOT.get());
         basicItem(ModItems.HELIUM3_CRYSTAL.get());
         basicItem(ModItems.HELIUM3_DUST.get());
         basicItem(ModItems.SCRAP_METAL.get());

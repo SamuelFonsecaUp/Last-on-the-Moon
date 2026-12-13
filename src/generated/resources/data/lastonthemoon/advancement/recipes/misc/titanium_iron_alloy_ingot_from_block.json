@@ -3,7 +3,7 @@
   "criteria": {
     "has_the_recipe": {
       "conditions": {
-        "recipe": "lastonthemoon:titanium_ingot_from_block"
+        "recipe": "lastonthemoon:titanium_iron_alloy_ingot_from_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "lastonthemoon:titanium_ingot_from_block"
+      "lastonthemoon:titanium_iron_alloy_ingot_from_block"
     ]
   }
 }
