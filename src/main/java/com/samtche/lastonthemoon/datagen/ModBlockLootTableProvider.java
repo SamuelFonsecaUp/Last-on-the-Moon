@@ -72,6 +72,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         add(ModBlocks.LUNAR_LEAVES.get(), block -> createLeavesDrops(block, ModBlocks.LUNAR_MOSS.get(), NORMAL_LEAVES_SAPLING_CHANCES));
         dropSelf(ModBlocks.LUNAR_MOSS.get());
         dropSelf(ModBlocks.OXYGEN_FERN.get());
+        dropSelf(ModBlocks.SPORE_LANTERN_MUSHROOM.get());
         dropSelf(ModBlocks.SELENITE_SOIL.get());
         dropSelf(ModBlocks.GEOTHERMAL_VENT.get());
 

@@ -381,6 +381,17 @@ public final class ModBlocks {
                     .lightLevel(state -> 6)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
     );
+
+    public static final DeferredBlock<Block> SPORE_LANTERN_MUSHROOM = registerBlock(
+            "spore_lantern_mushroom",
+            () -> new com.samtche.lastonthemoon.block.SporeLanternMushroomBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .noOcclusion()
+                    .instabreak()
+                    .sound(SoundType.SHROOMLIGHT)
+                    .lightLevel(state -> 14)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    );
     public static final DeferredBlock<Block> SELENITE_SOIL = registerBlock(
             "selenite_soil",
             () -> new Block(BlockBehaviour.Properties.of()

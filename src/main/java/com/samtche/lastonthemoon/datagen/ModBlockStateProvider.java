@@ -133,6 +133,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         itemModels().withExistingParent("oxygen_fern", mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/oxygen_fern"));
 
+        ModelFile sporeLanternModel = models().getExistingFile(modLoc("block/spore_lantern_mushroom"));
+        simpleBlockWithItem(ModBlocks.SPORE_LANTERN_MUSHROOM.get(), sporeLanternModel);
+
         ModelFile airlockParticleModel = models().getBuilder("block/spaceship_airlock_door")
                 .texture("particle", modLoc("block/spaceship_airlock_door"));
         getVariantBuilder(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())

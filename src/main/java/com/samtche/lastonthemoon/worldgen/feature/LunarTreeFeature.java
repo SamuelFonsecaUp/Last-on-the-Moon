@@ -58,17 +58,23 @@ public class LunarTreeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        // Spread bioluminescent lunar moss patch and oxygen ferns on the cave floor around the tree
+        // Spread bioluminescent lunar moss patch, oxygen ferns, and spore lantern mushrooms on the cave floor around the tree
         BlockState moss = ModBlocks.LUNAR_MOSS.get().defaultBlockState();
         BlockState fern = ModBlocks.OXYGEN_FERN.get().defaultBlockState();
+        BlockState lanternMushroom = ModBlocks.SPORE_LANTERN_MUSHROOM.get().defaultBlockState();
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
                 if (dx * dx + dz * dz <= 10 && random.nextFloat() < 0.78F) {
                     BlockPos ground = floorPos.offset(dx, -1, dz);
                     if (!level.isEmptyBlock(ground) && level.isEmptyBlock(ground.above())) {
                         level.setBlock(ground, moss, 2);
-                        if ((dx != 0 || dz != 0) && random.nextFloat() < 0.25F) {
-                            level.setBlock(ground.above(), fern, 2);
+                        if (dx != 0 || dz != 0) {
+                            float plantRoll = random.nextFloat();
+                            if (plantRoll < 0.22F) {
+                                level.setBlock(ground.above(), fern, 2);
+                            } else if (plantRoll < 0.34F) {
+                                level.setBlock(ground.above(), lanternMushroom, 2);
+                            }
                         }
                     }
                 }
