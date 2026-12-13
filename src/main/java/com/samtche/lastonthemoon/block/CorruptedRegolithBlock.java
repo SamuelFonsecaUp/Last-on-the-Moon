@@ -1,5 +1,6 @@
 package com.samtche.lastonthemoon.block;
 
+import com.samtche.lastonthemoon.config.ModCommonConfig;
 import com.samtche.lastonthemoon.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -30,7 +31,7 @@ public class CorruptedRegolithBlock extends Block {
         }
 
         // Controlled slow spread to exposed lunar_regolith within 3x5x3
-        if (random.nextInt(3) != 0) {
+        if (!ModCommonConfig.enableCrimsonSpread() || random.nextInt(3) != 0) {
             return;
         }
         for (int i = 0; i < 4; i++) {

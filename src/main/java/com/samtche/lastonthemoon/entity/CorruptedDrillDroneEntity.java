@@ -245,13 +245,39 @@ public class CorruptedDrillDroneEntity extends Monster implements FlyingAnimal, 
     }
 
     private void drainOxygenBurst(Player player, int amount) {
+        int remaining = amount;
+
+        // B-36: Drain from the equipped EVA suit's active oxygen tank slot first
+        ItemStack chest = player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST);
+        if (!chest.isEmpty() && chest.getItem() instanceof com.samtche.lastonthemoon.item.BasicEvaChestplateItem) {
+            ItemStack suitTank = com.samtche.lastonthemoon.item.BasicEvaChestplateItem.getSlotStack(
+                    chest, com.samtche.lastonthemoon.item.BasicEvaChestplateItem.SLOT_OXYGEN);
+            if (!suitTank.isEmpty() && suitTank.getItem() instanceof OxygenTankItem tank && !tank.isInfinite()) {
+                int current = tank.getOxygen(suitTank);
+                if (current > 0) {
+                    int drained = Math.min(current, remaining);
+                    tank.setOxygen(suitTank, current - drained);
+                    com.samtche.lastonthemoon.item.BasicEvaChestplateItem.setSlotStack(
+                            chest, com.samtche.lastonthemoon.item.BasicEvaChestplateItem.SLOT_OXYGEN, suitTank);
+                    remaining -= drained;
+                }
+            }
+        }
+
+        if (remaining <= 0) {
+            return;
+        }
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack stack = player.getInventory().getItem(i);
-            if (stack.getItem() instanceof OxygenTankItem tank) {
+            if (stack.getItem() instanceof OxygenTankItem tank && !tank.isInfinite()) {
                 int current = tank.getOxygen(stack);
                 if (current > 0) {
-                    tank.setOxygen(stack, Math.max(0, current - amount));
-                    break;
+                    int drained = Math.min(current, remaining);
+                    tank.setOxygen(stack, current - drained);
+                    remaining -= drained;
+                    if (remaining <= 0) {
+                        break;
+                    }
                 }
             }
         }

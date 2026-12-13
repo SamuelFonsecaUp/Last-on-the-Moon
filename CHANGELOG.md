@@ -5,6 +5,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- `AtmosphereManager` centralizado por dimensão e configuração `maxSealedRoomVolume` (1500 por padrão, B-05, B-24).
+- `LifeSupportService` com lógica pura de consumo de oxigênio, hipotermia e exposição à corrupção, coberto por testes unitários (`LifeSupportServiceTest`).
 - Configs `COMMON` (`ModCommonConfig`) e `SERVER` (`ModServerConfig`) com todos os números de balanceamento atuais como padrão (oxigênio máximo, gravidade lunar, taxas de geração de FE e intervalo de sync, B-27).
 - `ModTags` (`corruption_sources`, `blue_energy_sources`, `oxygen_tanks`, `corrupted_items`, `corrupted_mobs`, `vacuum`) e geração via datagen (`ModBlockTagProvider`, `ModItemTagProvider`, `ModEntityTypeTagProvider`, B-26).
 - Receitas novas (B-02, decisão D8): estufa hidropônica com musgo lunar no lugar da terra (a receita com terra continua) e 8 regolito lunar + 1 cristal carmesim → 8 regolito lunar corrompido. Com elas, todo item do mod pode ser obtido em sobrevivência. Impacto na economia: a estufa passa a ser craftável na Lua; o regolito corrompido é decorativo e perigoso (contato com corrupção).
@@ -17,6 +19,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 - Base de conhecimento (`docs/conhecimento/`), guia de reestruturação (`docs/agentes/`) e `AGENTS.md`.
 
 ### Fixed
+- `CorruptedDrillDroneEntity` agora drena oxigênio primeiro do tanque ativo equipado no slot do traje EVA antes de checar tanques soltos no inventário (B-36).
+- Espalhamento de `corrupted_regolith` respeita `ModCommonConfig.enableCrimsonSpread` (B-20).
 - Mundos com costelas fossilizadas ou com o item do cluster cristalino carmesim (removidos no upstream `05ef2ae`) não perdem nada ao abrir: as costelas viram blocos de osso com o mesmo eixo (os arcos continuam de pé) e os clusters em inventário viram cristais carmesim, o mesmo que o bloco dropa agora (B-61). Impacto na economia: nenhum; o bloco de osso não tem efeito de corrupção, como a costela.
 - Dá para começar a sobrevivência na Lua (B-58, decisão D21): 4 troncos lunares fazem uma bancada de trabalho (cabe no inventário), 1 tronco lunar dá 4 gravetos, o pedregulho lunar serve para a fornalha e para ferramentas de pedra vanilla, e o baú inicial da nave traz uma picareta de pedra (também em naves vindas de um NBT exportado antes). Antes não havia como fazer bancada, fornalha nem picareta, o que travava 71 dos 103 itens do mod. Impacto na economia: só destrava o começo do jogo; as receitas do mod não mudam.
 - Sincelos que estavam em inventários de mundos salvos entre o `eb0f5bc` e o `df5c7ac` (quando o sincelo ainda tinha item) viram estilhaços de gelo em vez de sumir (alias `icicle` → `lunar_ice_shard`, B-59). Impacto na economia: nenhum; é o mesmo item que o bloco dropa hoje.

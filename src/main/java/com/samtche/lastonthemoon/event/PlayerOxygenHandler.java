@@ -10,6 +10,7 @@ import com.samtche.lastonthemoon.registry.ModAttachments;
 import com.samtche.lastonthemoon.registry.ModBlocks;
 import com.samtche.lastonthemoon.registry.ModItems;
 import com.samtche.lastonthemoon.registry.ModTags;
+import com.samtche.lastonthemoon.world.atmosphere.LifeSupportService;
 import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -135,16 +136,10 @@ public final class PlayerOxygenHandler {
             }
         }
         int hypo = player.getData(ModAttachments.HYPOTHERMIA_TICKS);
-        if (heated) {
-            if (hypo > 0) {
-                setIfChanged(player, ModAttachments.HYPOTHERMIA_TICKS, Math.max(0, hypo - 2));
-            }
-        } else {
-            int nextHypo = Math.min(200, hypo + 1);
-            setIfChanged(player, ModAttachments.HYPOTHERMIA_TICKS, nextHypo);
-            if (nextHypo >= 160 && player.tickCount % 40 == 0) {
-                player.hurt(player.damageSources().freeze(), 1.0F);
-            }
+        int nextHypo = LifeSupportService.computeNextHypothermia(hypo, heated, false);
+        setIfChanged(player, ModAttachments.HYPOTHERMIA_TICKS, nextHypo);
+        if (!heated && nextHypo >= 160 && player.tickCount % 40 == 0) {
+            player.hurt(player.damageSources().freeze(), 1.0F);
         }
 
         // Abrasive Electrostatic Regolith Dust accumulation
@@ -158,19 +153,13 @@ public final class PlayerOxygenHandler {
         }
 
         // Calculate O2 drain
-        int drain = (player.isSprinting() || player.swinging || !player.onGround()) ? 2 : 1;
-        if (interference > 0) {
-            drain += 1;
-        }
-        if (dust >= 400 && player.tickCount % 10 == 0) {
-            drain += 1;
-        }
-        if (wearingSuit && BasicEvaChestplateItem.hasModule(chest, ModItems.REBREATHER_MODULE.get())) {
-            // 20% reduction
-            if (player.tickCount % 5 == 0) {
-                drain = Math.max(0, drain - 1);
-            }
-        }
+        int drain = LifeSupportService.computeOxygenDrainPerTick(
+                player.isSprinting() || player.swinging || !player.onGround(),
+                interference > 0,
+                dust,
+                player.tickCount,
+                wearingSuit && BasicEvaChestplateItem.hasModule(chest, ModItems.REBREATHER_MODULE.get())
+        );
 
         if (drain > 0) {
             int remainingDrain = drain;
@@ -375,10 +364,7 @@ public final class PlayerOxygenHandler {
                 }
             }
 
-            if (delta == 0 || pressurized) {
-                delta = pressurized ? -18 : -6;
-            }
-            int next = Math.max(0, Math.min(1000, corruption + delta));
+            int next = LifeSupportService.computeNextCorruption(corruption, delta, pressurized);
             if (next != corruption) {
                 player.setData(ModAttachments.PLAYER_CORRUPTION, next);
                 corruption = next;

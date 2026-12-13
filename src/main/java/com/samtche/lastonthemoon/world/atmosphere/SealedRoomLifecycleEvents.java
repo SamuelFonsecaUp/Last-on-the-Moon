@@ -1,7 +1,6 @@
 package com.samtche.lastonthemoon.world.atmosphere;
 
 import com.samtche.lastonthemoon.LunaDesolate;
-import com.samtche.lastonthemoon.block.entity.OxygenSealerBlockEntity;
 import net.minecraft.server.level.ServerLevel;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -21,12 +20,12 @@ public final class SealedRoomLifecycleEvents {
     @SubscribeEvent
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) {
-            OxygenSealerBlockEntity.clearRooms(level.dimension());
+            AtmosphereManager.clearRooms(level.dimension());
         }
     }
 
     @SubscribeEvent
     public static void onServerStopped(ServerStoppedEvent event) {
-        OxygenSealerBlockEntity.clearAllRooms();
+        AtmosphereManager.clearAllRooms();
     }
 }

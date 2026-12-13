@@ -11,6 +11,7 @@ public final class ModServerConfig {
 
     public static final ModConfigSpec.IntValue MAX_LUNG_OXYGEN;
     public static final ModConfigSpec.IntValue PLAYER_ATTACHMENT_SYNC_INTERVAL;
+    public static final ModConfigSpec.IntValue MAX_SEALED_ROOM_VOLUME;
 
     public static final ModConfigSpec.DoubleValue LUNAR_GRAVITY_DELTA;
     public static final ModConfigSpec.DoubleValue LUNAR_SAFE_FALL_BONUS;
@@ -31,6 +32,9 @@ public final class ModServerConfig {
         PLAYER_ATTACHMENT_SYNC_INTERVAL = builder
                 .comment("Minimum tick interval between routine oxygen/temperature attachment syncs. Default: 5.")
                 .defineInRange("playerAttachmentSyncInterval", 5, 1, 40);
+        MAX_SEALED_ROOM_VOLUME = builder
+                .comment("Maximum air block volume an Oxygen Sealer can pressurize. Default: 1500.")
+                .defineInRange("maxSealedRoomVolume", 1500, 64, 16384);
         builder.pop();
 
         builder.push("gravity");
@@ -69,6 +73,10 @@ public final class ModServerConfig {
 
     public static int attachmentSyncInterval() {
         return SPEC.isLoaded() ? PLAYER_ATTACHMENT_SYNC_INTERVAL.get() : 5;
+    }
+
+    public static int maxSealedRoomVolume() {
+        return SPEC.isLoaded() ? MAX_SEALED_ROOM_VOLUME.get() : 1500;
     }
 
     public static double lunarGravityDelta() {
