@@ -4,11 +4,11 @@
 | :--- | :--- |
 | Fase atual | **Fase 0 — Fundação e rede de segurança** (quase pronta; falta o que depende do jogo aberto e do GitHub) |
 | Branch | `overhaul/fase-00-fundacao` (rebaseada sobre `573df6a`) |
-| Baseline de comportamento | `a287531` — vivo em `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, congelado em `docs/baseline/behavior-a287531.md` |
+| Baseline de comportamento | `573df6a` — vivo em `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, congelado em `docs/baseline/behavior-573df6a.md` |
 | Acesso | `gh` autenticado como `ppedrolacerda`, colaboradora com escrita no repositório desde 13/12/2026. |
 
 ## Fase 0 — feito
-- [x] Base de conhecimento commitada e atualizada para o upstream `a287531` (B-51…B-55 novos; B-14 resolvido no upstream; B-40 fechado como não-bug).
+- [x] Base de conhecimento commitada e atualizada para o upstream `573df6a` (B-51…B-56 novos; B-14 resolvido no upstream; B-40 fechado como não-bug).
 - [x] `./gradlew build` e `./gradlew runData` verdes; `runData` sem diff (com e sem `companion_mods`).
 - [x] B-01: `gradlew` executável, `.gitattributes`, workflow com testes JUnit, GameTests, checagem de `src/generated` e jar.
 - [x] Flag `companion_mods` (B-38, parte).
@@ -16,14 +16,14 @@
 - [x] GameTests em `src/gametest` (fora do jar): selador, vazamento, eletrolisador, 10 máquinas.
 - [x] Verificações §6: compila; barramentos detectados automaticamente (conferido no log do servidor); `AttachmentType#sync` = 1 pacote por `setData` (confirma B-17); servidor dedicado sobe sem classe de cliente (B-37, via GameTest server).
 - [x] `bus = Bus.GAME` depreciado removido (sem mudança de registro).
-- [x] `CHANGELOG.md`, `CONTRIBUTING.md`, `.editorconfig`, `docs/baseline/behavior-a287531.md`, roteiro `docs/baseline/save-check.md`.
+- [x] `CHANGELOG.md`, `CONTRIBUTING.md`, `.editorconfig`, `docs/baseline/behavior-573df6a.md`, roteiro `docs/baseline/save-check.md`.
+- [x] `icicle` do upstream `eb0f5bc` documentado (`SISTEMAS_E_NUMEROS.md` §1.5, §5, §8, §9; 61 blocos, 13 block entities) e baseline congelada de novo no `573df6a`. Custo do ticker registrado como B-56.
 
 ## Fase 0 — falta
 - [ ] Criar o mundo baseline seguindo `docs/baseline/save-check.md` (precisa do `runClient`).
 - [ ] Smoke test no `runClient` (HUD, céu, telas, `ClientEvents` misto mod/game bus).
 - [ ] Atualizar `.agent/rules/workflow.md` e `ROADMAP.md` para não contradizerem o guia (precisa de aprovação, guia §2.7).
 - [ ] CI verde no GitHub no PR da Fase 0 e merge (com aprovação do usuário).
-- [ ] Documentar em `SISTEMAS_E_NUMEROS.md` o `icicle` (`IcicleBlock`, `IcicleBlockEntity`: queda, dano, geração no `lunar_tree`) vindo do upstream `eb0f5bc`; atualizar contagens (61 blocos, 13 block entities) e congelar de novo `docs/baseline/behavior-*.md` antes do merge.
 
 ## Próxima fase (Fase 1 — correções P0)
 B-51 (aliases dos 3 IDs removidos), B-02 (fontes conforme D8; teste de alcançabilidade no CI), B-03 (menu do traje), B-04 (hidropônico), B-05 mínimo.
