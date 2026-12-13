@@ -63,6 +63,26 @@ public final class ModItems {
     public static final DeferredItem<Item> DISTILLED_WATER_CELL = ITEMS.registerSimpleItem("distilled_water_cell");
     public static final DeferredItem<Item> COSMIC_WAFER = ITEMS.registerSimpleItem("cosmic_wafer");
     public static final DeferredItem<Item> CIRCUIT_BOARD_T1 = ITEMS.registerSimpleItem("circuit_board_t1");
+    public static final DeferredItem<com.samtche.lastonthemoon.item.CircuitItem> CIRCUIT_TIER_1 = ITEMS.register(
+            "circuit_tier_1",
+            () -> new com.samtche.lastonthemoon.item.CircuitItem(1, new Item.Properties().rarity(Rarity.COMMON))
+    );
+    public static final DeferredItem<com.samtche.lastonthemoon.item.CircuitItem> CIRCUIT_TIER_2 = ITEMS.register(
+            "circuit_tier_2",
+            () -> new com.samtche.lastonthemoon.item.CircuitItem(2, new Item.Properties().rarity(Rarity.COMMON))
+    );
+    public static final DeferredItem<com.samtche.lastonthemoon.item.CircuitItem> CIRCUIT_TIER_3 = ITEMS.register(
+            "circuit_tier_3",
+            () -> new com.samtche.lastonthemoon.item.CircuitItem(3, new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+    public static final DeferredItem<com.samtche.lastonthemoon.item.CircuitItem> CIRCUIT_TIER_4 = ITEMS.register(
+            "circuit_tier_4",
+            () -> new com.samtche.lastonthemoon.item.CircuitItem(4, new Item.Properties().rarity(Rarity.RARE))
+    );
+    public static final DeferredItem<com.samtche.lastonthemoon.item.CircuitItem> CIRCUIT_TIER_5 = ITEMS.register(
+            "circuit_tier_5",
+            () -> new com.samtche.lastonthemoon.item.CircuitItem(5, new Item.Properties().rarity(Rarity.EPIC))
+    );
     public static final DeferredItem<Item> HYDROGEN_CELL = ITEMS.registerSimpleItem("hydrogen_cell");
     public static final DeferredItem<Item> HELIUM_3_CELL = ITEMS.registerSimpleItem("helium_3_cell");
 

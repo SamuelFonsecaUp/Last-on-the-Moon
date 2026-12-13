@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:circuit_tier_4"
+    },
+    "E": {
+      "item": "lastonthemoon:helium3_dust"
+    },
+    "H": {
+      "item": "lastonthemoon:crimson_shard"
+    },
+    "R": {
+      "item": "lastonthemoon:refined_carbon_ingot"
+    }
+  },
+  "pattern": [
+    "EHE",
+    "RCR",
+    "EHE"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:circuit_tier_5"
+  }
+}

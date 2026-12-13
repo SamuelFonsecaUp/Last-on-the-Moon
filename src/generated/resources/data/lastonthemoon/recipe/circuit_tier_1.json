@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "lastonthemoon:scrap_metal"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    }
+  },
+  "pattern": [
+    "MSM",
+    "RIR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:circuit_tier_1"
+  }
+}

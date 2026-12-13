@@ -298,6 +298,60 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_silicon_ingot", has(ModItems.SILICON_INGOT.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_TIER_1.get())
+                .pattern("MSM")
+                .pattern("RIR")
+                .define('S', ModItems.SILICON_INGOT.get())
+                .define('M', ModItems.SCRAP_METAL.get())
+                .define('R', Items.REDSTONE)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy("has_silicon_ingot", has(ModItems.SILICON_INGOT.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_TIER_2.get())
+                .pattern("GWG")
+                .pattern("ICI")
+                .pattern("GWG")
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
+                .define('G', Items.GOLD_NUGGET)
+                .define('W', ModItems.COSMIC_WAFER.get())
+                .define('I', ModItems.LUNAR_QUARTZ_CRYSTAL.get())
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_TIER_3.get())
+                .pattern("ATA")
+                .pattern("GCG")
+                .pattern("ATA")
+                .define('C', ModItems.CIRCUIT_TIER_2.get())
+                .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('T', ModItems.TITANIUM_INGOT.get())
+                .define('G', Items.GOLD_INGOT)
+                .unlockedBy("has_circuit_tier_2", has(ModItems.CIRCUIT_TIER_2.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_TIER_4.get())
+                .pattern("QHQ")
+                .pattern("ACA")
+                .pattern("QHQ")
+                .define('C', ModItems.CIRCUIT_TIER_3.get())
+                .define('Q', ModItems.LUNAR_QUARTZ_DUST.get())
+                .define('H', ModItems.HELIUM3_CRYSTAL.get())
+                .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .unlockedBy("has_circuit_tier_3", has(ModItems.CIRCUIT_TIER_3.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_TIER_5.get())
+                .pattern("EHE")
+                .pattern("RCR")
+                .pattern("EHE")
+                .define('C', ModItems.CIRCUIT_TIER_4.get())
+                .define('E', ModItems.HELIUM3_DUST.get())
+                .define('H', ModItems.CRIMSON_SHARD.get())
+                .define('R', ModItems.REFINED_CARBON_INGOT.get())
+                .unlockedBy("has_circuit_tier_4", has(ModItems.CIRCUIT_TIER_4.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.ALLOY_SMELTER.get())
                 .pattern("ITI")
                 .pattern("BFB")

@@ -104,6 +104,11 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.DISTILLED_WATER_CELL.get());
                         output.accept(ModItems.COSMIC_WAFER.get());
                         output.accept(ModItems.CIRCUIT_BOARD_T1.get());
+                        output.accept(ModItems.CIRCUIT_TIER_1.get());
+                        output.accept(ModItems.CIRCUIT_TIER_2.get());
+                        output.accept(ModItems.CIRCUIT_TIER_3.get());
+                        output.accept(ModItems.CIRCUIT_TIER_4.get());
+                        output.accept(ModItems.CIRCUIT_TIER_5.get());
                         output.accept(ModItems.HYDROGEN_CELL.get());
                         output.accept(ModItems.HELIUM_3_CELL.get());
                         output.accept(ModItems.BASIC_EVA_HELMET.get());

@@ -35,6 +35,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.DISTILLED_WATER_CELL.get());
         basicItem(ModItems.COSMIC_WAFER.get());
         basicItem(ModItems.CIRCUIT_BOARD_T1.get());
+        basicItem(ModItems.CIRCUIT_TIER_1.get());
+        basicItem(ModItems.CIRCUIT_TIER_2.get());
+        basicItem(ModItems.CIRCUIT_TIER_3.get());
+        basicItem(ModItems.CIRCUIT_TIER_4.get());
+        basicItem(ModItems.CIRCUIT_TIER_5.get());
         basicItem(ModItems.HYDROGEN_CELL.get());
         basicItem(ModItems.HELIUM_3_CELL.get());
         basicItem(ModItems.RAW_SILICON.get());

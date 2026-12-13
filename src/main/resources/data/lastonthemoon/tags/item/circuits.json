@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "lastonthemoon:circuit_tier_1",
+    "lastonthemoon:circuit_tier_2",
+    "lastonthemoon:circuit_tier_3",
+    "lastonthemoon:circuit_tier_4",
+    "lastonthemoon:circuit_tier_5"
+  ]
+}
