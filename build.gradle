@@ -126,6 +126,12 @@ neoForge {
             sourceSet(sourceSets.main)
         }
     }
+
+    // JUnit tests run inside a minimal game environment (registries loaded), see src/test.
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
 
 // Companion mods (Sodium, Iris, JEI, Jade, Distant Horizons...) are loaded in the dev runs only.
@@ -169,6 +175,11 @@ dependencies {
         localRuntime "maven.modrinth:not-enough-animations:wu7rqD9A"
         localRuntime "maven.modrinth:first-person-model:UnFqHSAN"
     }
+
+    // Tests (JUnit 5 on the ModDevGradle unit test runtime)
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -232,6 +243,24 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+def updateBaseline = providers.gradleProperty('update_baseline').getOrElse('false').toBoolean()
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    // Tests read baseline files from the repository (docs/baseline, src/generated).
+    systemProperty 'lastonthemoon.projectDir', project.projectDir.absolutePath
+    // Declared so that editing a baseline file reruns the tests instead of reusing a cached result.
+    inputs.dir('docs/baseline').withPropertyName('baselineFiles').withPathSensitivity(PathSensitivity.RELATIVE).optional()
+    // Regenerate docs/baseline/registry-ids.json on purpose with: ./gradlew test -Pupdate_baseline=true
+    systemProperty 'lastonthemoon.updateBaseline', updateBaseline.toString()
+    if (updateBaseline) {
+        outputs.upToDateWhen { false }
+    }
+    testLogging {
+        events 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
