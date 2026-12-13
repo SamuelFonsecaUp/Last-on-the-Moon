@@ -79,7 +79,7 @@ class SurvivalReachabilityTest {
             "IceStalagmiteFeature", mod("lunar_ice"),
             "LunarCraterFeature", mod("lunar_basalt", "lunar_cobblestone", "lunar_regolith", "lunar_quartz_ore",
                     "lunar_carbon_ore", "lunar_ilmenite_ore", "lunar_iron_ore"),
-            "CrimsonCorruptionFeature", mod("corrupted_fossilized_rib", "corrupted_hive_pillar",
+            "CrimsonCorruptionFeature", mod("corrupted_hive_pillar",
                     "crimson_crystalline_spikes", "crimson_spore_pod", "crimson_vein_mesh",
                     "crystalline_crimson_cluster", "pulsing_spore_cap", "spore_geyser", "spore_tendril"),
             "LunarOutpostPiece", mod("lunar_basalt", "polished_lunar_basalt", "lunar_basalt_bricks",

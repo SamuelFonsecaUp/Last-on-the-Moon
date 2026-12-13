@@ -30,6 +30,7 @@
 - [x] B-03: mochila do traje sobre o componente vivo do peitoral (`SuitContentsContainer`); GameTests `SuitMenuTests` (reproduzem o exploit no código antigo). Achado novo: B-57 (mochila pela mão secundária).
 - [x] B-04: estufa (e o O₂ que as máquinas mandam para a sala) detecta a sala pelos 6 vizinhos; GameTests `AtmosphereTests` (falham no código antigo).
 - [x] B-05 mínimo: salas limpas no unload do nível e no stop do servidor, desregistradas no `setRemoved` do selador (quebra e chunk descarregado) e reescaneadas ao carregar; o cliente não lê mais o mapa do servidor (usa o `in_pressurized_area` do jogador). GameTest `removedSealerForgetsItsRoom`. A reescrita completa fica para a Fase 3.
+- [x] Upstream `05ef2ae` mesclado. B-61: aliases `corrupted_fossilized_rib` (bloco e item) → `minecraft:bone_block` e item `crystalline_crimson_cluster` → `crimson_shard`; `RemovedIdAliasTest`.
 - [x] B-59: alias do item `icicle` → `lunar_ice_shard` (o que o bloco dropa desde o `df5c7ac`); `RemovedIdAliasTest`.
 - [x] Teste de alcançabilidade no CI (`SurvivalReachabilityTest`, substitui o script Python): modela bancadas, fornalhas, máquinas com energia e o nível de ferramenta. Revelou o B-58 (71 itens inalcançáveis, listados no teste até as correções).
 - [x] B-58 (D21): bancada com 4 troncos lunares, gravetos de tronco lunar, pedregulho lunar nas tags de pedra vanilla, picareta de pedra no baú inicial (inclusive em nave vinda de NBT antigo). Inalcançáveis: 71 → 34.

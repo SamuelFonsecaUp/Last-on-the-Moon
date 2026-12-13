@@ -1,6 +1,6 @@
-# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `5961af2`)
+# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `05ef2ae`)
 
-> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `5961af2`: `DIAGNOSTICO.md` §8.
+> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `05ef2ae`: `DIAGNOSTICO.md` §8.
 
 ## 1. Build, ambiente e repositório
 
@@ -79,7 +79,7 @@ com.samtche.lastonthemoon
 ## 4. Referência classe por classe
 
 ### 4.1 registry/
-- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 61 blocos (`ancient_scrap_block` removido no `f557971`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `icicle` em `eb0f5bc`, sem item desde `df5c7ac`; `glowing_selenite_vines_plant` e `icicle` registrados direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
+- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 60 blocos (`ancient_scrap_block` removido no `f557971`, `corrupted_fossilized_rib` no `05ef2ae`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `icicle` em `eb0f5bc`, sem item desde `df5c7ac`; `glowing_selenite_vines_plant`, `icicle` e `crystalline_crimson_cluster` registrados direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
 - **ModItems** — `DeferredRegister.Items`; constantes de capacidade de tanque (6.000/12.000/24.000/48.000). 51 itens (`titanium_ingot` e `circuit_board_t1` removidos; `thermal_berry` comestível adicionado em `a287531`; `circuit_tier_1..5` adicionados como `CircuitItem`, com FQCN inline). Tanque eterno usa capacidade do T4 e `infinite=true`. Bateria `drone_battery` 10.000 FE. EVA T1 com material `basic_eva` e durabilidade `Type.getDurability(16)`. 5 módulos (`SuitModuleItem` com chave de tooltip; raridade UNCOMMON, scanner RARE). 7 spawn eggs (`DeferredSpawnEggItem`).
 - **ModEntities** — 8 tipos (tamanhos e categorias em `SISTEMAS_E_NUMEROS.md` §4).
 - **ModBlockEntities** — 13 tipos (`icicle` desde `eb0f5bc`); usa nomes de classe totalmente qualificados em metade deles (inconsistente).
@@ -193,8 +193,8 @@ com.samtche.lastonthemoon
 - `data/lastonthemoon/recipe/alloy_smelting_silicon.json`.
 
 ### 5.2 Gerados (`src/generated/resources`, saída do `runData`; não editar à mão)
-- No `5961af2`: 61 blockstates, 107 modelos de bloco (+7 escritos à mão em `src/main/resources`, entre eles `icicle_base`/`icicle_tip`), 110 modelos de item, lang `en_us`/`pt_br` (149 chaves cada, conjuntos idênticos).
-- 61 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
+- No `05ef2ae`: 60 blockstates, modelos de bloco gerados + escritos à mão em `src/main/resources` (entre eles `icicle_base`/`icicle_tip` e `crimson_crystalline_spikes`), 108 modelos de item, lang `en_us`/`pt_br` (148 chaves cada, conjuntos idênticos).
+- 60 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
 - 74 receitas (52 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
 - Worldgen: 4 biomas, 13 configured + 13 placed features (`ore_selenite_soil` e `ore_geothermal_vent` desde a Fase 1), noise settings, estrutura + structure set, world preset, dimension type.
 - Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`; de item, `stone_crafting_materials` e `stone_tool_materials` (pedregulho lunar, desde a Fase 1). Tag `lastonthemoon:equipment_modules`.

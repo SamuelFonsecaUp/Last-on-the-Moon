@@ -3,11 +3,15 @@ package com.samtche.lastonthemoon.baseline;
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.registry.ModBlocks;
 import com.samtche.lastonthemoon.registry.ModItems;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.junit.jupiter.api.Test;
 
@@ -17,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * B-51, B-59: IDs removed upstream without an alias made saved worlds lose those items and blocks. The aliases must keep resolving to the replacements, both through the registry and
+ * B-51, B-59, B-61: IDs removed upstream without an alias made saved worlds lose those items and blocks. The aliases must keep resolving to the replacements, both through the registry and
  * through the codecs that read chunks and inventories.
  */
 class RemovedIdAliasTest {
@@ -26,7 +30,9 @@ class RemovedIdAliasTest {
                 "titanium_ingot", ModItems.TITANIUM_IRON_ALLOY_INGOT.get(),
                 "circuit_board_t1", ModItems.CIRCUIT_TIER_1.get(),
                 "ancient_scrap_block", ModBlocks.SCRAP_BLOCK.get().asItem(),
-                "icicle", ModItems.LUNAR_ICE_SHARD.get());
+                "icicle", ModItems.LUNAR_ICE_SHARD.get(),
+                "crystalline_crimson_cluster", ModItems.CRIMSON_SHARD.get(),
+                "corrupted_fossilized_rib", Items.BONE_BLOCK);
     }
 
     @Test
@@ -55,5 +61,17 @@ class RemovedIdAliasTest {
         tag.putString("Name", LunaDesolate.MODID + ":ancient_scrap_block");
         BlockState state = BlockState.CODEC.parse(NbtOps.INSTANCE, tag).getOrThrow();
         assertSame(ModBlocks.SCRAP_BLOCK.get(), state.getBlock());
+    }
+
+    @Test
+    void savedFossilizedRibsLoadAsBoneBlocksKeepingTheirAxis() {
+        CompoundTag properties = new CompoundTag();
+        properties.putString("axis", "x");
+        CompoundTag tag = new CompoundTag();
+        tag.putString("Name", LunaDesolate.MODID + ":corrupted_fossilized_rib");
+        tag.put("Properties", properties);
+        BlockState state = BlockState.CODEC.parse(NbtOps.INSTANCE, tag).getOrThrow();
+        assertSame(Blocks.BONE_BLOCK, state.getBlock());
+        assertEquals(Direction.Axis.X, state.getValue(RotatedPillarBlock.AXIS));
     }
 }

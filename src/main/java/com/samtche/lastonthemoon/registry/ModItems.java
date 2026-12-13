@@ -7,6 +7,7 @@ import com.samtche.lastonthemoon.item.Helium3CrystalItem;
 import com.samtche.lastonthemoon.item.Helium3DustItem;
 import com.samtche.lastonthemoon.item.OxygenTankItem;
 import com.samtche.lastonthemoon.item.SuitModuleItem;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -203,6 +204,9 @@ public final class ModItems {
         ITEMS.addAlias(LunaDesolate.id("ancient_scrap_block"), LunaDesolate.id("scrap_block")); // f557971
         // B-59: the icicle lost its item in df5c7ac; the block now drops ice shards, so old icicle items become those.
         ITEMS.addAlias(LunaDesolate.id("icicle"), LUNAR_ICE_SHARD.getId());
+        // B-61 (05ef2ae): the cluster lost its item and drops crimson shards; the rib was removed (see ModBlocks).
+        ITEMS.addAlias(LunaDesolate.id("crystalline_crimson_cluster"), CRIMSON_SHARD.getId());
+        ITEMS.addAlias(LunaDesolate.id("corrupted_fossilized_rib"), ResourceLocation.withDefaultNamespace("bone_block"));
     }
 
     private ModItems() {
