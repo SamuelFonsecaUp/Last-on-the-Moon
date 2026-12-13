@@ -72,8 +72,8 @@ com.samtche.lastonthemoon
 
 - `LunaDesolate(IEventBus, ModContainer)`: `registerConfig(CLIENT, ModClientConfig.SPEC)` e `register(modEventBus)` de cada registry, nesta ordem: DataComponents, Attachments, ArmorMaterials, Blocks, BlockEntities, Items, Recipes, Entities, MenuTypes, CreativeTabs, Features, Structures, Particles.
   - Atenção: `ModClientConfig` fica no pacote `client` e importa `net.minecraft.client.Minecraft`; é referenciado pela classe principal comum. Provavelmente funciona no servidor dedicado (o método que usa `Minecraft` não é chamado), mas precisa de teste com `runServer`.
-- Assinantes `@EventBusSubscriber(modid = ...)` **sem** `bus` explícito: `ModCapabilities` (RegisterCapabilitiesEvent, evento de mod bus), `ModEntityEvents` (EntityAttributeCreationEvent / RegisterSpawnPlacementsEvent, mod bus), `ModNetwork` (RegisterPayloadHandlersEvent, mod bus), `DataGenerators` (GatherDataEvent, mod bus), `ClientEvents` (mistura eventos de mod bus `Register*` com eventos de game bus `RenderGuiLayerEvent`, `ClientTickEvent`, `ScreenEvent.Opening`), `PlayerOxygenHandler`, `LunarGravityHandler`, `CorruptionHazardEvents`, `LunarSpawnEvents`, `ModCommands` (game bus). `LunarPhysicsEvents` usa `bus = Bus.GAME` explícito.
-  - Isso só funciona se o NeoForge 21.1.268 detectar o barramento automaticamente pelo tipo do evento. **Verificar** (ver `DIAGNOSTICO.md` §6). Recomendação: separar classes de mod bus e game bus e explicitar.
+- Assinantes `@EventBusSubscriber(modid = ...)` **sem** `bus` explícito: `ModCapabilities` (RegisterCapabilitiesEvent, evento de mod bus), `ModEntityEvents` (EntityAttributeCreationEvent / RegisterSpawnPlacementsEvent, mod bus), `ModNetwork` (RegisterPayloadHandlersEvent, mod bus), `DataGenerators` (GatherDataEvent, mod bus), `ClientEvents` (mistura eventos de mod bus `Register*` com eventos de game bus `RenderGuiLayerEvent`, `ClientTickEvent`, `ScreenEvent.Opening`), `PlayerOxygenHandler`, `LunarGravityHandler`, `CorruptionHazardEvents`, `LunarSpawnEvents`, `ModCommands`, `LunarPhysicsEvents`, `ModFuelEvents` (game bus).
+  - ✔ Funciona: o FML 4.0.45 detecta o barramento por método pelo tipo do evento (`IModBusEvent` → mod bus) e o atributo `bus` está depreciado; os dois usos explícitos foram removidos na Fase 0. Não acrescente `bus = ...`.
 - Lado cliente: `ClientEvents` e `VacuumAcousticsHandler` com `value = Dist.CLIENT`.
 
 ## 4. Referência classe por classe
@@ -146,7 +146,7 @@ com.samtche.lastonthemoon
 - **ModCapabilities** — FE + ItemHandler em todos os lados para as 8 máquinas; FE no painel e no sifão; ItemHandler no armário.
 - **ModCommands** — `/lastonthemoon load_vessel` e `/lastonthemoon export_vessel` (permissão 2; mensagens PT hardcoded).
 - **ModEntityEvents** — atributos e `SpawnPlacements` (REPLACE) de 7 mobs.
-- **ModFuelEvents** (`8ac906e`) — `FurnaceFuelBurnTimeEvent`: `helium3_crystal` queima 32.000 ticks. Usa `bus = Bus.GAME` (depreciado).
+- **ModFuelEvents** (`8ac906e`) — `FurnaceFuelBurnTimeEvent`: `helium3_crystal` queima 32.000 ticks.
 
 ### 4.9 world/ e worldgen/
 - **LunarEnvironmentHelper** — `isMoon(level)` (efeitos == `lastonthemoon:lunar_sky`) e `isPressurized(level,pos)` (fora da Lua sempre true). Outros 4 lugares repetem a checagem de "está na Lua" em vez de usar este helper.

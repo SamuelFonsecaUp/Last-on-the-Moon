@@ -212,9 +212,9 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 
 ## 6. Verificações pendentes (não foi possível executar o projeto)
 1. **O projeto compila?** ✔ **Sim** (`d45fdaf`, `./gradlew build` com JDK 25 no host e toolchain 21; 4 avisos de `bus()` depreciado). `./gradlew runData` também passa, **sem diff** em `src/generated`.
-2. **`@EventBusSubscriber` sem `bus`** (`ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators`, `ClientEvents`): ✔ parcialmente confirmado — no 21.1.268 o atributo `bus` está depreciado para remoção, o que indica detecção automática pelo tipo do evento; o `runData` (que depende do `GatherDataEvent` de `DataGenerators`, sem `bus`) funcionou. Falta confirmar em jogo: Sinais de que funciona: entidades spawnam sem crash (atributos registrados), máquinas aceitam cabos (capabilities), tecla C abre a mochila (payload).
+2. **`@EventBusSubscriber` sem `bus`** (`ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators`, `ClientEvents`): ✔ parcialmente confirmado — no 21.1.268 o atributo `bus` está depreciado para remoção, o que indica detecção automática pelo tipo do evento; o `runData` (que depende do `GatherDataEvent` de `DataGenerators`, sem `bus`) funcionou. ✔ **Confirmado no servidor dedicado** (`runGameTestServer`, log de debug): o FML 4.0.45 (`AutomaticEventSubscriber`) escolhe o barramento por método conforme o evento implementa `IModBusEvent` e separa classes mistas; `ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators` vão para o mod bus e os demais para o game bus. Falta só ver o `ClientEvents` (misto) no `runClient`. Sinais em jogo: Sinais de que funciona: entidades spawnam sem crash (atributos registrados), máquinas aceitam cabos (capabilities), tecla C abre a mochila (payload).
 3. **`AttachmentType.Builder#sync`**: ✔ existe (compila). Falta confirmar a política de envio (por `setData` ou agrupada).
-4. **Servidor dedicado sobe** (`runServer`) sem `NoClassDefFoundError` de classes de cliente (B-37).
+4. **Servidor dedicado sobe** sem `NoClassDefFoundError` de classes de cliente (B-37). ✔ **Sim** pelo `runGameTestServer` (dist `DEDICATED_SERVER`, carrega o mod, registra a config de cliente e roda 4 GameTests com máquinas). O `runServer` normal exige aceitar a EULA (decisão do usuário).
 5. **B-31** (piscar de `POWERED`) e custo real da HUD (B-23): medir com o profiler Spark.
 6. **CTM com Sodium/Embeddium**: confirmar que o `HullPlatingBakedModel` (via `ModelData`) renderiza conectado.
 7. **Céu e HUD com Iris + shaders e Distant Horizons.**
@@ -266,4 +266,6 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - `./gradlew build` e `./gradlew runData` passam no `d45fdaf`; `runData` não gera diff (o `src/generated` commitado está em dia).
 - Reachability refeita com as listas atualizadas para o `d45fdaf` e o `82d5cb9`: 17 itens inalcançáveis (B-02).
 - `RegistryBaselineTest` confirma que do `d45fdaf` para o `82d5cb9` só houve adições de ID.
-- B-40 revisado (não é bug; `bus` depreciado).
+- B-40 revisado (não é bug; `bus` depreciado) e os dois `bus = Bus.GAME` removidos sem mudança de registro (conferido no log).
+- B-37: servidor dedicado (GameTest server) sobe sem erro de classe de cliente.
+- GameTests de baseline: selador sela sala fechada (volume 26) e não sela sala vazando; eletrolisador transforma 1 gelo + 6.000 FE em 1 `hydrogen_cell`; as 10 máquinas de bloco único rodam sem erro.
