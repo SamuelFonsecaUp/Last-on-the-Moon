@@ -256,16 +256,17 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | `d45fdaf` | `LastPauseScreen` substitui o menu de pausa | B-52 |
 | demais | texturas novas (sem mudança de ID) | — |
 
-### 8.1.1 Upstream `d45fdaf` → `82d5cb9`
+### 8.1.1 Upstream `d45fdaf` → `a287531`
 | Commit | Mudança | Efeito nesta base |
 | :--- | :--- | :--- |
 | `886b277` | README com logo, banner e ícones | — |
 | `b4dc45c`, `1821c7e`, `82d5cb9` | plantas `spore_lantern_mushroom`, `glowing_selenite_vines` (+ `_plant`), `thermal_berry_bush` geradas pelo `lunar_tree`; samambaia de O₂ ao redor das árvores cai de 25% para 20% | `SISTEMAS_E_NUMEROS.md` §1.5, §5, §8; só adições de ID |
+| `a287531` | arbusto de bagas com idade, colheita e osso de farinha; item comestível `thermal_berry`; modelo/textura do painel lunar | `SISTEMAS_E_NUMEROS.md` §5; só adições de ID; o `BlockState` ganhou `age` (arbustos de mundos anteriores carregam com 3) |
 
 ### 8.2 Verificações feitas na Fase 0
 - `./gradlew build` e `./gradlew runData` passam no `d45fdaf`; `runData` não gera diff (o `src/generated` commitado está em dia).
 - Reachability refeita com as listas atualizadas para o `d45fdaf` e o `82d5cb9`: 17 itens inalcançáveis (B-02).
-- `RegistryBaselineTest` confirma que do `d45fdaf` para o `82d5cb9` só houve adições de ID.
+- `RegistryBaselineTest` confirma que do `d45fdaf` para o `a287531` só houve adições de ID.
 - B-40 revisado (não é bug; `bus` depreciado) e os dois `bus = Bus.GAME` removidos sem mudança de registro (conferido no log).
 - B-37: servidor dedicado (GameTest server) sobe sem erro de classe de cliente.
 - GameTests de baseline: selador sela sala fechada (volume 26) e não sela sala vazando; eletrolisador transforma 1 gelo + 6.000 FE em 1 `hydrogen_cell`; as 10 máquinas de bloco único rodam sem erro.

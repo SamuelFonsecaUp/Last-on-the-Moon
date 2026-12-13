@@ -3,12 +3,12 @@
 | Campo | Valor |
 | :--- | :--- |
 | Fase atual | **Fase 0 — Fundação e rede de segurança** (quase pronta; falta o que depende do jogo aberto e do GitHub) |
-| Branch | `overhaul/fase-00-fundacao` (rebaseada sobre `82d5cb9`) |
-| Baseline de comportamento | `82d5cb9` — vivo em `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, congelado em `docs/baseline/behavior-82d5cb9.md` |
+| Branch | `overhaul/fase-00-fundacao` (rebaseada sobre `a287531`) |
+| Baseline de comportamento | `a287531` — vivo em `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, congelado em `docs/baseline/behavior-a287531.md` |
 | Bloqueio | push e PR: falta autenticação no GitHub (`gh auth login` + `gh auth setup-git`) e confirmar permissão de escrita no repositório do SamuelFonsecaUp |
 
 ## Fase 0 — feito
-- [x] Base de conhecimento commitada e atualizada para o upstream `82d5cb9` (B-51…B-55 novos; B-14 resolvido no upstream; B-40 fechado como não-bug).
+- [x] Base de conhecimento commitada e atualizada para o upstream `a287531` (B-51…B-55 novos; B-14 resolvido no upstream; B-40 fechado como não-bug).
 - [x] `./gradlew build` e `./gradlew runData` verdes; `runData` sem diff (com e sem `companion_mods`).
 - [x] B-01: `gradlew` executável, `.gitattributes`, workflow com testes JUnit, GameTests, checagem de `src/generated` e jar.
 - [x] Flag `companion_mods` (B-38, parte).
@@ -16,7 +16,7 @@
 - [x] GameTests em `src/gametest` (fora do jar): selador, vazamento, eletrolisador, 10 máquinas.
 - [x] Verificações §6: compila; barramentos detectados automaticamente (conferido no log do servidor); `AttachmentType#sync` = 1 pacote por `setData` (confirma B-17); servidor dedicado sobe sem classe de cliente (B-37, via GameTest server).
 - [x] `bus = Bus.GAME` depreciado removido (sem mudança de registro).
-- [x] `CHANGELOG.md`, `CONTRIBUTING.md`, `.editorconfig`, `docs/baseline/behavior-82d5cb9.md`, roteiro `docs/baseline/save-check.md`.
+- [x] `CHANGELOG.md`, `CONTRIBUTING.md`, `.editorconfig`, `docs/baseline/behavior-a287531.md`, roteiro `docs/baseline/save-check.md`.
 
 ## Fase 0 — falta
 - [ ] Criar o mundo baseline seguindo `docs/baseline/save-check.md` (precisa do `runClient`).

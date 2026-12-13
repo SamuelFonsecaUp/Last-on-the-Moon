@@ -10,7 +10,7 @@ Calcula quais itens/blocos do mod podem ser obtidos num mundo com o preset lunar
   - fechamento por receitas (crafting, fornalha, alto-forno, cortador, alloy_smelting).
 
 Premissas (revisar quando o design mudar): não há terra, água, lava, mobs vanilla nem Nether
-acessível na Lua. As listas NATURAL_BLOCKS, MACHINES e BLUEPRINTS refletem o commit 82d5cb9 e
+acessível na Lua. As listas NATURAL_BLOCKS, MACHINES e BLUEPRINTS refletem o commit a287531 e
 PRECISAM ser atualizadas quando o código mudar (ou o script deve ser substituído por um teste
 automatizado que leia os registros reais).
 """
