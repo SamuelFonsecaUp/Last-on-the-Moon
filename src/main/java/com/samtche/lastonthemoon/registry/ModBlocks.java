@@ -601,7 +601,7 @@ public final class ModBlocks {
                     .lightLevel(state -> 4)
                     .sound(SoundType.AMETHYST), false, true)
     );
-    public static final DeferredBlock<Block> CRYSTALLINE_CRIMSON_CLUSTER = registerBlock(
+    public static final DeferredBlock<Block> CRYSTALLINE_CRIMSON_CLUSTER = BLOCKS.register(
             "crystalline_crimson_cluster",
             () -> new Block(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_RED)
@@ -628,14 +628,6 @@ public final class ModBlocks {
                     .noOcclusion()
                     .lightLevel(state -> 5)
                     .sound(SoundType.NETHER_WART))
-    );
-    public static final DeferredBlock<Block> CORRUPTED_FOSSILIZED_RIB = registerBlock(
-            "corrupted_fossilized_rib",
-            () -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SAND)
-                    .strength(2.0F, 5.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.BONE_BLOCK))
     );
 
     private ModBlocks() {

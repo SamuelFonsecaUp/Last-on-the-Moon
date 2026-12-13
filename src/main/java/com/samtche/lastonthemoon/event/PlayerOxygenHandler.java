@@ -363,8 +363,7 @@ public final class PlayerOxygenHandler {
             for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
                 ItemStack stack = player.getInventory().getItem(i);
                 if (!stack.isEmpty() && (stack.is(ModItems.CRIMSON_SHARD.get())
-                        || stack.is(ModBlocks.CRIMSON_BIOMASS_BLOCK.get().asItem())
-                        || stack.is(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get().asItem()))) {
+                        || stack.is(ModBlocks.CRIMSON_BIOMASS_BLOCK.get().asItem()))) {
                     delta += 2;
                     break;
                 }

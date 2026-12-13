@@ -1,0 +1,111 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastonthemoon:block/crimson_crystalline_spikes",
+    "crystal": "lastonthemoon:block/crimson_crystalline_spikes"
+  },
+  "elements": [
+    {
+      "name": "crystal_base",
+      "from": [4.5, 0, 4.5],
+      "to": [11.5, 2, 11.5],
+      "faces": {
+        "north": {"uv": [4, 13, 12, 16], "texture": "#crystal"},
+        "east":  {"uv": [4, 13, 12, 16], "texture": "#crystal"},
+        "south": {"uv": [4, 13, 12, 16], "texture": "#crystal"},
+        "west":  {"uv": [4, 13, 12, 16], "texture": "#crystal"},
+        "up":    {"uv": [4, 11, 12, 15], "texture": "#crystal"},
+        "down":  {"uv": [4, 12, 12, 16], "texture": "#crystal", "cullface": "down"}
+      }
+    },
+    {
+      "name": "spike_center_body",
+      "from": [6.5, 1, 6.5],
+      "to": [9.5, 11, 9.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 12, "sky_light": 12},
+      "faces": {
+        "north": {"uv": [6, 3, 10, 14], "texture": "#crystal"},
+        "east":  {"uv": [6, 3, 10, 14], "texture": "#crystal"},
+        "south": {"uv": [6, 3, 10, 14], "texture": "#crystal"},
+        "west":  {"uv": [6, 3, 10, 14], "texture": "#crystal"},
+        "up":    {"uv": [6, 3, 10, 7], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "spike_center_tip",
+      "from": [7.25, 11, 7.25],
+      "to": [8.75, 14.5, 8.75],
+      "shade": false,
+      "neoforge_data": {"block_light": 14, "sky_light": 14},
+      "faces": {
+        "north": {"uv": [7, 0, 9, 4], "texture": "#crystal"},
+        "east":  {"uv": [7, 0, 9, 4], "texture": "#crystal"},
+        "south": {"uv": [7, 0, 9, 4], "texture": "#crystal"},
+        "west":  {"uv": [7, 0, 9, 4], "texture": "#crystal"},
+        "up":    {"uv": [7, 0, 9, 2], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "spike_north",
+      "from": [6.75, 1, 3.5],
+      "to": [9.25, 9.5, 6],
+      "shade": false,
+      "neoforge_data": {"block_light": 12, "sky_light": 12},
+      "rotation": {"origin": [8, 1, 5], "axis": "x", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [6, 4, 9, 13], "texture": "#crystal"},
+        "east":  {"uv": [6, 4, 9, 13], "texture": "#crystal"},
+        "south": {"uv": [6, 4, 9, 13], "texture": "#crystal"},
+        "west":  {"uv": [6, 4, 9, 13], "texture": "#crystal"},
+        "up":    {"uv": [6, 4, 9, 7], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "spike_south",
+      "from": [6.75, 1, 10],
+      "to": [9.25, 10, 12.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 12, "sky_light": 12},
+      "rotation": {"origin": [8, 1, 11], "axis": "x", "angle": 22.5},
+      "faces": {
+        "north": {"uv": [7, 3, 10, 13], "texture": "#crystal"},
+        "east":  {"uv": [7, 3, 10, 13], "texture": "#crystal"},
+        "south": {"uv": [7, 3, 10, 13], "texture": "#crystal"},
+        "west":  {"uv": [7, 3, 10, 13], "texture": "#crystal"},
+        "up":    {"uv": [7, 3, 10, 6], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "spike_east",
+      "from": [10, 1, 6.75],
+      "to": [12.5, 9, 9.25],
+      "shade": false,
+      "neoforge_data": {"block_light": 12, "sky_light": 12},
+      "rotation": {"origin": [11, 1, 8], "axis": "z", "angle": -22.5},
+      "faces": {
+        "north": {"uv": [6, 5, 9, 13], "texture": "#crystal"},
+        "east":  {"uv": [6, 5, 9, 13], "texture": "#crystal"},
+        "south": {"uv": [6, 5, 9, 13], "texture": "#crystal"},
+        "west":  {"uv": [6, 5, 9, 13], "texture": "#crystal"},
+        "up":    {"uv": [6, 5, 9, 8], "texture": "#crystal"}
+      }
+    },
+    {
+      "name": "spike_west",
+      "from": [3.5, 1, 6.75],
+      "to": [6, 8.5, 9.25],
+      "shade": false,
+      "neoforge_data": {"block_light": 12, "sky_light": 12},
+      "rotation": {"origin": [5, 1, 8], "axis": "z", "angle": 22.5},
+      "faces": {
+        "north": {"uv": [7, 5, 10, 13], "texture": "#crystal"},
+        "east":  {"uv": [7, 5, 10, 13], "texture": "#crystal"},
+        "south": {"uv": [7, 5, 10, 13], "texture": "#crystal"},
+        "west":  {"uv": [7, 5, 10, 13], "texture": "#crystal"},
+        "up":    {"uv": [7, 5, 10, 8], "texture": "#crystal"}
+      }
+    }
+  ]
+}

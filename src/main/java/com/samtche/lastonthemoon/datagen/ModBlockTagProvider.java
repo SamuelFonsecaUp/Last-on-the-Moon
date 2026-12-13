@@ -78,8 +78,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.INFESTED_ANORTHOSITE.get())
                 .add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
                 .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
-                .add(ModBlocks.SPORE_GEYSER.get())
-                .add(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
+                .add(ModBlocks.SPORE_GEYSER.get());
 
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(ModBlocks.LUNAR_QUARTZ_ORE.get())
@@ -114,8 +113,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.INFESTED_ANORTHOSITE.get())
                 .add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
                 .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
-                .add(ModBlocks.SPORE_GEYSER.get())
-                .add(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
+                .add(ModBlocks.SPORE_GEYSER.get());
 
         tag(BlockTags.CLIMBABLE)
                 .add(ModBlocks.GLOWING_SELENITE_VINES.get())

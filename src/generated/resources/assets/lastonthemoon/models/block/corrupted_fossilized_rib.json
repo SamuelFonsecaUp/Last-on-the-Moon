@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "lastonthemoon:block/corrupted_fossilized_rib_top",
-    "side": "lastonthemoon:block/corrupted_fossilized_rib"
-  }
-}

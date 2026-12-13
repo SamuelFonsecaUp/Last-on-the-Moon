@@ -117,24 +117,6 @@ public class CrimsonCorruptionFeature extends Feature<NoneFeatureConfiguration> 
         }
 
         // 6. Half-buried Fossilized Rib Arch
-        if (rand.nextFloat() < 0.14F) {
-            int ox = origin.getX() + rand.nextInt(7) - 3;
-            int oz = origin.getZ() + rand.nextInt(7) - 3;
-            int oy = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ox, oz);
-            BlockPos base = new BlockPos(ox, oy, oz);
-            if (level.isEmptyBlock(base) && isCorruptedSurface(level.getBlockState(base.below()))) {
-                BlockState ribY = ModBlocks.CORRUPTED_FOSSILIZED_RIB.get().defaultBlockState();
-                BlockState ribX = ribY.setValue(RotatedPillarBlock.AXIS, Direction.Axis.X);
-                level.setBlock(base, ribY, 2);
-                level.setBlock(base.above(), ribY, 2);
-                level.setBlock(base.above(2).east(), ribX, 2);
-                level.setBlock(base.above(2).east(2), ribX, 2);
-                level.setBlock(base.above().east(3), ribY, 2);
-                level.setBlock(base.east(3), ribY, 2);
-                placedAny = true;
-            }
-        }
-
         return placedAny;
     }
 

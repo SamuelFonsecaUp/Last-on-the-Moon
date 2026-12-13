@@ -111,13 +111,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.PULSING_SPORE_CAP.get());
         dropSelf(ModBlocks.CRIMSON_VEIN_MESH.get());
         dropSelf(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES.get());
-        add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get(), block -> createSilkTouchDispatchTable(block,
-                applyExplosionDecay(block, LootItem.lootTableItem(ModItems.CRIMSON_SHARD.get())
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
-                        .apply(ApplyBonusCount.addOreBonusCount(registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE))))));
+        add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get(), block -> net.minecraft.world.level.storage.loot.LootTable.lootTable()
+                .withPool(net.minecraft.world.level.storage.loot.LootPool.lootPool()
+                        .setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1.0F))
+                        .add(applyExplosionDecay(
+                                block,
+                                LootItem.lootTableItem(ModItems.CRIMSON_SHARD.get())
+                                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))
+                                        .apply(ApplyBonusCount.addOreBonusCount(fortune))
+                        ))));
         dropSelf(ModBlocks.CORRUPTED_HIVE_PILLAR.get());
         dropSelf(ModBlocks.SPORE_GEYSER.get());
-        dropSelf(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
     }
 
     @Override

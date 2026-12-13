@@ -82,10 +82,8 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.PULSING_SPORE_CAP.get());
                         output.accept(ModBlocks.CRIMSON_VEIN_MESH.get());
                         output.accept(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES.get());
-                        output.accept(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get());
                         output.accept(ModBlocks.CORRUPTED_HIVE_PILLAR.get());
                         output.accept(ModBlocks.SPORE_GEYSER.get());
-                        output.accept(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
                         // Items
                         output.accept(ModItems.OXYGEN_TANK_BASIC.get());
                         output.accept(ModItems.OXYGEN_TANK_BASIC.get().createFullStack());
