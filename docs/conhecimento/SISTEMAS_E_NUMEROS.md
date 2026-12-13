@@ -26,7 +26,7 @@
 | `lunar_surface` | temp −0,22..0,22 e umidade −1..0,18 | — | 0x030306 |
 | `lunar_ice_fields` | temp −1..−0,22 | estalagmites de gelo (superfície) | 0x050C17 |
 | `lunar_corrupted_wastes` | temp 0,22..1 | bolsões de gelo corrompido, feature de corrupção | 0x170408 |
-| `lunar_hidden_forest` | temp −0,22..0,22 e umidade 0,18..1 | árvores lunares (só em cavernas abaixo de Y≈46) | 0x041414 |
+| `lunar_hidden_forest` | temp −0,22..0,22 e umidade 0,18..1 | árvores lunares (só em cavernas abaixo de Y≈46); solo de selenita e vents geotérmicos (desde a Fase 1) | 0x041414 |
 
 Todos recebem: carvers `cave`, `cave_extra_underground`, `canyon`; minérios; bolsões de gelo; crateras.
 O bioma "floresta escondida" existe **também na superfície** (o clima não usa profundidade), embora a ideia seja floresta subterrânea.
@@ -44,6 +44,8 @@ O bioma "floresta escondida" existe **também na superfície** (o clima não usa
 | `ice_stalagmite_surface` | estalagmite 5–9 de altura + base + estilhaço | raridade 1/3, 2×, heightmap |
 | `lunar_tree` | tronco 4–7, copa luminosa, mancha de musgo; em cada posição do musgo (exceto o centro): 20% `oxygen_fern`, 10% `spore_lantern_mushroom`, 10% `thermal_berry_bush` (antes do `b4dc45c`: 25% samambaia e nada mais); sob o anel inferior das folhas, 30% de chance de `glowing_selenite_vines` de 1–3 blocos; em cada coluna de um quadrado 9×9 em volta do topo do tronco, 12% de chance de pendurar um `icicle` no primeiro teto com face de baixo sólida entre 4 e 14 blocos acima (precisa de 2 blocos de ar embaixo; 45% de chance de ter 2 blocos, se houver 3 de ar) — desde `eb0f5bc` | 16×, Y −32..48 (só floresta) |
 | `lunar_crater` | raio 8–18, borda elevada, fundo com basalto/pedregulho e 4,5% de minério | raridade 1/4, heightmap, só se Y ≥ 50 |
+| `ore_selenite_soil` (desde a Fase 1, B-02/D8) | 16 de `selenite_soil` em basalto/regolito | 6×, Y −32..46 uniforme (só floresta) |
+| `ore_geothermal_vent` (desde a Fase 1, B-02/D8) | 3 de `geothermal_vent` em basalto | 3×, Y −48..40 uniforme (só floresta) |
 | `crimson_corruption` | 22 plantas, 14 veias, 45% cluster, 28% pilar (3–6), 22% gêiser, 14% costela | 2×, heightmap (só bioma corrompido) |
 
 ### 1.6 Estrutura `lunar_outpost`
@@ -234,7 +236,7 @@ Criativo fabrica sem custo. Remove itens do inventário por tipo de item (ignora
 - **Partículas (3):** spore_smoke, corrupted_geyser_steam, selenite_spore.
 - **Features (4):** ice_stalagmite, lunar_tree, lunar_crater, crimson_corruption.
 - **Estrutura:** structure type `lunar_outpost`, piece `lunar_outpost_piece`; estrutura e structure set `lunar_outpost`.
-- **Worldgen:** biomas lunar_surface, lunar_ice_fields, lunar_corrupted_wastes, lunar_hidden_forest; dimension type lunar_dimension_type; noise lunar_noise_settings; preset lunar_world; efeitos de dimensão lunar_sky; configured/placed features ore_lunar_quartz, ore_lunar_carbon, ore_lunar_ilmenite, ore_lunar_iron, ore_helium3, pocket_lunar_ice, pocket_corrupted_ice, ice_stalagmite (placed: ice_stalagmite_surface), lunar_tree, lunar_crater, crimson_corruption.
+- **Worldgen:** biomas lunar_surface, lunar_ice_fields, lunar_corrupted_wastes, lunar_hidden_forest; dimension type lunar_dimension_type; noise lunar_noise_settings; preset lunar_world; efeitos de dimensão lunar_sky; configured/placed features ore_lunar_quartz, ore_lunar_carbon, ore_lunar_ilmenite, ore_lunar_iron, ore_helium3, pocket_lunar_ice, pocket_corrupted_ice, ice_stalagmite (placed: ice_stalagmite_surface), lunar_tree, lunar_crater, crimson_corruption, ore_selenite_soil, ore_geothermal_vent (as duas últimas desde a Fase 1).
 - **Outros:** armor material `basic_eva`; creative tab `lastonthemoon_tab`; payloads `open_suit_menu`, `craft_blueprint` (versão "1"); modificadores de atributo `lunar_gravity`, `lunar_safe_fall`; camada de HUD `eva_visor_hud`; tags de item `lastonthemoon:equipment_modules` (datagen), `#minecraft:stone_crafting_materials` e `#minecraft:stone_tool_materials` (com `lunar_cobblestone`, datagen) e `lastonthemoon:circuits` (escrita à mão); tag (referenciada, inexistente) `lastonthemoon:interference_shield_armor`; comandos `/lastonthemoon load_vessel|export_vessel`; config cliente `eva_hud.hudScale`, `eva_hud.hudLanguage`.
 
 ## 9. Formato de salvamento (NBT)

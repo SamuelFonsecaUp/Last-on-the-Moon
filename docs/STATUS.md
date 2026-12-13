@@ -33,6 +33,7 @@
 - [x] B-59: alias do item `icicle` → `lunar_ice_shard` (o que o bloco dropa desde o `df5c7ac`); `RemovedIdAliasTest`.
 - [x] Teste de alcançabilidade no CI (`SurvivalReachabilityTest`, substitui o script Python): modela bancadas, fornalhas, máquinas com energia e o nível de ferramenta. Revelou o B-58 (71 itens inalcançáveis, listados no teste até as correções).
 - [x] B-58 (D21): bancada com 4 troncos lunares, gravetos de tronco lunar, pedregulho lunar nas tags de pedra vanilla, picareta de pedra no baú inicial (inclusive em nave vinda de NBT antigo). Inalcançáveis: 71 → 34.
+- [x] B-02 (D8), parte 1: solo de selenita e vents geotérmicos geram na floresta (energia sem circuito pelo sifão). Inalcançáveis: 34 → 15.
 
 ## Fase 1 — falta
 - [ ] B-02: fontes conforme D8 (decidido: padrão do guia).

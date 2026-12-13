@@ -56,17 +56,14 @@ class SurvivalReachabilityTest {
 
     /**
      * Items known to be unobtainable in survival, without the namespace. Remove entries as their sources are
-     * added. All come from B-02: raw_silicon, the dusts and some blocks have no source, and every power source
-     * for the alloy smelter needs silicon or circuits, except the geothermal siphon, whose vents do not generate.
+     * added. All come from B-02: raw_silicon and the dusts have no source, the hydroponic planter needs dirt
+     * and corrupted_lunar_regolith neither generates nor has a recipe.
      */
     private static final Set<String> KNOWN_UNREACHABLE = Stream.of(
-            "circuit_tier_1", "circuit_tier_2", "circuit_tier_3", "circuit_tier_4", "circuit_tier_5",
-            "corrupted_lunar_regolith", "cosmic_collector", "cosmic_wafer", "crimson_rtg_generator",
-            "electrolyzer", "electrostatic_separator", "geothermal_vent", "grav_damper_module", "helium3_dust",
-            "helium_3_cell", "hydrogen_cell", "hydrogen_generator", "hydroponic_planter", "lunar_panel",
-            "lunar_quartz_dust", "oxygen_sealer", "oxygen_tank_eternal", "oxygen_tank_tier2", "oxygen_tank_tier3",
-            "oxygen_tank_tier4", "raw_silicon", "rebreather_module", "scanner_module", "seismic_ping_module",
-            "selenite_soil", "silicon_ingot", "slag", "spaceship_airlock_door", "visor_lamp_module"
+            "circuit_tier_4", "circuit_tier_5", "corrupted_lunar_regolith", "grav_damper_module", "helium3_dust",
+            "hydroponic_planter", "lunar_quartz_dust", "oxygen_tank_eternal", "oxygen_tank_tier2",
+            "oxygen_tank_tier3", "oxygen_tank_tier4", "raw_silicon", "rebreather_module", "seismic_ping_module",
+            "visor_lamp_module"
     ).map(path -> MOD + path).collect(Collectors.toUnmodifiableSet());
 
     // ---------------------------------------------------------------- what the start and the world give

@@ -20,6 +20,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **Correção:** `git update-index --chmod=+x gradlew`; `.gitattributes` com `gradlew text eol=lf` e `*.bat text eol=crlf`; ampliar o workflow (ver guia, Fase 0).
 
 ### B-02 — Progressão bloqueada: 17 itens impossíveis de obter em sobrevivência (`d45fdaf`; eram 15 no `fbca41a`)
+- **Fase 1, em andamento (D8 decidida pelo usuário):** solo de selenita e vents geotérmicos geram nas cavernas da floresta (`ore_selenite_soil`, `ore_geothermal_vent`). Com os vents, o sifão geotérmico vira a primeira fonte de energia sem circuito (todos os outros geradores exigem silício ou circuito, e o silício exige a fundidora ligada). Inalcançáveis: 34 → 15.
 - **Evidência:** análise de alcançabilidade (antes `scripts/reachability.py`; desde a Fase 1, o teste `SurvivalReachabilityTest`, que também modela bancadas e ferramentas e revelou o B-58) sobre todas as receitas, loot tables, saídas de máquina, blueprints, baú inicial, blocos da nave/outpost e loot vanilla `simple_dungeon`, considerando que no preset lunar não há terra, água, lava, mobs vanilla nem Nether acessível.
 
 | Item | Por que não dá para obter |

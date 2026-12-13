@@ -196,7 +196,7 @@ com.samtche.lastonthemoon
 - No `5961af2`: 61 blockstates, 107 modelos de bloco (+7 escritos à mão em `src/main/resources`, entre eles `icicle_base`/`icicle_tip`), 110 modelos de item, lang `en_us`/`pt_br` (149 chaves cada, conjuntos idênticos).
 - 61 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
 - 74 receitas (52 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
-- Worldgen: 4 biomas, 11 configured + 11 placed features, noise settings, estrutura + structure set, world preset, dimension type.
+- Worldgen: 4 biomas, 13 configured + 13 placed features (`ore_selenite_soil` e `ore_geothermal_vent` desde a Fase 1), noise settings, estrutura + structure set, world preset, dimension type.
 - Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`; de item, `stone_crafting_materials` e `stone_tool_materials` (pedregulho lunar, desde a Fase 1). Tag `lastonthemoon:equipment_modules`.
 - Atenção: receitas com namespace `minecraft:` criadas por um mod podem colidir/sobrescrever receitas vanilla ou de outros mods com o mesmo caminho. Conferir os 22 arquivos em `src/generated/resources/data/minecraft/recipe/` e mover para o namespace do mod (com cuidado: mudar o ID de receita afeta só livros de receita/advancements, não mundos).
 

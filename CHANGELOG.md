@@ -5,6 +5,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Solo de selenita e vents geotérmicos passam a gerar nas cavernas da floresta escondida (B-02, decisão D8): manchas de até 16 blocos de solo (6 por chunk, Y −32 a 46) e veios de até 3 vents (3 por chunk, Y −48 a 40), só em chunks novos. Impacto na economia: o sifão geotérmico (100 FE/t) deixa de ser inútil e vira a primeira fonte de energia sem circuito, o que destrava a fundidora, o silício e os circuitos.
 - Teste `SurvivalReachabilityTest` (roda no `build` e no CI): calcula o que dá para obter em sobrevivência na Lua, modelando bancadas, fornalhas, máquinas com energia e o nível de ferramenta de cada bloco. Substitui o script `docs/conhecimento/scripts/reachability.py`. Revelou o B-58.
 - Testes JUnit no runtime de testes do ModDevGradle: `RegistryBaselineTest` (nenhum ID registrado pode sumir; baseline em `docs/baseline/registry-ids.json`) e `LanguageCompletenessTest` (`en_us` = `pt_br`, todo bloco/item/entidade com nome).
 - GameTests em `src/gametest` (não vão para o jar), rodados no CI: selador sela sala fechada e detecta vazamento, eletrolisador converte gelo em hidrogênio, máquinas rodam no servidor dedicado.

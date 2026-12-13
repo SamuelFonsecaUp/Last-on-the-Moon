@@ -120,6 +120,10 @@ public final class ModWorldGen {
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "lunar_crater"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRIMSON_CORRUPTION_CF =
             ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_corruption"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_SELENITE_SOIL_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "ore_selenite_soil"));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_GEOTHERMAL_VENT_CF =
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "ore_geothermal_vent"));
 
     // Placed Features
     public static final ResourceKey<PlacedFeature> ORE_LUNAR_QUARTZ_PF =
@@ -144,6 +148,10 @@ public final class ModWorldGen {
             ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "lunar_crater"));
     public static final ResourceKey<PlacedFeature> CRIMSON_CORRUPTION_PF =
             ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_corruption"));
+    public static final ResourceKey<PlacedFeature> ORE_SELENITE_SOIL_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "ore_selenite_soil"));
+    public static final ResourceKey<PlacedFeature> ORE_GEOTHERMAL_VENT_PF =
+            ResourceKey.create(Registries.PLACED_FEATURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "ore_geothermal_vent"));
 
     public static final RegistrySetBuilder BUILDER = new RegistrySetBuilder()
             .add(Registries.CONFIGURED_FEATURE, ModWorldGen::bootstrapConfiguredFeatures)
@@ -214,6 +222,18 @@ public final class ModWorldGen {
                 ModFeatures.CRIMSON_CORRUPTION.get(),
                 NoneFeatureConfiguration.INSTANCE
         ));
+        // B-02 (decision D8): selenite soil and geothermal vents existed as blocks but never generated.
+        context.register(ORE_SELENITE_SOIL_CF, new ConfiguredFeature<>(
+                Feature.ORE,
+                new OreConfiguration(List.of(
+                        OreConfiguration.target(basaltReplace, ModBlocks.SELENITE_SOIL.get().defaultBlockState()),
+                        OreConfiguration.target(regolithReplace, ModBlocks.SELENITE_SOIL.get().defaultBlockState())
+                ), 16)
+        ));
+        context.register(ORE_GEOTHERMAL_VENT_CF, new ConfiguredFeature<>(
+                Feature.ORE,
+                new OreConfiguration(basaltReplace, ModBlocks.GEOTHERMAL_VENT.get().defaultBlockState(), 3)
+        ));
     }
 
     private static void bootstrapPlacedFeatures(BootstrapContext<PlacedFeature> context) {
@@ -275,6 +295,14 @@ public final class ModWorldGen {
                         BiomeFilter.biome()
                 )
         ));
+        context.register(ORE_SELENITE_SOIL_PF, new PlacedFeature(
+                configured.getOrThrow(ORE_SELENITE_SOIL_CF),
+                orePlacement(6, HeightRangePlacement.uniform(VerticalAnchor.absolute(-32), VerticalAnchor.absolute(46)))
+        ));
+        context.register(ORE_GEOTHERMAL_VENT_PF, new PlacedFeature(
+                configured.getOrThrow(ORE_GEOTHERMAL_VENT_CF),
+                orePlacement(3, HeightRangePlacement.uniform(VerticalAnchor.absolute(-48), VerticalAnchor.absolute(40)))
+        ));
         context.register(CRIMSON_CORRUPTION_PF, new PlacedFeature(
                 configured.getOrThrow(CRIMSON_CORRUPTION_CF),
                 List.of(
@@ -335,6 +363,8 @@ public final class ModWorldGen {
 
         // 4. Hidden Lunar Forest (Lunar Trees + Bioluminescent Moss)
         BiomeGenerationSettings.Builder forestGen = createBaseLunarGen(placedFeatures, carvers);
+        forestGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_SELENITE_SOIL_PF);
+        forestGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_GEOTHERMAL_VENT_PF);
         forestGen.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, LUNAR_TREE_PF);
         context.register(LUNAR_HIDDEN_FOREST_BIOME, buildLunarBiome(forestGen, 0x041414));
     }
