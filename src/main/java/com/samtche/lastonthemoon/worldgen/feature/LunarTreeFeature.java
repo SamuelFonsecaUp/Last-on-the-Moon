@@ -111,6 +111,17 @@ public class LunarTreeFeature extends Feature<NoneFeatureConfiguration> {
                     BlockPos leafPos = top.offset(dx, dy, dz);
                     if (level.isEmptyBlock(leafPos)) {
                         level.setBlock(leafPos, leaves, 2);
+                        if (dy == 0 && (dx != 0 || dz != 0) && random.nextFloat() < 0.30F) {
+                            int len = 1 + random.nextInt(3);
+                            BlockPos cur = leafPos.below();
+                            for (int v = 0; v < len && level.isEmptyBlock(cur); v++) {
+                                boolean isTip = (v == len - 1) || !level.isEmptyBlock(cur.below());
+                                level.setBlock(cur, isTip
+                                        ? ModBlocks.GLOWING_SELENITE_VINES.get().defaultBlockState()
+                                        : ModBlocks.GLOWING_SELENITE_VINES_PLANT.get().defaultBlockState(), 2);
+                                cur = cur.below();
+                            }
+                        }
                     }
                 }
             }

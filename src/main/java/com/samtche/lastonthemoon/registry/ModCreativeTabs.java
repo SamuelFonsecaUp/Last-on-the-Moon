@@ -57,6 +57,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.LUNAR_MOSS.get());
                         output.accept(ModBlocks.OXYGEN_FERN.get());
                         output.accept(ModBlocks.SPORE_LANTERN_MUSHROOM.get());
+                        output.accept(ModBlocks.GLOWING_SELENITE_VINES.get());
                         output.accept(ModBlocks.SELENITE_SOIL.get());
                         output.accept(ModBlocks.GEOTHERMAL_VENT.get());
                         // Machines & Generators

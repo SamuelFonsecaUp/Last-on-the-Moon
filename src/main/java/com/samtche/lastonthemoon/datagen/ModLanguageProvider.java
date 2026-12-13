@@ -92,6 +92,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.SPORE_TENDRIL, "Zarcilho de Esporos");
             addBlock(ModBlocks.OXYGEN_FERN, "Samambaia Oxigenadora");
             addBlock(ModBlocks.SPORE_LANTERN_MUSHROOM, "Cogumelo Lanterna de Esporos");
+            addBlock(ModBlocks.GLOWING_SELENITE_VINES, "Cipós de Selenita");
+            addBlock(ModBlocks.GLOWING_SELENITE_VINES_PLANT, "Cipós de Selenita");
             addBlock(ModBlocks.CRIMSON_SPORE_POD, "Bulbo de Esporos Carmesim");
             addBlock(ModBlocks.PULSING_SPORE_CAP, "Cogumelo de Esporos Pulsante");
             addBlock(ModBlocks.CRIMSON_VEIN_MESH, "Malha de Veias Carmesim");
@@ -236,6 +238,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.SPORE_TENDRIL, "Spore Tendril");
             addBlock(ModBlocks.OXYGEN_FERN, "Oxygen Fern");
             addBlock(ModBlocks.SPORE_LANTERN_MUSHROOM, "Spore Lantern Mushroom");
+            addBlock(ModBlocks.GLOWING_SELENITE_VINES, "Glowing Selenite Vines");
+            addBlock(ModBlocks.GLOWING_SELENITE_VINES_PLANT, "Glowing Selenite Vines");
             addBlock(ModBlocks.CRIMSON_SPORE_POD, "Crimson Spore Pod");
             addBlock(ModBlocks.PULSING_SPORE_CAP, "Pulsing Spore Cap");
             addBlock(ModBlocks.CRIMSON_VEIN_MESH, "Crimson Vein Mesh");

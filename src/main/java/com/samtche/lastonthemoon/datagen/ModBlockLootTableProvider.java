@@ -73,6 +73,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.LUNAR_MOSS.get());
         dropSelf(ModBlocks.OXYGEN_FERN.get());
         dropSelf(ModBlocks.SPORE_LANTERN_MUSHROOM.get());
+        dropSelf(ModBlocks.GLOWING_SELENITE_VINES.get());
+        dropOther(ModBlocks.GLOWING_SELENITE_VINES_PLANT.get(), ModBlocks.GLOWING_SELENITE_VINES.get());
         dropSelf(ModBlocks.SELENITE_SOIL.get());
         dropSelf(ModBlocks.GEOTHERMAL_VENT.get());
 

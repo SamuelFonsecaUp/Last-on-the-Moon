@@ -136,6 +136,27 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile sporeLanternModel = models().getExistingFile(modLoc("block/spore_lantern_mushroom"));
         simpleBlockWithItem(ModBlocks.SPORE_LANTERN_MUSHROOM.get(), sporeLanternModel);
 
+        ModelFile vineHead1 = models().cross("glowing_selenite_vines_1", modLoc("block/glowing_selenite_vines_1")).renderType("cutout");
+        ModelFile vineHead2 = models().cross("glowing_selenite_vines_2", modLoc("block/glowing_selenite_vines_2")).renderType("cutout");
+        simpleBlock(
+                ModBlocks.GLOWING_SELENITE_VINES.get(),
+                ConfiguredModel.builder()
+                        .modelFile(vineHead1).weight(1).nextModel()
+                        .modelFile(vineHead2).weight(1)
+                        .build()
+        );
+        ModelFile vineBody1 = models().cross("glowing_selenite_vines_plant_1", modLoc("block/glowing_selenite_vines_plant_1")).renderType("cutout");
+        ModelFile vineBody2 = models().cross("glowing_selenite_vines_plant_2", modLoc("block/glowing_selenite_vines_plant_2")).renderType("cutout");
+        simpleBlock(
+                ModBlocks.GLOWING_SELENITE_VINES_PLANT.get(),
+                ConfiguredModel.builder()
+                        .modelFile(vineBody1).weight(1).nextModel()
+                        .modelFile(vineBody2).weight(1)
+                        .build()
+        );
+        itemModels().withExistingParent("glowing_selenite_vines", mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/glowing_selenite_vines"));
+
         ModelFile airlockParticleModel = models().getBuilder("block/spaceship_airlock_door")
                 .texture("particle", modLoc("block/spaceship_airlock_door"));
         getVariantBuilder(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())

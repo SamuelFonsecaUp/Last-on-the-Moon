@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/glowing_selenite_vines_1"
+      },
+      {
+        "model": "lastonthemoon:block/glowing_selenite_vines_2"
+      }
+    ]
+  }
+}

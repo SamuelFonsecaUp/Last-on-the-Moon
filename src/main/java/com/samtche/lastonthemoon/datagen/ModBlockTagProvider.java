@@ -116,5 +116,9 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
                 .add(ModBlocks.SPORE_GEYSER.get())
                 .add(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
+
+        tag(BlockTags.CLIMBABLE)
+                .add(ModBlocks.GLOWING_SELENITE_VINES.get())
+                .add(ModBlocks.GLOWING_SELENITE_VINES_PLANT.get());
     }
 }

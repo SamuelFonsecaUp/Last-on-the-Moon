@@ -392,6 +392,27 @@ public final class ModBlocks {
                     .lightLevel(state -> 14)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
     );
+    public static final DeferredBlock<Block> GLOWING_SELENITE_VINES = registerBlock(
+            "glowing_selenite_vines",
+            () -> new com.samtche.lastonthemoon.block.GlowingSeleniteVinesBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .noCollission()
+                    .randomTicks()
+                    .instabreak()
+                    .sound(SoundType.VINE)
+                    .lightLevel(state -> 11)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    );
+    public static final DeferredBlock<Block> GLOWING_SELENITE_VINES_PLANT = BLOCKS.register(
+            "glowing_selenite_vines_plant",
+            () -> new com.samtche.lastonthemoon.block.GlowingSeleniteVinesPlantBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN)
+                    .noCollission()
+                    .instabreak()
+                    .sound(SoundType.VINE)
+                    .lightLevel(state -> 11)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    );
     public static final DeferredBlock<Block> SELENITE_SOIL = registerBlock(
             "selenite_soil",
             () -> new Block(BlockBehaviour.Properties.of()
