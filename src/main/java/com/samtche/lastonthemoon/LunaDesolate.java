@@ -2,6 +2,8 @@ package com.samtche.lastonthemoon;
 
 import com.mojang.logging.LogUtils;
 import com.samtche.lastonthemoon.client.ModClientConfig;
+import com.samtche.lastonthemoon.config.ModCommonConfig;
+import com.samtche.lastonthemoon.config.ModServerConfig;
 import com.samtche.lastonthemoon.registry.ModArmorMaterials;
 import com.samtche.lastonthemoon.registry.ModAttachments;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
@@ -32,6 +34,8 @@ public class LunaDesolate {
 
     public LunaDesolate(IEventBus modEventBus, ModContainer modContainer) {
         modContainer.registerConfig(ModConfig.Type.CLIENT, ModClientConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.COMMON, ModCommonConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, ModServerConfig.SPEC);
         ModDataComponents.register(modEventBus);
         ModAttachments.register(modEventBus);
         ModArmorMaterials.register(modEventBus);

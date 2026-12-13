@@ -18,6 +18,7 @@ import com.samtche.lastonthemoon.item.OxygenTankItem;
 import com.samtche.lastonthemoon.registry.ModAttachments;
 import com.samtche.lastonthemoon.registry.ModBlocks;
 import com.samtche.lastonthemoon.registry.ModItems;
+import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
 import com.samtche.lastonthemoon.worldgen.ModWorldGen;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.DeltaTracker;
@@ -83,7 +84,7 @@ public final class EvaVisorHudOverlay {
         int h = graphics.guiHeight();
         Font font = mc.font;
         boolean pt = ModClientConfig.isPortuguese(mc);
-        boolean isOnMoon = player.level().dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS);
+        boolean isOnMoon = LunarEnvironmentHelper.isMoon(player.level());
 
         // Dark-red vision overlay whenever player exceeds armor corruption tolerance
         renderCorruptionDarkRedVision(graphics, w, h, player);

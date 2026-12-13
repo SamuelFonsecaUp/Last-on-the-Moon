@@ -23,6 +23,20 @@ public class ModLanguageProvider extends LanguageProvider {
 
         if ("pt_br".equals(locale)) {
             add("container.lastonthemoon.eva_suit", "Mochila Modular — Traje EVA Tier 1");
+            add("container.lastonthemoon.oxygen_sealer", "Selador de Ambiente");
+            add("container.lastonthemoon.alloy_smelter", "Forno de Arco / Ligas");
+            add("container.lastonthemoon.electrolyzer", "Eletrolisador Lunar");
+            add("container.lastonthemoon.electrostatic_separator", "Separador Eletrostático");
+            add("container.lastonthemoon.hydroponic_planter", "Estufa Hidropônica UV");
+            add("container.lastonthemoon.cosmic_collector", "Coletor Cósmico");
+            add("container.lastonthemoon.hydrogen_generator", "Gerador a Hidrogênio");
+            add("container.lastonthemoon.crimson_rtg_generator", "Reator RTG Carmesim");
+            add("message.lastonthemoon.vacuum.no_combustion", "[VÁCUO] Sem oxigênio para manter combustão.");
+            add("message.lastonthemoon.vacuum.no_ignition", "[VÁCUO] Ignição impossível sem atmosfera.");
+            add("message.lastonthemoon.vacuum.water_sublimated", "[VÁCUO] Água sublimou instantaneamente na baixa pressão.");
+            add("message.lastonthemoon.vacuum.no_elytra", "[AERODINÂMICA] Sem atmosfera para sustentação de Elytra.");
+            add("message.lastonthemoon.vacuum.no_firework", "[VÁCUO] Propulsão química padrão inoperante.");
+            add("message.lastonthemoon.vacuum.pressurize_bed", "[ALERTA] Pressurize o módulo antes de repousar ou definir respawn.");
             add("key.categories.lastonthemoon", "Last on the Moon");
             add("key.lastonthemoon.open_suit_menu", "Abrir Mochila do Traje EVA");
             add("key.lastonthemoon.hud_scale_up", "Aumentar Escala da HUD EVA");
@@ -171,6 +185,20 @@ public class ModLanguageProvider extends LanguageProvider {
             add("entity.lastonthemoon.spore_lure", "Isca-de-Esporos");
         } else {
             add("container.lastonthemoon.eva_suit", "Modular Backpack — Tier 1 EVA Suit");
+            add("container.lastonthemoon.oxygen_sealer", "Oxygen Sealer");
+            add("container.lastonthemoon.alloy_smelter", "Arc / Alloy Smelter");
+            add("container.lastonthemoon.electrolyzer", "Lunar Electrolyzer");
+            add("container.lastonthemoon.electrostatic_separator", "Electrostatic Separator");
+            add("container.lastonthemoon.hydroponic_planter", "UV Hydroponic Planter");
+            add("container.lastonthemoon.cosmic_collector", "Cosmic Collector");
+            add("container.lastonthemoon.hydrogen_generator", "Hydrogen Generator");
+            add("container.lastonthemoon.crimson_rtg_generator", "Crimson RTG Reactor");
+            add("message.lastonthemoon.vacuum.no_combustion", "[VACUUM] No oxygen to sustain combustion.");
+            add("message.lastonthemoon.vacuum.no_ignition", "[VACUUM] Ignition impossible without atmosphere.");
+            add("message.lastonthemoon.vacuum.water_sublimated", "[VACUUM] Water sublimated instantly in low pressure.");
+            add("message.lastonthemoon.vacuum.no_elytra", "[AERODYNAMICS] No atmosphere for Elytra lift.");
+            add("message.lastonthemoon.vacuum.no_firework", "[VACUUM] Standard chemical propulsion inoperative.");
+            add("message.lastonthemoon.vacuum.pressurize_bed", "[ALERT] Pressurize the module before sleeping or setting spawn.");
             add("key.categories.lastonthemoon", "Last on the Moon");
             add("key.lastonthemoon.open_suit_menu", "Open EVA Suit Backpack");
             add("key.lastonthemoon.hud_scale_up", "Increase EVA HUD Scale");

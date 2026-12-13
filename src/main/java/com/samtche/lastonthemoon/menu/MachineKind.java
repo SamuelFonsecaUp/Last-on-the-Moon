@@ -1,5 +1,9 @@
 package com.samtche.lastonthemoon.menu;
 
+import net.minecraft.network.chat.Component;
+
+import java.util.Locale;
+
 /**
  * Defines UI layout metadata for each Last on the Moon machine/generator.
  */
@@ -28,6 +32,21 @@ public enum MachineKind {
         this.isGenerator = isGenerator;
         this.defaultTitle = defaultTitle;
         this.badge = badge;
+    }
+
+    public Component getDisplayName() {
+        return Component.translatable("container.lastonthemoon." + name().toLowerCase(Locale.ROOT));
+    }
+
+    public static MachineKind byName(String name) {
+        if (name != null) {
+            for (MachineKind kind : values()) {
+                if (kind.name().equals(name)) {
+                    return kind;
+                }
+            }
+        }
+        return ELECTROLYZER;
     }
 
     public static MachineKind byOrdinal(int ordinal) {

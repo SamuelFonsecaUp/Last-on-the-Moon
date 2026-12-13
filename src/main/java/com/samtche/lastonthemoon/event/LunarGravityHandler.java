@@ -1,7 +1,8 @@
 package com.samtche.lastonthemoon.event;
 
 import com.samtche.lastonthemoon.LunaDesolate;
-import com.samtche.lastonthemoon.worldgen.ModWorldGen;
+import com.samtche.lastonthemoon.config.ModServerConfig;
+import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -22,20 +23,6 @@ public final class LunarGravityHandler {
     private static final ResourceLocation LUNAR_SAFE_FALL_ID =
             ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "lunar_safe_fall");
 
-    private static final AttributeModifier LUNAR_GRAVITY_MODIFIER = new AttributeModifier(
-            LUNAR_GRAVITY_ID,
-            -0.65,
-            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-    );
-    private static final AttributeModifier LUNAR_SAFE_FALL_MODIFIER = new AttributeModifier(
-            LUNAR_SAFE_FALL_ID,
-            5.0,
-            AttributeModifier.Operation.ADD_VALUE
-    );
-
-    private LunarGravityHandler() {
-    }
-
     @SubscribeEvent
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
@@ -43,9 +30,19 @@ public final class LunarGravityHandler {
             return;
         }
 
-        boolean isOnMoon = player.level().dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS);
-        syncModifier(player.getAttribute(Attributes.GRAVITY), LUNAR_GRAVITY_ID, LUNAR_GRAVITY_MODIFIER, isOnMoon);
-        syncModifier(player.getAttribute(Attributes.SAFE_FALL_DISTANCE), LUNAR_SAFE_FALL_ID, LUNAR_SAFE_FALL_MODIFIER, isOnMoon);
+        boolean isOnMoon = LunarEnvironmentHelper.isMoon(player.level());
+        AttributeModifier gravityMod = new AttributeModifier(
+                LUNAR_GRAVITY_ID,
+                ModServerConfig.lunarGravityDelta(),
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+        );
+        AttributeModifier safeFallMod = new AttributeModifier(
+                LUNAR_SAFE_FALL_ID,
+                ModServerConfig.lunarSafeFallBonus(),
+                AttributeModifier.Operation.ADD_VALUE
+        );
+        syncModifier(player.getAttribute(Attributes.GRAVITY), LUNAR_GRAVITY_ID, gravityMod, isOnMoon);
+        syncModifier(player.getAttribute(Attributes.SAFE_FALL_DISTANCE), LUNAR_SAFE_FALL_ID, safeFallMod, isOnMoon);
     }
 
     private static void syncModifier(AttributeInstance instance, ResourceLocation id,

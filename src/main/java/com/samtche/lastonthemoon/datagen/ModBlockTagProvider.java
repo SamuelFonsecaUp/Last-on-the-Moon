@@ -2,6 +2,7 @@ package com.samtche.lastonthemoon.datagen;
 
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.registry.ModBlocks;
+import com.samtche.lastonthemoon.registry.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
@@ -118,5 +119,32 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(BlockTags.CLIMBABLE)
                 .add(ModBlocks.GLOWING_SELENITE_VINES.get())
                 .add(ModBlocks.GLOWING_SELENITE_VINES_PLANT.get());
+
+        tag(ModTags.Blocks.CORRUPTION_SOURCES)
+                .add(ModBlocks.CORRUPTED_REGOLITH.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_REGOLITH.get())
+                .add(ModBlocks.CRIMSON_BIOMASS_BLOCK.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_BASALT.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_ICE.get())
+                .add(ModBlocks.SPORE_GEYSER.get())
+                .add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
+                .add(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES.get())
+                .add(ModBlocks.CRIMSON_SPORE_POD.get())
+                .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
+                .add(ModBlocks.INFESTED_ANORTHOSITE.get());
+
+        tag(ModTags.Blocks.BLUE_ENERGY_SOURCES)
+                .add(ModBlocks.LUNAR_PANEL.get())
+                .add(ModBlocks.OXYGEN_SEALER.get())
+                .add(ModBlocks.ELECTROLYZER.get())
+                .add(ModBlocks.HYDROGEN_GENERATOR.get())
+                .add(ModBlocks.GEOTHERMAL_SIPHON.get())
+                .add(ModBlocks.FABRICATION_BENCH.get())
+                .add(ModBlocks.OXYGEN_FERN.get())
+                .add(ModBlocks.SPORE_LANTERN_MUSHROOM.get())
+                .add(ModBlocks.THERMAL_BERRY_BUSH.get())
+                .add(ModBlocks.GLOWING_SELENITE_VINES.get())
+                .add(ModBlocks.ICICLE.get())
+                .add(ModBlocks.LUNAR_ICE.get());
     }
 }

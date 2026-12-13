@@ -137,7 +137,7 @@ public class SimpleMachineBlock extends BaseEntityBlock {
 
         player.openMenu(be, buf -> {
             buf.writeBlockPos(pos);
-            buf.writeVarInt(be.getMachineKind().ordinal());
+            buf.writeUtf(be.getMachineKind().name());
         });
         return ItemInteractionResult.CONSUME;
     }

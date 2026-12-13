@@ -5,6 +5,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Configs `COMMON` (`ModCommonConfig`) e `SERVER` (`ModServerConfig`) com todos os números de balanceamento atuais como padrão (oxigênio máximo, gravidade lunar, taxas de geração de FE e intervalo de sync, B-27).
+- `ModTags` (`corruption_sources`, `blue_energy_sources`, `oxygen_tanks`, `corrupted_items`, `corrupted_mobs`, `vacuum`) e geração via datagen (`ModBlockTagProvider`, `ModItemTagProvider`, `ModEntityTypeTagProvider`, B-26).
 - Receitas novas (B-02, decisão D8): estufa hidropônica com musgo lunar no lugar da terra (a receita com terra continua) e 8 regolito lunar + 1 cristal carmesim → 8 regolito lunar corrompido. Com elas, todo item do mod pode ser obtido em sobrevivência. Impacto na economia: a estufa passa a ser craftável na Lua; o regolito corrompido é decorativo e perigoso (contato com corrupção).
 - Separador eletrostático aceita poeira lunar (→ silício bruto, 25% de chance de pó de quartzo lunar no slot raro, +125 mB de O₂ para a sala) e cristal de hélio-3 (→ pó de hélio-3) (B-02, decisão D8). Impacto na economia: `raw_silicon`, `lunar_quartz_dust` e `helium3_dust` ganham fonte, o que destrava tanques T2–T4 e eterno, os 4 módulos do traje, o capacete e o tanque básico por receita, e os circuitos T4/T5. O O₂ por regolito não muda (1 regolito = 4 poeiras × 125 mB = 500 mB); o pó de He-3 volta a cristal na fornalha 1:1, sem ganho em ciclo.
 - Solo de selenita e vents geotérmicos passam a gerar nas cavernas da floresta escondida (B-02, decisão D8): manchas de até 16 blocos de solo (6 por chunk, Y −32 a 46) e veios de até 3 vents (3 por chunk, Y −48 a 40), só em chunks novos. Impacto na economia: o sifão geotérmico (100 FE/t) deixa de ser inútil e vira a primeira fonte de energia sem circuito, o que destrava a fundidora, o silício e os circuitos.
@@ -25,5 +27,9 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 - CI: `gradlew` sem bit de execução fazia todo build do GitHub Actions falhar (B-01). O workflow agora roda testes, confere se `src/generated` está em dia e publica o jar.
 
 ### Changed
+- Centralizada a detecção de ambiente lunar em `LunarEnvironmentHelper.isMoon` (com suporte à tag `lastonthemoon:vacuum`, B-26).
+- Unificada a distribuição de energia para vizinhos em `EnergyHelper.pushEnergyToNeighbors` (B-28) e substituído `MachineKind.ordinal()` por nome na rede (`MachineMenu` / `SimpleMachineBlock`).
+- Otimizada a sincronização de attachments em `PlayerOxygenHandler` (`setIfChanged`, evitando pacotes redundantes por tick, B-17).
+- Internacionalizados os títulos de `MachineKind` (`container.lastonthemoon.*`) e mensagens de vácuo em `LunarPhysicsEvents` (`message.lastonthemoon.vacuum.*`, B-11 parte 1).
 - Removido o atributo depreciado `bus` de dois `@EventBusSubscriber` (mesmo registro de eventos; some o aviso de compilação).
 - Nenhuma mudança de jogabilidade.

@@ -35,7 +35,7 @@ public final class VacuumAcousticsHandler {
         if (player == null || original == null) {
             return;
         }
-        boolean isOnMoon = player.level().dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS);
+        boolean isOnMoon = com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper.isMoon(player.level());
         if (!isOnMoon || player.getData(ModAttachments.IN_PRESSURIZED_AREA)) {
             return;
         }

@@ -1,5 +1,6 @@
 package com.samtche.lastonthemoon.block.entity;
 
+import com.samtche.lastonthemoon.config.ModServerConfig;
 import com.samtche.lastonthemoon.menu.MachineKind;
 import com.samtche.lastonthemoon.menu.MachineMenu;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
@@ -37,7 +38,7 @@ public class CosmicCollectorBlockEntity extends AbstractMachineBlockEntity {
             return;
         }
         if (level.canSeeSky(pos.above())) {
-            be.energyStorage.addInternal(FE_PER_TICK);
+            be.energyStorage.addInternal(ModServerConfig.cosmicCollectorFe());
             be.setChanged();
         }
         be.pushEnergyToNeighbors(level, 100);

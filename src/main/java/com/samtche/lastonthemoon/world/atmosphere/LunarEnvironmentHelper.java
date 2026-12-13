@@ -2,6 +2,7 @@ package com.samtche.lastonthemoon.world.atmosphere;
 
 import com.samtche.lastonthemoon.block.entity.OxygenSealerBlockEntity;
 import com.samtche.lastonthemoon.registry.ModAttachments;
+import com.samtche.lastonthemoon.registry.ModTags;
 import com.samtche.lastonthemoon.worldgen.ModWorldGen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -18,7 +19,8 @@ public final class LunarEnvironmentHelper {
     }
 
     public static boolean isMoon(Level level) {
-        return level != null && level.dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS);
+        return level != null && (level.dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS)
+                || level.dimensionTypeRegistration().is(ModTags.DimensionTypes.VACUUM));
     }
 
     /**

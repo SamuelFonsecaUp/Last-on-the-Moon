@@ -1,7 +1,9 @@
 package com.samtche.lastonthemoon.event;
 
 import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.config.ModCommonConfig;
 import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -78,7 +80,7 @@ public final class LunarPhysicsEvents {
             }
             if (event.getEntity() instanceof Player player && !level.isClientSide()) {
                 player.displayClientMessage(
-                        Component.literal("§c[VÁCUO] Sem oxigênio para manter combustão."), true);
+                        Component.translatable("message.lastonthemoon.vacuum.no_combustion").withStyle(ChatFormatting.RED), true);
             }
         }
     }
@@ -98,7 +100,7 @@ public final class LunarPhysicsEvents {
             level.playSound(null, targetPos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 0.6F, 0.8F);
             if (!level.isClientSide()) {
                 event.getEntity().displayClientMessage(
-                        Component.literal("§c[VÁCUO] Ignição impossível sem atmosfera."), true);
+                        Component.translatable("message.lastonthemoon.vacuum.no_ignition").withStyle(ChatFormatting.RED), true);
             }
         }
     }
@@ -124,7 +126,7 @@ public final class LunarPhysicsEvents {
             }
             if (!level.isClientSide()) {
                 event.getEntity().displayClientMessage(
-                        Component.literal("§b[VÁCUO] Água sublimou instantaneamente na baixa pressão."), true);
+                        Component.translatable("message.lastonthemoon.vacuum.water_sublimated").withStyle(ChatFormatting.AQUA), true);
             }
         }
     }
@@ -158,7 +160,7 @@ public final class LunarPhysicsEvents {
             player.stopFallFlying();
             if (!level.isClientSide() && player.tickCount % 20 == 0) {
                 player.displayClientMessage(
-                        Component.literal("§e[AERODINÂMICA] Sem atmosfera para sustentação de Elytra."), true);
+                        Component.translatable("message.lastonthemoon.vacuum.no_elytra").withStyle(ChatFormatting.YELLOW), true);
             }
         }
     }
@@ -174,7 +176,7 @@ public final class LunarPhysicsEvents {
             event.setCanceled(true);
             if (!level.isClientSide()) {
                 event.getEntity().displayClientMessage(
-                        Component.literal("§c[VÁCUO] Propulsão química padrão inoperante."), true);
+                        Component.translatable("message.lastonthemoon.vacuum.no_firework").withStyle(ChatFormatting.RED), true);
             }
         }
     }
@@ -193,7 +195,7 @@ public final class LunarPhysicsEvents {
             event.setCanceled(true);
             if (!level.isClientSide()) {
                 event.getEntity().displayClientMessage(
-                        Component.literal("§c[ALERTA] Pressurize o módulo antes de repousar ou definir respawn."), true);
+                        Component.translatable("message.lastonthemoon.vacuum.pressurize_bed").withStyle(ChatFormatting.RED), true);
             }
         }
     }
@@ -207,6 +209,9 @@ public final class LunarPhysicsEvents {
         EntityType<?> type = event.getEntity().getType();
         String namespace = EntityType.getKey(type).getNamespace();
         if (!LunaDesolate.MODID.equals(namespace)) {
+            if (!ModCommonConfig.blockVanillaMoonSpawns()) {
+                return;
+            }
             MobCategory category = type.getCategory();
             if (category == MobCategory.MONSTER
                     || category == MobCategory.CREATURE

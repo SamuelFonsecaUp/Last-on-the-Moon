@@ -1,5 +1,7 @@
 package com.samtche.lastonthemoon.block.entity;
 
+import com.samtche.lastonthemoon.block.HydrogenGeneratorBlock;
+import com.samtche.lastonthemoon.config.ModServerConfig;
 import com.samtche.lastonthemoon.menu.MachineKind;
 import com.samtche.lastonthemoon.menu.MachineMenu;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
@@ -57,12 +59,12 @@ public class HydrogenGeneratorBlockEntity extends AbstractMachineBlockEntity {
         }
         if (be.burnTicks > 0) {
             be.burnTicks--;
-            be.energyStorage.addInternal(FE_PER_TICK);
+            be.energyStorage.addInternal(ModServerConfig.hydrogenGeneratorFe());
             be.setChanged();
         }
         boolean isLit = be.burnTicks > 0;
-        if (state.hasProperty(com.samtche.lastonthemoon.block.HydrogenGeneratorBlock.LIT)
-                && state.getValue(com.samtche.lastonthemoon.block.HydrogenGeneratorBlock.LIT) != isLit) {
+        if (state.hasProperty(HydrogenGeneratorBlock.LIT)
+                && state.getValue(HydrogenGeneratorBlock.LIT) != isLit) {
             level.setBlock(pos, state.setValue(com.samtche.lastonthemoon.block.HydrogenGeneratorBlock.LIT, isLit), 3);
         }
         be.pushEnergyToNeighbors(level, 250);

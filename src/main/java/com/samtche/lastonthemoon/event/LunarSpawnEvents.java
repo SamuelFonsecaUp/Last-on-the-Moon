@@ -1,6 +1,7 @@
 package com.samtche.lastonthemoon.event;
 
 import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
 import com.samtche.lastonthemoon.worldgen.CrashedSurveyVesselBuilder;
 import com.samtche.lastonthemoon.worldgen.LunarSpawnSavedData;
 import com.samtche.lastonthemoon.worldgen.ModWorldGen;
@@ -35,7 +36,7 @@ public final class LunarSpawnEvents {
         if (!serverLevel.dimension().equals(Level.OVERWORLD)) {
             return;
         }
-        if (!serverLevel.dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS)) {
+        if (!LunarEnvironmentHelper.isMoon(serverLevel)) {
             return;
         }
 
@@ -122,7 +123,7 @@ public final class LunarSpawnEvents {
         }
         ServerLevel level = player.serverLevel();
         if (!level.dimension().equals(Level.OVERWORLD)
-                || !level.dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS)) {
+                || !LunarEnvironmentHelper.isMoon(level)) {
             return;
         }
 

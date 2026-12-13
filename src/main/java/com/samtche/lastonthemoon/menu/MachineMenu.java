@@ -35,7 +35,7 @@ public class MachineMenu extends AbstractContainerMenu {
 
     public static MachineMenu fromNetwork(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
-        MachineKind kind = MachineKind.byOrdinal(buf.readVarInt());
+        MachineKind kind = MachineKind.byName(buf.readUtf());
         BlockEntity be = playerInventory.player.level().getBlockEntity(pos);
         IItemHandler handler = be instanceof AbstractMachineBlockEntity m
                 ? m.getItemHandler()

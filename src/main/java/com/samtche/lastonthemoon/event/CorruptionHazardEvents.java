@@ -5,7 +5,7 @@ import com.samtche.lastonthemoon.entity.AnorthositeTortoiseEntity;
 import com.samtche.lastonthemoon.entity.CorruptedDrillDroneEntity;
 import com.samtche.lastonthemoon.entity.LunarCrawlerEntity;
 import com.samtche.lastonthemoon.entity.ResonanceCystEntity;
-import com.samtche.lastonthemoon.registry.ModBlocks;
+import com.samtche.lastonthemoon.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -62,14 +62,6 @@ public final class CorruptionHazardEvents {
     }
 
     private static boolean isCorruptionBlock(BlockState state) {
-        return state.is(ModBlocks.CORRUPTED_REGOLITH.get())
-                || state.is(ModBlocks.CORRUPTED_LUNAR_REGOLITH.get())
-                || state.is(ModBlocks.CRIMSON_BIOMASS_BLOCK.get())
-                || state.is(ModBlocks.CORRUPTED_LUNAR_BASALT.get())
-                || state.is(ModBlocks.CORRUPTED_LUNAR_ICE.get())
-                || state.is(ModBlocks.SPORE_GEYSER.get())
-                || state.is(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
-                || state.is(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES.get())
-                || state.is(ModBlocks.CRIMSON_SPORE_POD.get());
+        return state.is(ModTags.Blocks.CORRUPTION_SOURCES);
     }
 }

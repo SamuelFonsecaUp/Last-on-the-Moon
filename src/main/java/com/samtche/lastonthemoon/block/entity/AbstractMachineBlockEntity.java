@@ -79,7 +79,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
 
     @Override
     public Component getDisplayName() {
-        return Component.literal(getMachineKind().defaultTitle);
+        return getMachineKind().getDisplayName();
     }
 
     @Override
@@ -99,21 +99,7 @@ public abstract class AbstractMachineBlockEntity extends BlockEntity implements 
     }
 
     protected void pushEnergyToNeighbors(Level level, int maxPushPerFace) {
-        if (energyStorage.getEnergyStored() <= 0) {
-            return;
-        }
-        for (Direction dir : Direction.values()) {
-            BlockPos neighborPos = worldPosition.relative(dir);
-            IEnergyStorage target = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, dir.getOpposite());
-            if (target != null && target.canReceive()) {
-                int toSend = Math.min(maxPushPerFace, energyStorage.getEnergyStored());
-                int accepted = target.receiveEnergy(toSend, false);
-                if (accepted > 0) {
-                    energyStorage.extractInternal(accepted);
-                    setChanged();
-                }
-            }
-        }
+        EnergyHelper.pushEnergyToNeighbors(this, level, energyStorage, maxPushPerFace, null);
     }
 
     @Override

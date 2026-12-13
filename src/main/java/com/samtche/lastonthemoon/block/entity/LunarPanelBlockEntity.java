@@ -1,5 +1,6 @@
 package com.samtche.lastonthemoon.block.entity;
 
+import com.samtche.lastonthemoon.config.ModServerConfig;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
 import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
 import net.minecraft.core.BlockPos;
@@ -44,7 +45,7 @@ public class LunarPanelBlockEntity extends BlockEntity {
             be.energyStorage.addInternal(generated);
             be.setChanged();
         }
-        be.pushEnergyToNeighbors(level);
+        EnergyHelper.pushEnergyToNeighbors(be, level, be.energyStorage, MAX_EXTRACT, Direction.UP);
     }
 
     private int computeSolarGeneration(Level level, BlockPos pos) {
@@ -55,7 +56,7 @@ public class LunarPanelBlockEntity extends BlockEntity {
         double cos = Math.cos(sunAngle * Math.PI * 2.0);
         int baseRate;
         if (cos > 0.0) {
-            baseRate = Math.max(24, (int) Math.round(PEAK_GENERATION * cos));
+            baseRate = Math.max(24, (int) Math.round(ModServerConfig.lunarPanelPeakFe() * cos));
         } else {
             // Ambient lunar/cosmic generation at night under open sky
             baseRate = 16;
@@ -64,27 +65,6 @@ public class LunarPanelBlockEntity extends BlockEntity {
             return Math.max(4, baseRate / 2);
         }
         return baseRate;
-    }
-
-    private void pushEnergyToNeighbors(Level level) {
-        if (energyStorage.getEnergyStored() <= 0) {
-            return;
-        }
-        for (Direction dir : Direction.values()) {
-            if (dir == Direction.UP) {
-                continue;
-            }
-            BlockPos neighborPos = worldPosition.relative(dir);
-            IEnergyStorage target = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, dir.getOpposite());
-            if (target != null && target.canReceive()) {
-                int toSend = Math.min(MAX_EXTRACT, energyStorage.getEnergyStored());
-                int accepted = target.receiveEnergy(toSend, false);
-                if (accepted > 0) {
-                    energyStorage.extractInternal(accepted);
-                    setChanged();
-                }
-            }
-        }
     }
 
     @Override

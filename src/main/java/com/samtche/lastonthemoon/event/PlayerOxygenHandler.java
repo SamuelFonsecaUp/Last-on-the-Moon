@@ -2,13 +2,15 @@ package com.samtche.lastonthemoon.event;
 
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.block.entity.OxygenSealerBlockEntity;
+import com.samtche.lastonthemoon.config.ModServerConfig;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.DroneBatteryItem;
 import com.samtche.lastonthemoon.item.OxygenTankItem;
 import com.samtche.lastonthemoon.registry.ModAttachments;
 import com.samtche.lastonthemoon.registry.ModBlocks;
 import com.samtche.lastonthemoon.registry.ModItems;
-import com.samtche.lastonthemoon.worldgen.ModWorldGen;
+import com.samtche.lastonthemoon.registry.ModTags;
+import com.samtche.lastonthemoon.world.atmosphere.LunarEnvironmentHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -35,9 +37,14 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  */
 @EventBusSubscriber(modid = LunaDesolate.MODID)
 public final class PlayerOxygenHandler {
-    private static final int MAX_LUNG_OXYGEN = 6000;
-
     private PlayerOxygenHandler() {
+    }
+
+    private static <T> void setIfChanged(Player player, java.util.function.Supplier<net.neoforged.neoforge.attachment.AttachmentType<T>> type, T value) {
+        T current = player.getData(type);
+        if (!java.util.Objects.equals(current, value)) {
+            player.setData(type, value);
+        }
     }
 
     @SubscribeEvent
@@ -46,6 +53,8 @@ public final class PlayerOxygenHandler {
         if (player.level().isClientSide()) {
             return;
         }
+
+        int maxLung = ModServerConfig.maxLungOxygen();
 
         // Decay sonic interference
         int interference = player.getData(ModAttachments.SONIC_INTERFERENCE);
@@ -61,9 +70,9 @@ public final class PlayerOxygenHandler {
             handlePoweredModules(player, chest);
         }
 
-        boolean isOnMoon = player.level().dimensionType().effectsLocation().equals(ModWorldGen.LUNAR_SKY_EFFECTS);
+        boolean isOnMoon = LunarEnvironmentHelper.isMoon(player.level());
         if (!isOnMoon) {
-            player.setData(ModAttachments.IN_PRESSURIZED_AREA, false);
+            setIfChanged(player, ModAttachments.IN_PRESSURIZED_AREA, false);
             return;
         }
 
@@ -71,11 +80,11 @@ public final class PlayerOxygenHandler {
         boolean pressurized = player.getData(ModAttachments.IN_PRESSURIZED_AREA);
         if (player.tickCount % 10 == 0) {
             pressurized = OxygenSealerBlockEntity.isPositionPressurized(player.level(), player.blockPosition());
-            player.setData(ModAttachments.IN_PRESSURIZED_AREA, pressurized);
+            setIfChanged(player, ModAttachments.IN_PRESSURIZED_AREA, pressurized);
             if (!pressurized && !player.isCreative() && !player.isSpectator() && isNearOxygenFern(player)) {
                 int lung = player.getData(ModAttachments.PLAYER_OXYGEN);
-                if (lung < MAX_LUNG_OXYGEN) {
-                    player.setData(ModAttachments.PLAYER_OXYGEN, Math.min(MAX_LUNG_OXYGEN, lung + 12));
+                if (lung < maxLung) {
+                    setIfChanged(player, ModAttachments.PLAYER_OXYGEN, Math.min(maxLung, lung + 12));
                 }
             }
         }
@@ -89,8 +98,8 @@ public final class PlayerOxygenHandler {
         if (pressurized) {
             // Pressurized base: refill lung O2 & suit tank, clear electrostatic dust & hypothermia
             int lung = player.getData(ModAttachments.PLAYER_OXYGEN);
-            if (lung < MAX_LUNG_OXYGEN) {
-                player.setData(ModAttachments.PLAYER_OXYGEN, Math.min(MAX_LUNG_OXYGEN, lung + 10));
+            if (lung < maxLung) {
+                setIfChanged(player, ModAttachments.PLAYER_OXYGEN, Math.min(maxLung, lung + 10));
             }
             if (wearingSuit) {
                 ItemStack tankStack = BasicEvaChestplateItem.getSlotStack(chest, BasicEvaChestplateItem.SLOT_OXYGEN);
@@ -107,7 +116,7 @@ public final class PlayerOxygenHandler {
             }
             int hypo = player.getData(ModAttachments.HYPOTHERMIA_TICKS);
             if (hypo > 0) {
-                player.setData(ModAttachments.HYPOTHERMIA_TICKS, Math.max(0, hypo - 5));
+                setIfChanged(player, ModAttachments.HYPOTHERMIA_TICKS, Math.max(0, hypo - 5));
             }
             return;
         }
@@ -128,11 +137,11 @@ public final class PlayerOxygenHandler {
         int hypo = player.getData(ModAttachments.HYPOTHERMIA_TICKS);
         if (heated) {
             if (hypo > 0) {
-                player.setData(ModAttachments.HYPOTHERMIA_TICKS, Math.max(0, hypo - 2));
+                setIfChanged(player, ModAttachments.HYPOTHERMIA_TICKS, Math.max(0, hypo - 2));
             }
         } else {
             int nextHypo = Math.min(200, hypo + 1);
-            player.setData(ModAttachments.HYPOTHERMIA_TICKS, nextHypo);
+            setIfChanged(player, ModAttachments.HYPOTHERMIA_TICKS, nextHypo);
             if (nextHypo >= 160 && player.tickCount % 40 == 0) {
                 player.hurt(player.damageSources().freeze(), 1.0F);
             }
@@ -173,15 +182,15 @@ public final class PlayerOxygenHandler {
             if (remainingDrain > 0) {
                 int lung = player.getData(ModAttachments.PLAYER_OXYGEN);
                 int newLung = Math.max(0, lung - remainingDrain);
-                player.setData(ModAttachments.PLAYER_OXYGEN, newLung);
+                setIfChanged(player, ModAttachments.PLAYER_OXYGEN, newLung);
                 if (newLung == 0 && player.tickCount % 20 == 0) {
                     player.hurt(player.damageSources().drown(), 2.0F);
                 }
             } else {
                 // Refill lung reserve slowly if tank is supplying O2
                 int lung = player.getData(ModAttachments.PLAYER_OXYGEN);
-                if (lung < MAX_LUNG_OXYGEN && player.tickCount % 2 == 0) {
-                    player.setData(ModAttachments.PLAYER_OXYGEN, Math.min(MAX_LUNG_OXYGEN, lung + 2));
+                if (lung < maxLung && player.tickCount % 2 == 0) {
+                    setIfChanged(player, ModAttachments.PLAYER_OXYGEN, Math.min(maxLung, lung + 2));
                 }
             }
         }
@@ -351,9 +360,7 @@ public final class PlayerOxygenHandler {
                 if (mob == player) {
                     continue;
                 }
-                String cls = mob.getClass().getSimpleName();
-                if (cls.equals("LunarCrawlerEntity") || cls.equals("ResonanceCystEntity")
-                        || cls.equals("CorruptedDrillDroneEntity")) {
+                if (mob.getType().is(ModTags.EntityTypes.CORRUPTED_MOBS)) {
                     delta += 8;
                     break;
                 }
@@ -362,8 +369,7 @@ public final class PlayerOxygenHandler {
             // Carrying corrupted items in inventory gives subtle buildup
             for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
                 ItemStack stack = player.getInventory().getItem(i);
-                if (!stack.isEmpty() && (stack.is(ModItems.CRIMSON_SHARD.get())
-                        || stack.is(ModBlocks.CRIMSON_BIOMASS_BLOCK.get().asItem()))) {
+                if (!stack.isEmpty() && stack.is(ModTags.Items.CORRUPTED_ITEMS)) {
                     delta += 2;
                     break;
                 }

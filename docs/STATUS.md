@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | :--- | :--- |
-| Fase atual | **Fase 1 concluída** (PR #2, mesclado na `main` em 13/12/2026). Próxima: **Fase 2 — Fundação de código** (guia §5). |
+| Fase atual | **Fase 2 em andamento** (branch `overhaul/fase-02-fundacao-codigo`: B-27, B-26, B-28 parte, B-17 e B-11 parte 1 implementados e validados). |
 | Histórico | Fase 0 = PR #1 (`8c1c865`). Fase 1 = PR #2. O dono (SamuelFonsecaUp) continua commitando direto na `main`. |
 | Baseline de comportamento | Congelado em `docs/baseline/behavior-5961af2.md` (estado do upstream quando a Fase 0 entrou). O vivo é `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, já com as mudanças do upstream até o `05ef2ae` e as da Fase 1. |
 | Acesso | `gh` autenticado como `ppedrolacerda`, colaboradora com escrita no repositório desde 13/12/2026. |

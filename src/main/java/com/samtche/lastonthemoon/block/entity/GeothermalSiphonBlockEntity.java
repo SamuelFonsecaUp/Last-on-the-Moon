@@ -1,6 +1,7 @@
 package com.samtche.lastonthemoon.block.entity;
 
 import com.samtche.lastonthemoon.block.GeothermalSiphonBlock;
+import com.samtche.lastonthemoon.config.ModServerConfig;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
 import com.samtche.lastonthemoon.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -40,31 +41,10 @@ public class GeothermalSiphonBlockEntity extends BlockEntity {
             level.setBlock(pos, state.setValue(GeothermalSiphonBlock.LIT, active), 3);
         }
         if (active && be.energyStorage.getEnergyStored() < CAPACITY) {
-            be.energyStorage.addInternal(GENERATION_RATE);
+            be.energyStorage.addInternal(ModServerConfig.geothermalSiphonFe());
             be.setChanged();
         }
-        be.pushEnergyToNeighbors(level);
-    }
-
-    private void pushEnergyToNeighbors(Level level) {
-        if (energyStorage.getEnergyStored() <= 0) {
-            return;
-        }
-        for (Direction dir : Direction.values()) {
-            if (dir == Direction.DOWN) {
-                continue;
-            }
-            BlockPos neighborPos = worldPosition.relative(dir);
-            IEnergyStorage target = level.getCapability(Capabilities.EnergyStorage.BLOCK, neighborPos, dir.getOpposite());
-            if (target != null && target.canReceive()) {
-                int toSend = Math.min(MAX_EXTRACT, energyStorage.getEnergyStored());
-                int accepted = target.receiveEnergy(toSend, false);
-                if (accepted > 0) {
-                    energyStorage.extractInternal(accepted);
-                    setChanged();
-                }
-            }
-        }
+        EnergyHelper.pushEnergyToNeighbors(be, level, be.energyStorage, MAX_EXTRACT, Direction.DOWN);
     }
 
     @Override
