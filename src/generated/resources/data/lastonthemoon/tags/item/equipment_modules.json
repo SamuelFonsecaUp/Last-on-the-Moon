@@ -1,0 +1,9 @@
+{
+  "values": [
+    "lastonthemoon:rebreather_module",
+    "lastonthemoon:visor_lamp_module",
+    "lastonthemoon:grav_damper_module",
+    "lastonthemoon:seismic_ping_module",
+    "lastonthemoon:scanner_module"
+  ]
+}

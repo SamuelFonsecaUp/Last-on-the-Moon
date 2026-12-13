@@ -130,23 +130,23 @@ public final class ModItems {
     // Tier 1 Suit Modules
     public static final DeferredItem<SuitModuleItem> REBREATHER_MODULE = ITEMS.register(
             "rebreather_module",
-            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.rebreather")
+            () -> new SuitModuleItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.lastonthemoon.module.rebreather")
     );
     public static final DeferredItem<SuitModuleItem> VISOR_LAMP_MODULE = ITEMS.register(
             "visor_lamp_module",
-            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.visor_lamp")
+            () -> new SuitModuleItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.lastonthemoon.module.visor_lamp")
     );
     public static final DeferredItem<SuitModuleItem> GRAV_DAMPER_MODULE = ITEMS.register(
             "grav_damper_module",
-            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.grav_damper")
+            () -> new SuitModuleItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.lastonthemoon.module.grav_damper")
     );
     public static final DeferredItem<SuitModuleItem> SEISMIC_PING_MODULE = ITEMS.register(
             "seismic_ping_module",
-            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.seismic_ping")
+            () -> new SuitModuleItem(new Item.Properties().rarity(Rarity.UNCOMMON), "tooltip.lastonthemoon.module.seismic_ping")
     );
     public static final DeferredItem<SuitModuleItem> SCANNER_MODULE = ITEMS.register(
             "scanner_module",
-            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.scanner")
+            () -> new SuitModuleItem(new Item.Properties().rarity(Rarity.RARE), "tooltip.lastonthemoon.module.scanner")
     );
 
     public static final DeferredItem<DeferredSpawnEggItem> LUNAR_CRAWLER_SPAWN_EGG = ITEMS.register(
