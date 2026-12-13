@@ -53,7 +53,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.POLISHED_LUNAR_BASALT.get());
         dropSelf(ModBlocks.LUNAR_BASALT_BRICKS.get());
         dropSelf(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS.get());
-        dropSelf(ModBlocks.ANCIENT_SCRAP_BLOCK.get());
         dropSelf(ModBlocks.SCRAP_BLOCK.get());
         dropSelf(ModBlocks.TITANIUM_BLOCK.get());
         dropSelf(ModBlocks.HULL_PLATING_WHITE.get());

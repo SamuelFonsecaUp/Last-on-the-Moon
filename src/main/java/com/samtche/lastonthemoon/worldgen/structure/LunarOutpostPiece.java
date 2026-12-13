@@ -49,7 +49,7 @@ public class LunarOutpostPiece extends StructurePiece {
         BlockState cracked = ModBlocks.CRACKED_LUNAR_BASALT_BRICKS.get().defaultBlockState();
         BlockState hull = ModBlocks.REINFORCED_HULL_CLADDING.get().defaultBlockState();
         BlockState titanium = ModBlocks.TITANIUM_BLOCK.get().defaultBlockState();
-        BlockState scrap = ModBlocks.ANCIENT_SCRAP_BLOCK.get().defaultBlockState();
+        BlockState scrap = ModBlocks.SCRAP_BLOCK.get().defaultBlockState();
         BlockState glass = ModBlocks.LUNAR_GLASS.get().defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
 

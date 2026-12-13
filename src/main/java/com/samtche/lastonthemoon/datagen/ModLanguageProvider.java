@@ -58,7 +58,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.POLISHED_LUNAR_BASALT, "Basalto Lunar Polido");
             addBlock(ModBlocks.LUNAR_BASALT_BRICKS, "Tijolos de Basalto Lunar");
             addBlock(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS, "Tijolos de Basalto Lunar Rachados");
-            addBlock(ModBlocks.ANCIENT_SCRAP_BLOCK, "Bloco de Sucata Espacial");
             addBlock(ModBlocks.SCRAP_BLOCK, "Bloco de Sucata");
             addBlock(ModBlocks.TITANIUM_BLOCK, "Bloco de Titânio");
             addBlock(ModBlocks.HULL_PLATING_WHITE, "Chapa Aeroespacial Branca");
@@ -203,7 +202,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.POLISHED_LUNAR_BASALT, "Polished Lunar Basalt");
             addBlock(ModBlocks.LUNAR_BASALT_BRICKS, "Lunar Basalt Bricks");
             addBlock(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS, "Cracked Lunar Basalt Bricks");
-            addBlock(ModBlocks.ANCIENT_SCRAP_BLOCK, "Ancient Scrap Block");
             addBlock(ModBlocks.SCRAP_BLOCK, "Scrap Block");
             addBlock(ModBlocks.TITANIUM_BLOCK, "Block of Titanium");
             addBlock(ModBlocks.HULL_PLATING_WHITE, "White Aerospace Hull Plating");

@@ -139,9 +139,9 @@ public final class CrashedSurveyVesselBuilder {
                     BlockState ground;
                     if (dy == floorY && dist < 0.85 && rand.nextFloat() < 0.28F) {
                         float r = rand.nextFloat();
-                        ground = r < 0.25F
+                        ground = r < 0.50F
                                 ? ModBlocks.SCRAP_BLOCK.get().defaultBlockState()
-                                : (r < 0.50F ? ModBlocks.ANCIENT_SCRAP_BLOCK.get().defaultBlockState() : Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+                                : Blocks.POLISHED_DEEPSLATE.defaultBlockState();
                     } else if (dy <= -2 || rand.nextFloat() < 0.45F) {
                         ground = ModBlocks.LUNAR_BASALT.get().defaultBlockState();
                     } else {
@@ -257,7 +257,7 @@ public final class CrashedSurveyVesselBuilder {
         set(level, origin.offset(0, 2, -4), Blocks.REDSTONE_BLOCK.defaultBlockState());
         set(level, origin.offset(-1, 2, -4), Blocks.MAGMA_BLOCK.defaultBlockState());
         set(level, origin.offset(1, 2, -4), Blocks.COPPER_BLOCK.defaultBlockState());
-        set(level, origin.offset(0, 3, -4), ModBlocks.ANCIENT_SCRAP_BLOCK.get().defaultBlockState());
+        set(level, origin.offset(0, 3, -4), ModBlocks.SCRAP_BLOCK.get().defaultBlockState());
         set(level, origin.offset(-1, 3, -4), lunarGlass);
         set(level, origin.offset(1, 3, -4), lunarGlass);
     }

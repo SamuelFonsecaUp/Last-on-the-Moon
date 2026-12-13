@@ -195,15 +195,6 @@ public final class ModBlocks {
                     .sound(SoundType.STONE))
     );
 
-    public static final DeferredBlock<Block> ANCIENT_SCRAP_BLOCK = registerBlock(
-            "ancient_scrap_block",
-            () -> new Block(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.METAL)
-                    .strength(3.0F, 6.0F)
-                    .requiresCorrectToolForDrops()
-                    .sound(SoundType.METAL))
-    );
-
     public static final DeferredBlock<Block> TITANIUM_BLOCK = registerBlock(
             "titanium_block",
             () -> new ConnectedBlock(BlockBehaviour.Properties.of()

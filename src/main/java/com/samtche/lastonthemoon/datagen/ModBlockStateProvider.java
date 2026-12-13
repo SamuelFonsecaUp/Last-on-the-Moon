@@ -101,7 +101,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerCubeAllBlock(ModBlocks.POLISHED_LUNAR_BASALT);
         registerCubeAllBlock(ModBlocks.LUNAR_BASALT_BRICKS);
         registerCubeAllBlock(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS);
-        registerCubeAllBlock(ModBlocks.ANCIENT_SCRAP_BLOCK);
         registerConnectedBlock(ModBlocks.TITANIUM_BLOCK, "solid", "solid");
         ModelFile hullWhiteModel = models().cubeAll("hull_plating_white", modLoc("block/hull_plating_white"));
         getVariantBuilder(ModBlocks.HULL_PLATING_WHITE.get())

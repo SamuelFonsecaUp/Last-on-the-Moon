@@ -258,7 +258,7 @@ public final class PlayerOxygenHandler {
                 for (int dz = -8; dz <= 8; dz++) {
                     BlockState state = player.level().getBlockState(center.offset(dx, dy, dz));
                     if (state.is(ModBlocks.LUNAR_ICE.get())
-                            || state.is(ModBlocks.ANCIENT_SCRAP_BLOCK.get())
+                            || state.is(ModBlocks.SCRAP_BLOCK.get())
                             || state.is(ModBlocks.LUNAR_QUARTZ_ORE.get())
                             || state.is(ModBlocks.LUNAR_CARBON_ORE.get())
                             || state.is(ModBlocks.LUNAR_ILMENITE_ORE.get())

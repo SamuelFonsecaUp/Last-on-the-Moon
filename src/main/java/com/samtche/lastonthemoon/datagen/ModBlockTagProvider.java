@@ -53,7 +53,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.POLISHED_LUNAR_BASALT.get())
                 .add(ModBlocks.LUNAR_BASALT_BRICKS.get())
                 .add(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS.get())
-                .add(ModBlocks.ANCIENT_SCRAP_BLOCK.get())
                 .add(ModBlocks.SCRAP_BLOCK.get())
                 .add(ModBlocks.TITANIUM_BLOCK.get())
                 .add(ModBlocks.HULL_PLATING_WHITE.get())
@@ -86,7 +85,6 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.LUNAR_QUARTZ_ORE.get())
                 .add(ModBlocks.LUNAR_CARBON_ORE.get())
                 .add(ModBlocks.LUNAR_IRON_ORE.get())
-                .add(ModBlocks.ANCIENT_SCRAP_BLOCK.get())
                 .add(ModBlocks.SCRAP_BLOCK.get());
 
         tag(BlockTags.NEEDS_IRON_TOOL)

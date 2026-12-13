@@ -220,16 +220,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_raw_silicon", has(ModItems.RAW_SILICON.get()))
                 .save(output);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.ANCIENT_SCRAP_BLOCK.get())
-                .pattern("ICI")
-                .pattern("CSC")
-                .pattern("ICI")
-                .define('I', Items.IRON_INGOT)
-                .define('C', ModBlocks.LUNAR_COBBLESTONE.get())
-                .define('S', ModItems.RAW_SILICON.get())
-                .unlockedBy("has_lunar_cobblestone", has(ModBlocks.LUNAR_COBBLESTONE.get()))
-                .save(output);
-
         // --- Equipment ---
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.OXYGEN_TANK_BASIC.get())
                 .pattern("ITI")

@@ -39,7 +39,6 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.POLISHED_LUNAR_BASALT.get());
                         output.accept(ModBlocks.LUNAR_BASALT_BRICKS.get());
                         output.accept(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS.get());
-                        output.accept(ModBlocks.ANCIENT_SCRAP_BLOCK.get());
                         output.accept(ModBlocks.SCRAP_BLOCK.get());
                         output.accept(ModBlocks.TITANIUM_BLOCK.get());
                         output.accept(ModBlocks.HULL_PLATING_WHITE.get());
