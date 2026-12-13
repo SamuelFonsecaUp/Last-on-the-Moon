@@ -127,7 +127,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 
 ### B-17 — Sincronização de attachments a cada tick
 - **Evidência:** `PlayerOxygenHandler` chama `setData` em attachments com `.sync(...)` praticamente todo tick (linhas 53, 66, 74, 78, 93, 106, 110, 131, 135, 147, 180, 188, 398). Fora da Lua grava `in_pressurized_area=false` todo tick.
-- **Impacto:** vários pacotes por jogador por tick (a confirmar como o NeoForge 21.1 agrupa o sync). Custo de rede em servidores.
+- **Impacto:** ✔ confirmado no bytecode do NeoForge 21.1.268: `AttachmentHolder.setData` → `syncData` → `AttachmentSync.syncEntityUpdate` monta um `SyncAttachmentsPayload` e envia **na hora**, sem agrupar e sem comparar com o valor anterior, para o próprio jogador **e para todos os jogadores que o rastreiam**. São ~13 `setData` por tick → até ~260 pacotes/s por jogador, multiplicados pelos jogadores por perto. Custo de rede real em servidores.
 - **Direção:** só gravar quando o valor muda; agrupar em um único estado sincronizado com cadência (5–10 ticks) e interpolação na HUD.
 
 ### B-18 — Produtos descartados quando o slot está cheio
@@ -213,7 +213,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 ## 6. Verificações pendentes (não foi possível executar o projeto)
 1. **O projeto compila?** ✔ **Sim** (`d45fdaf`, `./gradlew build` com JDK 25 no host e toolchain 21; 4 avisos de `bus()` depreciado). `./gradlew runData` também passa, **sem diff** em `src/generated`.
 2. **`@EventBusSubscriber` sem `bus`** (`ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators`, `ClientEvents`): ✔ parcialmente confirmado — no 21.1.268 o atributo `bus` está depreciado para remoção, o que indica detecção automática pelo tipo do evento; o `runData` (que depende do `GatherDataEvent` de `DataGenerators`, sem `bus`) funcionou. ✔ **Confirmado no servidor dedicado** (`runGameTestServer`, log de debug): o FML 4.0.45 (`AutomaticEventSubscriber`) escolhe o barramento por método conforme o evento implementa `IModBusEvent` e separa classes mistas; `ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators` vão para o mod bus e os demais para o game bus. Falta só ver o `ClientEvents` (misto) no `runClient`. Sinais em jogo: Sinais de que funciona: entidades spawnam sem crash (atributos registrados), máquinas aceitam cabos (capabilities), tecla C abre a mochila (payload).
-3. **`AttachmentType.Builder#sync`**: ✔ existe (compila). Falta confirmar a política de envio (por `setData` ou agrupada).
+3. **`AttachmentType.Builder#sync`**: ✔ existe e envia um pacote por `setData`, imediatamente, para o jogador e quem o rastreia (sem agrupar, sem checar mudança). Ver B-17.
 4. **Servidor dedicado sobe** sem `NoClassDefFoundError` de classes de cliente (B-37). ✔ **Sim** pelo `runGameTestServer` (dist `DEDICATED_SERVER`, carrega o mod, registra a config de cliente e roda 4 GameTests com máquinas). O `runServer` normal exige aceitar a EULA (decisão do usuário).
 5. **B-31** (piscar de `POWERED`) e custo real da HUD (B-23): medir com o profiler Spark.
 6. **CTM com Sodium/Embeddium**: confirmar que o `HullPlatingBakedModel` (via `ModelData`) renderiza conectado.
