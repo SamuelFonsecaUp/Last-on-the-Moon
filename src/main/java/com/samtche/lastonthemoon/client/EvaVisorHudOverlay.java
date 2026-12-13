@@ -56,6 +56,7 @@ public final class EvaVisorHudOverlay {
 
     private static int lastScanTick = -100;
     private static float cachedNearestCorruptionDist = -1.0F;
+    private static float cachedNearestBlueDist = -1.0F;
     private static double lastPlayerY = 0.0;
     private static float smoothCorruptionBar = 0.0F;
 
@@ -111,6 +112,7 @@ public final class EvaVisorHudOverlay {
         if (player.tickCount - lastScanTick >= 10 || player.tickCount < lastScanTick) {
             lastScanTick = player.tickCount;
             cachedNearestCorruptionDist = scanNearestCorruption(player);
+            cachedNearestBlueDist = scanNearestBlueEnergy(player);
         }
         float proximityLevel = computeCorruptionLevel(scrambled, cachedNearestCorruptionDist);
         float exposureLevel = player.getData(ModAttachments.PLAYER_CORRUPTION) / 1000.0F;
@@ -415,22 +417,41 @@ public final class EvaVisorHudOverlay {
 
     private static void renderCorruptionThermometer(GuiGraphics graphics, Font font, int scaledW,
                                                     float targetLevel, float armorLimitRatio, int tickCount) {
-        smoothCorruptionBar += (targetLevel - smoothCorruptionBar) * 0.12F;
+        float blueLevel = (cachedNearestBlueDist >= 0.0F && cachedNearestBlueDist <= 16.0F)
+                ? (1.0F - (cachedNearestBlueDist / 16.0F)) * 0.90F
+                : 0.0F;
+        boolean redMode = targetLevel > 0.05F && targetLevel >= blueLevel;
+        float desiredBar = redMode ? targetLevel : Math.max(0.12F, blueLevel);
+
+        smoothCorruptionBar += (desiredBar - smoothCorruptionBar) * 0.14F;
         float level = Mth.clamp(smoothCorruptionBar, 0.0F, 1.0F);
-        boolean overLimit = targetLevel > armorLimitRatio;
+        boolean overLimit = redMode && targetLevel > armorLimitRatio;
 
         int bx = scaledW - 42;
         int by = 98;
         int bw = 28;
         int bh = 92;
 
-        int fillColor = lerpCorruptionColor(level, tickCount, overLimit);
-        int borderColor = overLimit
-                ? (((tickCount / 4) % 2 == 0) ? 0xFFEF4444 : 0xFF7F1D1D)
-                : (level > 0.35F ? fillColor : 0xFF38BDF8);
+        int topColor;
+        int bottomColor;
+        int borderColor;
+        if (redMode) {
+            topColor = overLimit
+                    ? (((tickCount / 4) % 2 == 0) ? 0xFFEF4444 : 0xFFDC2626)
+                    : lerpHexColor(0xFFF97316, 0xFFEF4444, level);
+            bottomColor = 0xFF991B1B;
+            borderColor = overLimit
+                    ? (((tickCount / 4) % 2 == 0) ? 0xFFEF4444 : 0xFF7F1D1D)
+                    : 0xFFEF4444;
+        } else {
+            topColor = lerpHexColor(0xFF0EA5E9, 0xFF38BDF8, level);
+            bottomColor = 0xFF0369A1;
+            borderColor = 0xFF38BDF8;
+        }
 
         drawRoundedPanel(graphics, bx, by, bw, bh, 9.0F, 12.0F, borderColor);
-        graphics.drawCenteredString(font, "COR", bx + bw / 2, by + 3, 0xFF94A3B8);
+        graphics.drawCenteredString(font, redMode ? "COR" : "ENG", bx + bw / 2, by + 3,
+                redMode ? 0xFFFCA5A5 : 0xFF7DD3FC);
 
         // Rounded glass thermometer tube
         int tubeX = bx + 9;
@@ -438,34 +459,40 @@ public final class EvaVisorHudOverlay {
         int tubeW = 9;
         int tubeH = 46;
         fillRoundedRect(graphics, tubeX, tubeY, tubeW, tubeH, 4.0F, 0xFF040910);
-        strokeRoundedRect(graphics, tubeX - 0.5F, tubeY - 0.5F, tubeW + 1.0F, tubeH + 1.0F, 4.5F, 1.0F, 0xFF334155);
+        strokeRoundedRect(graphics, tubeX - 0.5F, tubeY - 0.5F, tubeW + 1.0F, tubeH + 1.0F, 4.5F, 1.0F,
+                redMode ? 0xFF7F1D1D : 0xFF1E3A5F);
 
-        // Graduated scale ticks
-        for (int ty = 4; ty <= tubeH - 4; ty += 7) {
-            int tickLen = (ty % 14 == 4) ? 4 : 2;
-            graphics.fill(tubeX + tubeW + 2, tubeY + ty, tubeX + tubeW + 2 + tickLen, tubeY + ty + 1, 0xFF64748B);
+        // Graduated degree scale ticks tinted in matching blue/red gradient
+        for (int ty = 4; ty <= tubeH - 4; ty += 6) {
+            float tickFrac = 1.0F - (ty / (float) tubeH);
+            int tickLen = (ty % 12 == 4) ? 4 : 2;
+            int tickColor = redMode
+                    ? lerpHexColor(0xFF7F1D1D, 0xFFFCA5A5, tickFrac)
+                    : lerpHexColor(0xFF0369A1, 0xFF7DD3FC, tickFrac);
+            graphics.fill(tubeX + tubeW + 2, tubeY + ty, tubeX + tubeW + 2 + tickLen, tubeY + ty + 1, tickColor);
         }
 
         int fillH = Math.max(4, Math.round((tubeH - 2) * level));
         int fillTop = tubeY + tubeH - 1 - fillH;
         int fillBottom = tubeY + tubeH - 1;
-        int bottomColor = (level > 0.70F) ? 0xFFF97316 : 0xFF10B981;
-        graphics.fillGradient(tubeX + 2, fillTop, tubeX + tubeW - 2, fillBottom, fillColor, bottomColor);
+        graphics.fillGradient(tubeX + 2, fillTop, tubeX + tubeW - 2, fillBottom, topColor, bottomColor);
         // Bright inner core highlight on the rising column
-        graphics.fill(tubeX + 3, fillTop + 1, tubeX + 4, fillBottom - 1, 0x55FFFFFF);
+        graphics.fill(tubeX + 3, fillTop + 1, tubeX + 4, fillBottom - 1, 0x66FFFFFF);
 
         // Animated rising pulse wave inside the bar
         if (fillH > 6) {
             int waveOffset = (tickCount * 2) % Math.max(6, fillH);
             int waveY = tubeY + tubeH - 2 - waveOffset;
             if (waveY >= fillTop + 1 && waveY < tubeY + tubeH - 2) {
-                graphics.fill(tubeX + 2, waveY, tubeX + tubeW - 2, waveY + 2, 0x66FFFFFF);
+                graphics.fill(tubeX + 2, waveY, tubeX + tubeW - 2, waveY + 2, 0x77FFFFFF);
             }
         }
 
-        // Armor tolerance threshold line
-        int limitY = tubeY + tubeH - 1 - Math.round((tubeH - 2) * Mth.clamp(armorLimitRatio, 0.0F, 1.0F));
-        graphics.fill(tubeX - 2, limitY, tubeX + tubeW + 2, limitY + 1, overLimit ? 0xFFFFFFFF : 0xCCFACC15);
+        // Armor tolerance threshold line (when in red/corruption mode)
+        if (redMode) {
+            int limitY = tubeY + tubeH - 1 - Math.round((tubeH - 2) * Mth.clamp(armorLimitRatio, 0.0F, 1.0F));
+            graphics.fill(tubeX - 2, limitY, tubeX + tubeW + 2, limitY + 1, overLimit ? 0xFFFFFFFF : 0xCCFACC15);
+        }
 
         // Specular glass highlight stripe
         graphics.fill(tubeX + 2, tubeY + 3, tubeX + 3, tubeY + tubeH - 2, 0x38FFFFFF);
@@ -473,17 +500,26 @@ public final class EvaVisorHudOverlay {
         // Polygonal pointer triangle
         float[] triX = {tubeX - 5.5F, tubeX - 1.5F, tubeX - 5.5F};
         float[] triY = {fillTop - 2.5F, fillTop, fillTop + 2.5F};
-        fillPolygon(graphics, triX, triY, fillColor);
+        fillPolygon(graphics, triX, triY, topColor);
 
         // Smooth circular glowing bulb at bottom
         float bulbCx = tubeX + tubeW * 0.5F;
         float bulbCy = tubeY + tubeH + 4.5F;
         fillRegularPolygon(graphics, bulbCx, bulbCy, 6.8F, 16, 0xFF1E293B);
-        fillRegularPolygon(graphics, bulbCx, bulbCy, 5.1F, 16, fillColor);
+        fillRegularPolygon(graphics, bulbCx, bulbCy, 5.1F, 16, topColor);
         fillRegularPolygon(graphics, bulbCx - 1.5F, bulbCy - 1.5F, 1.6F, 8, 0x77FFFFFF);
 
         String pctStr = Math.round(level * 100.0F) + "%";
-        graphics.drawCenteredString(font, pctStr, bx + bw / 2, by + bh - 11, fillColor);
+        graphics.drawCenteredString(font, pctStr, bx + bw / 2, by + bh - 11, topColor);
+    }
+
+    private static int lerpHexColor(int c0, int c1, float t) {
+        float k = Mth.clamp(t, 0.0F, 1.0F);
+        int a = Math.round(((c0 >>> 24) & 0xFF) + (((c1 >>> 24) & 0xFF) - ((c0 >>> 24) & 0xFF)) * k);
+        int r = Math.round(((c0 >> 16) & 0xFF) + (((c1 >> 16) & 0xFF) - ((c0 >> 16) & 0xFF)) * k);
+        int g = Math.round(((c0 >> 8) & 0xFF) + (((c1 >> 8) & 0xFF) - ((c0 >> 8) & 0xFF)) * k);
+        int b = Math.round((c0 & 0xFF) + ((c1 & 0xFF) - (c0 & 0xFF)) * k);
+        return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
     private static int lerpCorruptionColor(float t, int tickCount, boolean overLimit) {
@@ -597,44 +633,108 @@ public final class EvaVisorHudOverlay {
 
     private static void renderVitalsAboveHotbar(GuiGraphics graphics, Font font, Player player,
                                                 int w, int h, float corruptionLevel) {
-        int dockX = w / 2 - 96;
-        int dockY = h - 48;
         int dockW = 192;
-        int dockH = 22;
-        fillRoundedRect(graphics, dockX, dockY, dockW, dockH, 6.0F, 0x6606111B);
-        strokeRoundedRect(graphics, dockX, dockY, dockW, dockH, 6.0F, 1.0F, 0x4438BDF8);
+        int dockH = 26;
+        int dockX = w / 2 - dockW / 2;
+        int dockY = h - 56;
+        fillRoundedRect(graphics, dockX, dockY, dockW, dockH, 5.0F, 0x99050D16);
+        strokeRoundedRect(graphics, dockX, dockY, dockW, dockH, 5.0F, 1.0F, 0x6638BDF8);
 
-        int leftX = w / 2 - 90;
-        int rightX = w / 2 + 9;
-        int barY = dockY + 11;
-        int barW = 81;
+        // 1. Health (Top-Left)
+        int leftX = dockX + 5;
+        int rightX = dockX + dockW / 2 + 3;
+        int topRowY = dockY + 4;
+        int halfBarW = 74;
 
         float hp = player.getHealth();
         float maxHp = Math.max(1.0F, player.getMaxHealth());
         float hpRatio = Mth.clamp(hp / maxHp, 0.0F, 1.0F);
-        int hpColor;
+        int hpTop, hpBot;
         if (player.hasEffect(MobEffects.POISON) || player.hasEffect(MobEffects.WITHER) || corruptionLevel > 0.75F) {
-            hpColor = 0xFFA855F7;
+            hpTop = 0xFFC084FC;
+            hpBot = 0xFF7E22CE;
         } else if (hpRatio < 0.25F) {
-            hpColor = ((player.tickCount / 4) % 2 == 0) ? 0xFFEF4444 : 0xFF991B1B;
+            boolean flash = (player.tickCount / 4) % 2 == 0;
+            hpTop = flash ? 0xFFF87171 : 0xFFDC2626;
+            hpBot = 0xFF7F1D1D;
         } else if (hpRatio <= 0.50F) {
-            hpColor = 0xFFF59E0B;
+            hpTop = 0xFFFBBF24;
+            hpBot = 0xFFD97706;
         } else {
-            hpColor = 0xFF00E5FF;
+            hpTop = 0xFF38BDF8;
+            hpBot = 0xFF0284C7;
         }
-        graphics.drawString(font, "BIO " + (int) Math.ceil(hp), leftX, dockY + 2, 0xFF94A3B8, false);
-        drawRoundedSegmentedBar(graphics, leftX, barY, barW, 6, 10, hpRatio, hpColor, 0xFF091B29);
+        drawTechHeartIcon(graphics, leftX, topRowY + 1, hpTop);
+        drawTechBar(graphics, leftX + 10, topRowY, halfBarW, 8, hpRatio, hpTop, hpBot, 0xFF081826);
+        String hpTxt = String.valueOf((int) Math.ceil(hp));
+        graphics.drawString(font, hpTxt, leftX + 12, topRowY, 0xFFFFFFFF, true);
 
+        // 2. Hunger (Top-Right)
         int food = player.getFoodData().getFoodLevel();
         float foodRatio = Mth.clamp(food / 20.0F, 0.0F, 1.0F);
         float satRatio = Mth.clamp(player.getFoodData().getSaturationLevel() / 20.0F, 0.0F, 1.0F);
-        String nutrLabel = "NUTR " + food;
-        int nw = font.width(nutrLabel);
-        graphics.drawString(font, nutrLabel, rightX + barW - nw, dockY + 2, 0xFF94A3B8, false);
-        drawRoundedSegmentedBar(graphics, rightX, barY, barW, 6, 10, foodRatio, 0xFFF59E0B, 0xFF241908);
+        drawTechFoodIcon(graphics, rightX, topRowY + 1, 0xFFFBBF24);
+        drawTechBar(graphics, rightX + 10, topRowY, halfBarW, 8, foodRatio, 0xFFFBBF24, 0xFFB45309, 0xFF211606);
         if (satRatio > 0.0F) {
-            fillRoundedRect(graphics, rightX, barY + 7.5F, barW * satRatio, 1.5F, 0.7F, 0xFFFDE047);
+            int satW = Math.max(2, Math.round(halfBarW * satRatio));
+            graphics.fill(rightX + 10, topRowY + 7, rightX + 10 + satW, topRowY + 8, 0xFFFEF08A);
         }
+        String foodTxt = String.valueOf(food);
+        graphics.drawString(font, foodTxt, rightX + 10 + halfBarW - font.width(foodTxt) - 2, topRowY, 0xFFFFFFFF, true);
+
+        // 3. Armor (Bottom Full-Width Tech Bar)
+        int botRowY = dockY + 15;
+        int armor = player.getArmorValue();
+        float armorRatio = Mth.clamp(armor / 20.0F, 0.0F, 1.0F);
+        int armorBarW = dockW - 22;
+        drawTechShieldIcon(graphics, leftX, botRowY, armor > 0 ? 0xFF7DD3FC : 0xFF475569);
+        drawTechBar(graphics, leftX + 10, botRowY, armorBarW, 7, armorRatio, 0xFF7DD3FC, 0xFF0369A1, 0xFF0A1420);
+        String armorTxt = armor + "/20";
+        graphics.drawString(font, armorTxt, leftX + 10 + armorBarW - font.width(armorTxt) - 2, botRowY - 1,
+                armor > 0 ? 0xFFE0F2FE : 0xFF64748B, true);
+    }
+
+    private static void drawTechBar(GuiGraphics g, int x, int y, int w, int h, float ratio,
+                                    int topColor, int botColor, int bgColor) {
+        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF1E293B);
+        g.fill(x, y, x + w, y + h, bgColor);
+        int fillW = Math.round(w * Mth.clamp(ratio, 0.0F, 1.0F));
+        if (fillW > 0) {
+            g.fillGradient(x, y, x + fillW, y + h, topColor, botColor);
+            g.fill(x, y, x + fillW, y + 1, 0x55FFFFFF);
+        }
+        // Subtle tech tick dividers
+        for (int tx = x + 16; tx < x + w - 4; tx += 16) {
+            g.fill(tx, y, tx + 1, y + h, 0x33040810);
+        }
+    }
+
+    private static void drawTechHeartIcon(GuiGraphics g, int x, int y, int color) {
+        g.fill(x + 1, y, x + 3, y + 1, color);
+        g.fill(x + 4, y, x + 6, y + 1, color);
+        g.fill(x, y + 1, x + 7, y + 3, color);
+        g.fill(x + 1, y + 3, x + 6, y + 4, color);
+        g.fill(x + 2, y + 4, x + 5, y + 5, color);
+        g.fill(x + 3, y + 5, x + 4, y + 6, color);
+        g.fill(x + 1, y + 1, x + 2, y + 2, 0xAAFFFFFF);
+    }
+
+    private static void drawTechFoodIcon(GuiGraphics g, int x, int y, int color) {
+        g.fill(x + 2, y, x + 6, y + 1, color);
+        g.fill(x + 1, y + 1, x + 7, y + 3, color);
+        g.fill(x + 2, y + 3, x + 5, y + 4, color);
+        g.fill(x + 1, y + 4, x + 3, y + 5, 0xFFE2E8F0);
+        g.fill(x, y + 5, x + 2, y + 6, 0xFFE2E8F0);
+        g.fill(x + 2, y + 1, x + 4, y + 2, 0xAAFFFFFF);
+    }
+
+    private static void drawTechShieldIcon(GuiGraphics g, int x, int y, int color) {
+        g.fill(x + 1, y, x + 6, y + 1, color);
+        g.fill(x, y + 1, x + 7, y + 4, color);
+        g.fill(x + 1, y + 4, x + 6, y + 5, color);
+        g.fill(x + 2, y + 5, x + 5, y + 6, color);
+        g.fill(x + 3, y + 6, x + 4, y + 7, color);
+        g.fill(x + 1, y + 1, x + 2, y + 3, 0x88FFFFFF);
     }
 
     private static void renderSystemDiagnostics(GuiGraphics graphics, Font font, Player player,
@@ -954,6 +1054,35 @@ public final class EvaVisorHudOverlay {
                             || state.is(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
                             || state.is(ModBlocks.CRIMSON_SPORE_POD.get())
                             || state.is(ModBlocks.SPORE_GEYSER.get())) {
+                        minDistSq = Math.min(minDistSq, p.distToCenterSqr(pos));
+                    }
+                }
+            }
+        }
+        return minDistSq < Double.MAX_VALUE ? (float) Math.sqrt(minDistSq) : -1.0F;
+    }
+
+    private static float scanNearestBlueEnergy(Player player) {
+        Vec3 pos = player.position();
+        double minDistSq = Double.MAX_VALUE;
+        BlockPos center = player.blockPosition();
+        for (int dx = -12; dx <= 12; dx += 2) {
+            for (int dy = -6; dy <= 6; dy += 2) {
+                for (int dz = -12; dz <= 12; dz += 2) {
+                    BlockPos p = center.offset(dx, dy, dz);
+                    BlockState state = player.level().getBlockState(p);
+                    if (state.is(ModBlocks.LUNAR_PANEL.get())
+                            || state.is(ModBlocks.OXYGEN_SEALER.get())
+                            || state.is(ModBlocks.ELECTROLYZER.get())
+                            || state.is(ModBlocks.HYDROGEN_GENERATOR.get())
+                            || state.is(ModBlocks.GEOTHERMAL_SIPHON.get())
+                            || state.is(ModBlocks.FABRICATION_BENCH.get())
+                            || state.is(ModBlocks.OXYGEN_FERN.get())
+                            || state.is(ModBlocks.SPORE_LANTERN_MUSHROOM.get())
+                            || state.is(ModBlocks.THERMAL_BERRY_BUSH.get())
+                            || state.is(ModBlocks.GLOWING_SELENITE_VINES.get())
+                            || state.is(ModBlocks.ICICLE.get())
+                            || state.is(ModBlocks.LUNAR_ICE.get())) {
                         minDistSq = Math.min(minDistSq, p.distToCenterSqr(pos));
                     }
                 }
