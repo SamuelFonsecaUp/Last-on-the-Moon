@@ -89,7 +89,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                 )
         ));
         dropSelf(ModBlocks.SELENITE_SOIL.get());
-        dropSelf(ModBlocks.ICICLE.get());
+        dropOther(ModBlocks.ICICLE.get(), ModItems.LUNAR_ICE_SHARD.get());
         dropSelf(ModBlocks.GEOTHERMAL_VENT.get());
 
         // Machines & Generators
