@@ -39,9 +39,7 @@ class RegistryBaselineTest {
      * IDs removed upstream that do not have an alias yet (see docs/conhecimento/DIAGNOSTICO.md). When one gets
      * its alias the test asks for the entry to be removed here, so the list never goes stale.
      */
-    private static final Set<String> KNOWN_REMOVED = Set.of(
-            "builtin minecraft:item -> lastonthemoon:icicle" // B-59
-    );
+    private static final Set<String> KNOWN_REMOVED = Set.of();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     @Test
@@ -59,6 +57,10 @@ class RegistryBaselineTest {
 
         Path file = ProjectFiles.resolve(BASELINE);
         if (Boolean.getBoolean("lastonthemoon.updateBaseline")) {
+            if (Files.exists(file)) {
+                keepAliasedIds(JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8))
+                        .getAsJsonObject().getAsJsonObject("builtin"), builtIn);
+            }
             write(file, builtIn, datapack);
             return;
         }
@@ -105,6 +107,17 @@ class RegistryBaselineTest {
             for (String id : entry.getValue()) {
                 if (!before.contains(id)) {
                     added.add(section + " " + entry.getKey() + " -> lastonthemoon:" + id);
+                }
+            }
+        }
+    }
+
+    /** An ID that only loads through an alias is still part of the contract: never drop it from the file. */
+    private static void keepAliasedIds(JsonObject baseline, SortedMap<String, SortedSet<String>> builtIn) {
+        for (Map.Entry<String, SortedSet<String>> entry : read(baseline).entrySet()) {
+            for (String id : entry.getValue()) {
+                if (RegistryIdSnapshot.resolvesThroughAlias(entry.getKey(), id)) {
+                    builtIn.computeIfAbsent(entry.getKey(), k -> new TreeSet<>()).add(id);
                 }
             }
         }

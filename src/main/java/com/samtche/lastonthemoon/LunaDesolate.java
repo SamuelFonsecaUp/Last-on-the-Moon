@@ -15,6 +15,7 @@ import com.samtche.lastonthemoon.registry.ModMenuTypes;
 import com.samtche.lastonthemoon.registry.ModParticles;
 import com.samtche.lastonthemoon.registry.ModRecipes;
 import com.samtche.lastonthemoon.registry.ModStructures;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -45,5 +46,10 @@ public class LunaDesolate {
         ModStructures.register(modEventBus);
         ModParticles.register(modEventBus);
         LOGGER.info("Last on the Moon initialized.");
+    }
+
+    /** A resource location in the mod namespace. */
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }

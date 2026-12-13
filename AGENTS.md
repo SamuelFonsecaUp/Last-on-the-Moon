@@ -5,7 +5,7 @@ Mod **Last on the Moon** (`lastonthemoon`) para Minecraft 1.21.1 / NeoForge 21.1
 ## Onde está o conhecimento
 - `docs/conhecimento/README.md` — comece aqui (resumo, regras de ouro, índice).
 - `docs/conhecimento/SISTEMAS_E_NUMEROS.md` — comportamento atual com todos os números, IDs e chaves NBT (contrato que não pode quebrar).
-- `docs/conhecimento/DIAGNOSTICO.md` — bugs e problemas conhecidos (`B-01`…`B-60`) com arquivo:linha.
+- `docs/conhecimento/DIAGNOSTICO.md` — bugs e problemas conhecidos (`B-01`…`B-61`) com arquivo:linha.
 - `docs/conhecimento/ARQUITETURA_E_CODIGO.md` — build, estrutura e referência classe por classe.
 - `docs/agentes/GUIA_REESTRUTURACAO.md` — plano e regras da reestruturação profissional em andamento.
 
@@ -23,7 +23,7 @@ Mod **Last on the Moon** (`lastonthemoon`) para Minecraft 1.21.1 / NeoForge 21.1
 - `./gradlew runClient` / `runServer` — jogo de desenvolvimento.
 - `./gradlew runData` — regenera `src/generated/resources`.
 - `./gradlew runGameTestServer` — GameTests.
-- `python docs/conhecimento/scripts/reachability.py` — itens impossíveis de obter em sobrevivência.
+- `./gradlew test --tests '*SurvivalReachabilityTest*'` — itens impossíveis de obter em sobrevivência (também roda no `./gradlew build`).
 
 ## Atenção
 `.agent/rules/workflow.md` e `ROADMAP.md` foram escritos para um agente anterior e estão desatualizados (ver `docs/agentes/GUIA_REESTRUTURACAO.md` §2.7). Em caso de conflito, vale o guia de reestruturação, salvo instrução diferente do usuário.

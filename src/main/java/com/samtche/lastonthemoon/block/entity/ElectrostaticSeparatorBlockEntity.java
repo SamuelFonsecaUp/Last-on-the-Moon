@@ -8,14 +8,17 @@ import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 /**
- * Stage 2 O2 Production — Electrostatic Separator:
- * Consumes 90 FE/t to extract O2 from lunar_regolith or raw_ilmenite,
- * yielding titanium_iron_alloy_ingot (from Ilmenite) or raw_lunar_quartz + rare helium_3_cell (from Regolith).
+ * Stage 2 O2 Production — Electrostatic Separator: 90 FE/t for 120 ticks per item, following {@link #separations()}.
  */
 public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntity {
     public static final int SLOT_INPUT = 0;
@@ -23,6 +26,37 @@ public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntit
     public static final int SLOT_OUT_RARE = 2;
     private static final int FE_PER_TICK = 90;
     private static final int PROCESS_TIME = 120;
+
+    /**
+     * One kind of separation. The main output goes to {@link #SLOT_OUT_MAIN} (the machine waits while that slot is
+     * full or holds something else); the rare output goes to {@link #SLOT_OUT_RARE} with {@code rareChance} and is
+     * lost when that slot cannot take it; {@code oxygenMb} goes to the room the machine sits in.
+     */
+    public record Separation(ItemLike input, ItemLike main, int oxygenMb, @Nullable ItemLike rare, float rareChance) {
+    }
+
+    private static final List<Separation> SEPARATIONS = List.of(
+            new Separation(ModItems.RAW_ILMENITE, ModItems.TITANIUM_IRON_ALLOY_INGOT, 500, null, 0.0F),
+            new Separation(ModBlocks.LUNAR_REGOLITH, ModItems.RAW_LUNAR_QUARTZ, 500, ModItems.HELIUM_3_CELL, 0.15F),
+            // B-02 (decision D8): sources for raw silicon and the dusts. Lunar dust is a quarter of a regolith,
+            // so it frees a quarter of the oxygen.
+            new Separation(ModItems.LUNAR_DUST, ModItems.RAW_SILICON, 125, ModItems.LUNAR_QUARTZ_DUST, 0.25F),
+            new Separation(ModItems.HELIUM3_CRYSTAL, ModItems.HELIUM3_DUST, 0, null, 0.0F));
+
+    /** Every input the separator accepts and what it makes of it. */
+    public static List<Separation> separations() {
+        return SEPARATIONS;
+    }
+
+    @Nullable
+    public static Separation separationFor(ItemStack input) {
+        for (Separation separation : SEPARATIONS) {
+            if (!input.isEmpty() && input.is(separation.input().asItem())) {
+                return separation;
+            }
+        }
+        return null;
+    }
 
     private int progress = 0;
 
@@ -53,16 +87,13 @@ public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntit
             return;
         }
         ItemStack input = be.itemHandler.getStackInSlot(SLOT_INPUT);
-        boolean isIlmenite = input.is(ModItems.RAW_ILMENITE.get());
-        boolean isRegolith = input.is(ModBlocks.LUNAR_REGOLITH.get().asItem());
-        if (!isIlmenite && !isRegolith) {
+        Separation separation = separationFor(input);
+        if (separation == null) {
             be.progress = 0;
             return;
         }
 
-        ItemStack mainResult = isIlmenite
-                ? new ItemStack(ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                : new ItemStack(ModItems.RAW_LUNAR_QUARTZ.get());
+        ItemStack mainResult = new ItemStack(separation.main());
 
         ItemStack existingMain = be.itemHandler.getStackInSlot(SLOT_OUT_MAIN);
         if (!existingMain.isEmpty() && (!ItemStack.isSameItemSameComponents(existingMain, mainResult)
@@ -82,14 +113,17 @@ public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntit
                     existingMain.grow(1);
                 }
                 // Extract O2 directly from lunar rock into sealed room
-                OxygenSealerBlockEntity.feedOxygenToRoom(level, pos, 500);
+                if (separation.oxygenMb() > 0) {
+                    OxygenSealerBlockEntity.feedOxygenToRoom(level, pos, separation.oxygenMb());
+                }
 
-                // Rare Helium-3 extraction from Lunar Regolith (15% chance)
-                if (isRegolith && level.random.nextFloat() < 0.15F) {
+                // Rare by-product (e.g. Helium-3 from regolith); lost if the rare slot cannot take it
+                if (separation.rare() != null && level.random.nextFloat() < separation.rareChance()) {
+                    Item rareItem = separation.rare().asItem();
                     ItemStack rare = be.itemHandler.getStackInSlot(SLOT_OUT_RARE);
                     if (rare.isEmpty()) {
-                        be.itemHandler.setStackInSlot(SLOT_OUT_RARE, new ItemStack(ModItems.HELIUM_3_CELL.get()));
-                    } else if (rare.is(ModItems.HELIUM_3_CELL.get()) && rare.getCount() < rare.getMaxStackSize()) {
+                        be.itemHandler.setStackInSlot(SLOT_OUT_RARE, new ItemStack(rareItem));
+                    } else if (rare.is(rareItem) && rare.getCount() < rare.getMaxStackSize()) {
                         rare.grow(1);
                     }
                 }

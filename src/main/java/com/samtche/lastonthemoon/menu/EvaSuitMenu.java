@@ -5,10 +5,8 @@ import com.samtche.lastonthemoon.item.DroneBatteryItem;
 import com.samtche.lastonthemoon.item.SuitModuleItem;
 import com.samtche.lastonthemoon.registry.ModItems;
 import com.samtche.lastonthemoon.registry.ModMenuTypes;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +22,7 @@ public class EvaSuitMenu extends AbstractContainerMenu {
     private final ItemStack chestplateStack;
     private final boolean fromArmorSlot;
     private final int inventoryIndex;
-    private final SimpleContainer suitContainer;
+    private final SuitContentsContainer suitContainer;
 
     public static EvaSuitMenu fromNetwork(int containerId, Inventory playerInventory, FriendlyByteBuf buf) {
         boolean fromArmor = buf.readBoolean();
@@ -42,17 +40,8 @@ public class EvaSuitMenu extends AbstractContainerMenu {
         this.fromArmorSlot = fromArmorSlot;
         this.inventoryIndex = inventoryIndex;
 
-        NonNullList<ItemStack> initial = BasicEvaChestplateItem.getContents(chestplateStack);
-        this.suitContainer = new SimpleContainer(BasicEvaChestplateItem.TOTAL_SLOTS) {
-            @Override
-            public void setChanged() {
-                super.setChanged();
-                saveToChestplate();
-            }
-        };
-        for (int i = 0; i < BasicEvaChestplateItem.TOTAL_SLOTS; i++) {
-            this.suitContainer.setItem(i, initial.get(i));
-        }
+        // Reads and writes the chestplate itself, so oxygen and energy drained while the menu is open stay drained (B-03).
+        this.suitContainer = new SuitContentsContainer(chestplateStack);
 
         // Suit backpack slots (4 slots centered in top panel; Tier 1 suit accepts Tier 1 Oxygen Tank only)
         addSlot(new FilteredSlot(suitContainer, BasicEvaChestplateItem.SLOT_OXYGEN, 44, 28,
@@ -82,29 +71,12 @@ public class EvaSuitMenu extends AbstractContainerMenu {
         }
     }
 
-    private void saveToChestplate() {
-        if (chestplateStack.isEmpty()) {
-            return;
-        }
-        NonNullList<ItemStack> items = NonNullList.withSize(BasicEvaChestplateItem.TOTAL_SLOTS, ItemStack.EMPTY);
-        for (int i = 0; i < BasicEvaChestplateItem.TOTAL_SLOTS; i++) {
-            items.set(i, suitContainer.getItem(i));
-        }
-        BasicEvaChestplateItem.saveContents(chestplateStack, items);
-    }
-
     @Override
     public boolean stillValid(Player player) {
         if (fromArmorSlot) {
             return player.getItemBySlot(EquipmentSlot.CHEST) == chestplateStack;
         }
         return player.getInventory().getItem(inventoryIndex) == chestplateStack;
-    }
-
-    @Override
-    public void removed(Player player) {
-        super.removed(player);
-        saveToChestplate();
     }
 
     @Override

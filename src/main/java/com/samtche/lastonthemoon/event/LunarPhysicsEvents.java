@@ -54,7 +54,7 @@ public final class LunarPhysicsEvents {
             return;
         }
         BlockPos pos = event.getPos();
-        if (LunarEnvironmentHelper.isPressurized(level, pos)) {
+        if (LunarEnvironmentHelper.isPressurized(level, pos, event.getEntity())) {
             return;
         }
 
@@ -90,7 +90,7 @@ public final class LunarPhysicsEvents {
             return;
         }
         BlockPos targetPos = event.getPos().relative(event.getFace() != null ? event.getFace() : Direction.UP);
-        if (LunarEnvironmentHelper.isPressurized(level, targetPos)) {
+        if (LunarEnvironmentHelper.isPressurized(level, targetPos, event.getEntity())) {
             return;
         }
         if (event.getItemStack().is(Items.FLINT_AND_STEEL) || event.getItemStack().is(Items.FIRE_CHARGE)) {
@@ -111,7 +111,7 @@ public final class LunarPhysicsEvents {
             return;
         }
         BlockPos targetPos = event.getPos().relative(event.getFace() != null ? event.getFace() : Direction.UP);
-        if (LunarEnvironmentHelper.isPressurized(level, targetPos)) {
+        if (LunarEnvironmentHelper.isPressurized(level, targetPos, event.getEntity())) {
             return;
         }
         if (event.getItemStack().is(Items.WATER_BUCKET)) {
@@ -154,7 +154,7 @@ public final class LunarPhysicsEvents {
         if (!LunarEnvironmentHelper.isMoon(level)) {
             return;
         }
-        if (player.isFallFlying() && !LunarEnvironmentHelper.isPressurized(level, player.blockPosition())) {
+        if (player.isFallFlying() && !LunarEnvironmentHelper.isPressurized(level, player.blockPosition(), player)) {
             player.stopFallFlying();
             if (!level.isClientSide() && player.tickCount % 20 == 0) {
                 player.displayClientMessage(
@@ -170,7 +170,7 @@ public final class LunarPhysicsEvents {
             return;
         }
         if (event.getItemStack().is(Items.FIREWORK_ROCKET)
-                && !LunarEnvironmentHelper.isPressurized(level, event.getEntity().blockPosition())) {
+                && !LunarEnvironmentHelper.isPressurized(level, event.getEntity().blockPosition(), event.getEntity())) {
             event.setCanceled(true);
             if (!level.isClientSide()) {
                 event.getEntity().displayClientMessage(
@@ -189,7 +189,7 @@ public final class LunarPhysicsEvents {
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
         if ((state.getBlock() instanceof BedBlock || state.getBlock() instanceof RespawnAnchorBlock)
-                && !LunarEnvironmentHelper.isPressurized(level, pos)) {
+                && !LunarEnvironmentHelper.isPressurized(level, pos, event.getEntity())) {
             event.setCanceled(true);
             if (!level.isClientSide()) {
                 event.getEntity().displayClientMessage(

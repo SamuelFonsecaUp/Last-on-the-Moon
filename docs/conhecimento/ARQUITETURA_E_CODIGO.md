@@ -1,6 +1,6 @@
-# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `5961af2`)
+# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `05ef2ae`)
 
-> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `5961af2`: `DIAGNOSTICO.md` §8.
+> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `05ef2ae`: `DIAGNOSTICO.md` §8.
 
 ## 1. Build, ambiente e repositório
 
@@ -79,7 +79,7 @@ com.samtche.lastonthemoon
 ## 4. Referência classe por classe
 
 ### 4.1 registry/
-- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 61 blocos (`ancient_scrap_block` removido no `f557971`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `icicle` em `eb0f5bc`, sem item desde `df5c7ac`; `glowing_selenite_vines_plant` e `icicle` registrados direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
+- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 60 blocos (`ancient_scrap_block` removido no `f557971`, `corrupted_fossilized_rib` no `05ef2ae`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `icicle` em `eb0f5bc`, sem item desde `df5c7ac`; `glowing_selenite_vines_plant`, `icicle` e `crystalline_crimson_cluster` registrados direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
 - **ModItems** — `DeferredRegister.Items`; constantes de capacidade de tanque (6.000/12.000/24.000/48.000). 51 itens (`titanium_ingot` e `circuit_board_t1` removidos; `thermal_berry` comestível adicionado em `a287531`; `circuit_tier_1..5` adicionados como `CircuitItem`, com FQCN inline). Tanque eterno usa capacidade do T4 e `infinite=true`. Bateria `drone_battery` 10.000 FE. EVA T1 com material `basic_eva` e durabilidade `Type.getDurability(16)`. 5 módulos (`SuitModuleItem` com chave de tooltip; raridade UNCOMMON, scanner RARE). 7 spawn eggs (`DeferredSpawnEggItem`).
 - **ModEntities** — 8 tipos (tamanhos e categorias em `SISTEMAS_E_NUMEROS.md` §4).
 - **ModBlockEntities** — 13 tipos (`icicle` desde `eb0f5bc`); usa nomes de classe totalmente qualificados em metade deles (inconsistente).
@@ -111,7 +111,7 @@ com.samtche.lastonthemoon
 
 ### 4.3 block/entity/
 - **AbstractMachineBlockEntity** — `ModEnergyStorage` (subclasse de `EnergyStorage` com `setEnergy/addInternal/extractInternal`), `ItemStackHandler` sem validação de slot, `ContainerData` com 7 índices (energia, máx, O₂, máx O₂, progresso, máx progresso, status), `createMenu` → `MachineMenu`, `getDisplayName` = `Component.literal(MachineKind.defaultTitle)` (PT hardcoded), `drops()`, `pushEnergyToNeighbors(level, maxPerFace)`, NBT `Energy`/`Inventory`. Nenhuma BE sobrescreve `getUpdateTag`/`getUpdatePacket` → o cliente nunca recebe estado das BEs.
-- **OxygenSealerBlockEntity** — ver `SISTEMAS_E_NUMEROS.md` §2. Guarda as salas num **`static Map<ResourceKey<Level>, Map<BlockPos, Set<BlockPos>>> ACTIVE_ROOMS`** (`:34`), compartilhado por todo o processo, nunca limpo. Métodos estáticos `isPositionPressurized`, `feedOxygenToRoom`, `unregister`. Flood-fill em `updateSealStatus` com `HashSet<BlockPos>` + `ArrayDeque`, critério de parede `isCollisionShapeFullBlock` (`:158`, `:184`).
+- **OxygenSealerBlockEntity** — ver `SISTEMAS_E_NUMEROS.md` §2. Guarda as salas num **`static Map<ResourceKey<Level>, Map<BlockPos, Set<BlockPos>>> ACTIVE_ROOMS`** (`:34`), compartilhado por todo o processo. Desde a Fase 1 (B-05, mínimo): só o servidor lê e escreve; limpo por nível no `LevelEvent.Unload` e inteiro no `ServerStoppedEvent` (`world/atmosphere/SealedRoomLifecycleEvents`); a sala sai do mapa no `setRemoved` da BE (quebra e descarregamento do chunk) e o selador escaneia de novo no primeiro tick depois de carregar. Métodos estáticos `isPositionPressurized` (ar da sala), `isBlockInPressurizedRoom` (bloco com um vizinho na sala, B-04), `feedOxygenToRoom`, `unregister`, `clearRooms`, `clearAllRooms`. A reescrita completa (`AtmosphereManager` por nível) continua prevista para a Fase 3. Flood-fill em `updateSealStatus` com `HashSet<BlockPos>` + `ArrayDeque`, critério de parede `isCollisionShapeFullBlock` (`:158`, `:184`).
 - **ElectrolyzerBlockEntity**, **ElectrostaticSeparatorBlockEntity**, **AlloySmelterBlockEntity**, **HydroponicPlanterBlockEntity**, **CosmicCollectorBlockEntity**, **HydrogenGeneratorBlockEntity**, **CrimsonRtgGeneratorBlockEntity** — lógica de cada máquina em `static tick(...)`; entradas/saídas hardcoded em Java (exceto a fundidora, que usa receitas JSON). Números em `SISTEMAS_E_NUMEROS.md` §3.
 - **LunarPanelBlockEntity**, **GeothermalSiphonBlockEntity** — `BlockEntity` simples com `ModEnergyStorage` e cópia própria de `pushEnergyToNeighbors` (3 cópias desse código no projeto).
 - **IcicleBlockEntity** (`eb0f5bc`) — só na ponta: a cada 8 ticks procura `LivingEntity` abaixo (3,2 × 10 × 3,2) e chama `IcicleBlock.triggerFall`. Nada salvo em NBT. Ticker no servidor (B-56).
@@ -128,7 +128,7 @@ com.samtche.lastonthemoon
 ### 4.5 menu/
 - **MachineKind** — enum com nº de slots, flags de barras, título **PT hardcoded** e "badge" (`MachineKind.java:7`). A ordem do enum é enviada pela rede (ordinal) → reordenar quebra menus.
 - **MachineMenu** — slots por tipo (posições fixas), 36 slots do jogador, `quickMoveStack` genérico (move para qualquer slot da máquina, inclusive saídas), `stillValid` só por distância (`MachineMenu.java:166`), não verifica se o bloco ainda existe.
-- **EvaSuitMenu** — copia o conteúdo do peitoral para um `SimpleContainer` ao abrir e grava de volta em todo `setChanged` e ao fechar (`:50`, `:107`) → sobrescreve o consumo feito pelo servidor enquanto o menu está aberto (exploit, ver diagnóstico B-03). Slots filtrados por classe de item, máx. 1; o slot de O₂ aceita só `oxygen_tank_basic` (desde `ed5624a`).
+- **EvaSuitMenu** — slots da mochila sobre um `SuitContentsContainer` (desde a Fase 1): visão ao vivo do `minecraft:container` do peitoral, que relê o componente quando outro código o trocou (o dreno do `PlayerOxygenHandler`) e grava de volta a cada mudança feita pelo menu. Antes copiava o conteúdo para um `SimpleContainer` e gravava a cópia ao fechar, desfazendo o consumo (B-03). Slots filtrados por classe de item, máx. 1; o slot de O₂ aceita só `oxygen_tank_basic` (desde `ed5624a`). Aberto pela mão secundária, usa o índice errado de inventário (B-57).
 - **EmergencyLockerMenu** — 108 slots (12×9) + 36; `fromNetwork` lança exceção se a BE não existir no cliente (`:30`).
 - **FabricationBenchMenu** — menu sem slots; a tela manda `CraftBlueprintPayload`.
 - **FabricationBlueprints** — 12 "blueprints" hardcoded (`:79`; `titanium_block` agora custa 8 ligas e `circuit_board_t1` virou `circuit_tier_1`): consomem itens do inventário (por `Item`, ignorando componentes) e entregam o resultado; categorias com rótulos PT hardcoded.
@@ -193,11 +193,11 @@ com.samtche.lastonthemoon
 - `data/lastonthemoon/recipe/alloy_smelting_silicon.json`.
 
 ### 5.2 Gerados (`src/generated/resources`, saída do `runData`; não editar à mão)
-- No `5961af2`: 61 blockstates, 107 modelos de bloco (+7 escritos à mão em `src/main/resources`, entre eles `icicle_base`/`icicle_tip`), 110 modelos de item, lang `en_us`/`pt_br` (149 chaves cada, conjuntos idênticos).
-- 61 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
-- 72 receitas (50 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
-- Worldgen: 4 biomas, 11 configured + 11 placed features, noise settings, estrutura + structure set, world preset, dimension type.
-- Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`. Tag `lastonthemoon:equipment_modules`.
+- No `05ef2ae`: 60 blockstates, modelos de bloco gerados + escritos à mão em `src/main/resources` (entre eles `icicle_base`/`icicle_tip` e `crimson_crystalline_spikes`), 108 modelos de item, lang `en_us`/`pt_br` (148 chaves cada, conjuntos idênticos).
+- 60 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
+- 74 receitas (52 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
+- Worldgen: 4 biomas, 13 configured + 13 placed features (`ore_selenite_soil` e `ore_geothermal_vent` desde a Fase 1), noise settings, estrutura + structure set, world preset, dimension type.
+- Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`; de item, `stone_crafting_materials` e `stone_tool_materials` (pedregulho lunar, desde a Fase 1). Tag `lastonthemoon:equipment_modules`.
 - Atenção: receitas com namespace `minecraft:` criadas por um mod podem colidir/sobrescrever receitas vanilla ou de outros mods com o mesmo caminho. Conferir os 22 arquivos em `src/generated/resources/data/minecraft/recipe/` e mover para o namespace do mod (com cuidado: mudar o ID de receita afeta só livros de receita/advancements, não mundos).
 
 ### 5.3 Chaves de tradução

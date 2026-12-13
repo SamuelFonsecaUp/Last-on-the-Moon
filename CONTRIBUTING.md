@@ -18,7 +18,7 @@ Mod para Minecraft 1.21.1 / NeoForge 21.1.268 / Java 21. Antes de mexer no códi
 | `./gradlew runClient` / `runServer` | jogo de desenvolvimento |
 | `-Pcompanion_mods=false` | qualquer comando acima sem Sodium, Iris, JEI, Jade etc. (só o mod) |
 | `./gradlew test -Pupdate_baseline=true` | registra IDs **novos** em `docs/baseline/registry-ids.json` |
-| `python docs/conhecimento/scripts/reachability.py` | lista itens impossíveis de obter em sobrevivência |
+| `./gradlew test --tests '*SurvivalReachabilityTest*'` | lista itens impossíveis de obter em sobrevivência (roda também no `build` e no CI) |
 
 ## Testes
 - **JUnit** (`src/test`): rodam com o mod e os registros carregados. Use para lógica pura e contratos (IDs, idiomas).

@@ -26,6 +26,7 @@ import com.samtche.lastonthemoon.block.entity.ElectrostaticSeparatorBlockEntity;
 import com.samtche.lastonthemoon.block.entity.HydrogenGeneratorBlockEntity;
 import com.samtche.lastonthemoon.block.entity.HydroponicPlanterBlockEntity;
 import com.samtche.lastonthemoon.block.entity.OxygenSealerBlockEntity;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DropExperienceBlock;
@@ -629,6 +630,15 @@ public final class ModBlocks {
                     .lightLevel(state -> 5)
                     .sound(SoundType.NETHER_WART))
     );
+
+    static {
+        // B-51: removed upstream in f557971 without an alias. Old saves read it as scrap_block.
+        // The block item of the same name is aliased in ModItems.
+        BLOCKS.addAlias(LunaDesolate.id("ancient_scrap_block"), SCRAP_BLOCK.getId());
+        // B-61: the fossilized rib was removed upstream in 05ef2ae. Ribs already generated in the corrupted
+        // wastes become bone blocks: same pillar axis, same sound, no corruption effect, instead of holes.
+        BLOCKS.addAlias(LunaDesolate.id("corrupted_fossilized_rib"), ResourceLocation.withDefaultNamespace("bone_block"));
+    }
 
     private ModBlocks() {
     }
