@@ -196,6 +196,13 @@ public final class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.SPORE_LURE, 0x2A4A45, 0x00E5FF, new Item.Properties())
     );
 
+    static {
+        // B-51: IDs removed upstream without an alias. Old saves read them as their replacements.
+        ITEMS.addAlias(LunaDesolate.id("titanium_ingot"), TITANIUM_IRON_ALLOY_INGOT.getId()); // 3d68366
+        ITEMS.addAlias(LunaDesolate.id("circuit_board_t1"), CIRCUIT_TIER_1.getId()); // dc36684
+        ITEMS.addAlias(LunaDesolate.id("ancient_scrap_block"), LunaDesolate.id("scrap_block")); // f557971
+    }
+
     private ModItems() {
     }
 

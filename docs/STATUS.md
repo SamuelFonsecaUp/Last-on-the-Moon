@@ -2,8 +2,8 @@
 
 | Campo | Valor |
 | :--- | :--- |
-| Fase atual | **Fase 0 — Fundação e rede de segurança** (quase pronta; falta o que depende do jogo aberto e do GitHub) |
-| Branch | `overhaul/fase-00-fundacao` (rebaseada sobre `573df6a`) |
+| Fase atual | **Fase 1 — Correções P0** (em andamento). A Fase 0 está pronta no PR #1, com CI verde, esperando aprovação para o merge. |
+| Branches | `overhaul/fase-00-fundacao` (PR #1, sobre `573df6a`) · `overhaul/fase-01-bugs-criticos` (empilhada sobre a Fase 0) |
 | Baseline de comportamento | `573df6a` — vivo em `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, congelado em `docs/baseline/behavior-573df6a.md` |
 | Acesso | `gh` autenticado como `ppedrolacerda`, colaboradora com escrita no repositório desde 13/12/2026. |
 
@@ -23,10 +23,18 @@
 - [ ] Criar o mundo baseline seguindo `docs/baseline/save-check.md` (precisa do `runClient`).
 - [ ] Smoke test no `runClient` (HUD, céu, telas, `ClientEvents` misto mod/game bus).
 - [ ] Atualizar `.agent/rules/workflow.md` e `ROADMAP.md` para não contradizerem o guia (precisa de aprovação, guia §2.7).
-- [ ] CI verde no GitHub no PR da Fase 0 e merge (com aprovação do usuário).
+- [x] CI verde no GitHub no PR #1.
+- [ ] Merge do PR #1 na `main` (com aprovação do usuário).
 
-## Próxima fase (Fase 1 — correções P0)
-B-51 (aliases dos 3 IDs removidos), B-02 (fontes conforme D8; teste de alcançabilidade no CI), B-03 (menu do traje), B-04 (hidropônico), B-05 mínimo.
+## Fase 1 — feito
+- [x] B-51: aliases `ancient_scrap_block` → `scrap_block` (bloco e item), `titanium_ingot` → `titanium_iron_alloy_ingot`, `circuit_board_t1` → `circuit_tier_1`; teste `RemovedIdAliasTest`.
+
+## Fase 1 — falta
+- [ ] B-03: menu do traje sem reverter o consumo de O₂/energia (GameTest).
+- [ ] B-04: hidropônico detecta a sala pelos vizinhos (GameTest).
+- [ ] B-05 mínimo: limpar salas em unload/stop, desregistrar na remoção/descarregamento, nada de leitura do mapa no cliente.
+- [ ] B-02: fontes conforme D8 (padrão do guia: implementar as sugestões) + teste de alcançabilidade no CI.
+- [ ] Conferir o mundo baseline (depende do mundo da Fase 0).
 
 ## Decisões pendentes do usuário (guia §9)
 - **D20 — convenção de git:** o guia pede branch + PR e commits em inglês; `.agent/rules/git-sync.md` (do dono) pede push direto na `main` e títulos em português. Enquanto isso: branch + PR, inglês.

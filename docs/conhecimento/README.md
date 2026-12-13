@@ -33,7 +33,7 @@
 
 ## Regras de ouro para quem for mexer
 
-1. IDs de registro e chaves NBT são contrato com os mundos salvos. Nunca renomeie/remova sem alias e migração (lista completa em `SISTEMAS_E_NUMEROS.md` §8 e §9). Três IDs já foram removidos sem alias no upstream (`DIAGNOSTICO.md` B-51).
+1. IDs de registro e chaves NBT são contrato com os mundos salvos. Nunca renomeie/remova sem alias e migração (lista completa em `SISTEMAS_E_NUMEROS.md` §8 e §9). Três IDs foram removidos no upstream sem alias; a Fase 1 criou os aliases (`DIAGNOSTICO.md` B-51). Para remover um ID, faça igual: `addAlias` + teste.
 2. Os números de `SISTEMAS_E_NUMEROS.md` são o comportamento atual. Mudou um número? É mudança de balanceamento: precisa de decisão do usuário ou de estar registrada como correção de bug.
 3. O README.md e o ROADMAP.md da raiz **estão desatualizados** em vários pontos (IDs que não existem, números errados). O código é a fonte da verdade. Ver `DIAGNOSTICO.md` §5.
 4. `.agent/rules/workflow.md` é uma regra do agente anterior (Antigravity): manda só executar a etapa `[EM ANDAMENTO]` do ROADMAP e parar até a palavra "APROVADO". O guia de reestruturação substitui esse fluxo para o trabalho de overhaul; atualize esse arquivo na Fase 0 com aprovação do usuário.

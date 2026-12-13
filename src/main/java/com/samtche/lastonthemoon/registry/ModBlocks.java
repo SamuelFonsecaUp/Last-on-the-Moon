@@ -638,6 +638,12 @@ public final class ModBlocks {
                     .sound(SoundType.BONE_BLOCK))
     );
 
+    static {
+        // B-51: removed upstream in f557971 without an alias. Old saves read it as scrap_block.
+        // The block item of the same name is aliased in ModItems.
+        BLOCKS.addAlias(LunaDesolate.id("ancient_scrap_block"), SCRAP_BLOCK.getId());
+    }
+
     private ModBlocks() {
     }
 
