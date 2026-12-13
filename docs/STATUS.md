@@ -30,9 +30,9 @@
 - [x] B-51: aliases `ancient_scrap_block` → `scrap_block` (bloco e item), `titanium_ingot` → `titanium_iron_alloy_ingot`, `circuit_board_t1` → `circuit_tier_1`; teste `RemovedIdAliasTest`.
 - [x] B-03: mochila do traje sobre o componente vivo do peitoral (`SuitContentsContainer`); GameTests `SuitMenuTests` (reproduzem o exploit no código antigo). Achado novo: B-57 (mochila pela mão secundária).
 - [x] B-04: estufa (e o O₂ que as máquinas mandam para a sala) detecta a sala pelos 6 vizinhos; GameTests `AtmosphereTests` (falham no código antigo).
+- [x] B-05 mínimo: salas limpas no unload do nível e no stop do servidor, desregistradas no `setRemoved` do selador (quebra e chunk descarregado) e reescaneadas ao carregar; o cliente não lê mais o mapa do servidor (usa o `in_pressurized_area` do jogador). GameTest `removedSealerForgetsItsRoom`. A reescrita completa fica para a Fase 3.
 
 ## Fase 1 — falta
-- [ ] B-05 mínimo: limpar salas em unload/stop, desregistrar na remoção/descarregamento, nada de leitura do mapa no cliente.
 - [ ] B-02: fontes conforme D8 (padrão do guia: implementar as sugestões) + teste de alcançabilidade no CI.
 - [ ] Conferir o mundo baseline (depende do mundo da Fase 0).
 

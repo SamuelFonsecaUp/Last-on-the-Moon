@@ -56,6 +56,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 ## 2. P1
 
 ### B-05 — Estado global estático das salas pressurizadas
+- ✔ **Correção mínima na Fase 1** (impactos 1, 2, 4 e parte do 3): mapa limpo no unload do nível e no stop do servidor; sala desregistrada no `setRemoved` da BE (quebra e descarregamento de chunk) e reescaneada no primeiro tick após carregar; `isPositionPressurized`/`isBlockInPressurizedRoom`/`feedOxygenToRoom` não leem nada no cliente; `LunarEnvironmentHelper.isPressurized(level, pos, ator)` usa no cliente o `in_pressurized_area` sincronizado do jogador. GameTest `removedSealerForgetsItsRoom` (falha no código antigo). **Falta (Fase 3):** `AtmosphereManager` por `ServerLevel`, re-scan por invalidação, não carregar chunks no flood-fill (B-24).
 - **Evidência:** `private static final Map<ResourceKey<Level>, Map<BlockPos, Set<BlockPos>>> ACTIVE_ROOMS` (`OxygenSealerBlockEntity.java:34`). Só é limpo quando um selador é quebrado ou perde energia/O₂ no seu próprio tick.
 - **Impactos:**
   1. **Salas fantasma entre mundos (singleplayer):** sair do mundo A e abrir o mundo B na mesma sessão mantém as salas de A (a chave é `minecraft:overworld`) → em B, coordenadas que eram salas em A são respiráveis.

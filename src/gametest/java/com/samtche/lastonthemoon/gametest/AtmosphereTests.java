@@ -13,7 +13,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Sealed rooms seen from the blocks inside them (B-04).
+ * Sealed rooms seen from the blocks inside them (B-04) and the lifetime of the room registry (B-05).
  */
 @GameTestHolder(LunaDesolate.MODID)
 @PrefixGameTestTemplate(false)
@@ -80,6 +80,27 @@ public final class AtmosphereTests {
             helper.assertTrue(be.isSealed(), "Corridor should be sealed");
             helper.assertTrue(be.getOxygenMb() > 2_000,
                     "Sealer should gain oxygen from the planter, has " + be.getOxygenMb() + " mB");
+            helper.succeed();
+        });
+    }
+
+    /** A sealer that leaves the level (as on chunk unload) takes its room with it (B-05). */
+    @GameTest(template = GameTestSupport.EMPTY, timeoutTicks = 80)
+    public static void removedSealerForgetsItsRoom(GameTestHelper helper) {
+        BlockPos min = new BlockPos(2, 1, 2);
+        GameTestSupport.hollowBox(helper, min, 5, ModBlocks.LUNAR_BASALT.get());
+        BlockPos sealer = min.offset(2, 1, 2);
+        helper.setBlock(sealer, ModBlocks.OXYGEN_SEALER.get());
+        GameTestSupport.fillEnergy(helper, sealer, 20_000);
+        BlockPos inside = helper.absolutePos(min.offset(2, 3, 2));
+
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(OxygenSealerBlockEntity.isPositionPressurized(helper.getLevel(), inside),
+                    "Room should be pressurized first");
+            // Same call the chunk makes for each block entity when it unloads.
+            helper.getLevel().removeBlockEntity(helper.absolutePos(sealer));
+            helper.assertFalse(OxygenSealerBlockEntity.isPositionPressurized(helper.getLevel(), inside),
+                    "Room must not outlive its sealer");
             helper.succeed();
         });
     }

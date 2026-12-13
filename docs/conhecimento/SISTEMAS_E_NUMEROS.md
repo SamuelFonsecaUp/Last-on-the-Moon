@@ -128,6 +128,7 @@ Na Lua: modificador `lastonthemoon:lunar_gravity` em `GRAVITY` = **−0,65 ADD_M
 - Cancela clique em cama e âncora de respawn.
 - Spawns (`FinalizeSpawnEvent`, **todos os tipos de spawn**): mobs de outros namespaces nas categorias MONSTER, CREATURE, AMBIENT, WATER_CREATURE, UNDERGROUND_WATER_CREATURE são cancelados; mobs do próprio mod com spawn NATURAL/CHUNK_GENERATION têm 2/3 de chance de cancelamento.
 - Mensagens na action bar em PT hardcoded.
+- Quem decide é o servidor (só ele conhece as salas). No cliente, as previsões dessas regras usam o `in_pressurized_area` sincronizado do jogador que age (desde a Fase 1; antes o cliente lia o mapa de salas do servidor, o que só funcionava no singleplayer, B-05). Sem jogador, o cliente supõe sala e deixa o servidor decidir.
 
 ### 2.10 Acústica do vácuo (cliente)
 Na Lua fora de sala: sons de categorias que não sejam MASTER/MUSIC/VOICE/PLAYERS tocam com volume ×0,18 e pitch ×0,72.
@@ -138,7 +139,7 @@ Todas expõem `IEnergyStorage` e (as 8 máquinas + armário) `IItemHandler` em *
 
 | Bloco | Buffer FE | Entrada / Saída máx. | Slots | Funcionamento |
 | :--- | :--- | :--- | :--- | :--- |
-| `oxygen_sealer` | 20.000 | 500 / 0 | 1 (sem uso) | O₂ interno inicial **2.000 mB**, máx. **10.000**. A cada 20 ticks: se FE ≥ 10 e O₂ > 0, flood-fill a partir das 6 faces por blocos sem colisão cheia (`isCollisionShapeFullBlock`), limite **1.500** blocos (acima = vazamento). Selado: **10 FE/tick** e **−10 mB/s**; sem FE ou O₂ desfaz. Estado visual `unsealed`/`pressurizing`/`sealed`. O consumo de O₂ independe do volume da sala. |
+| `oxygen_sealer` | 20.000 | 500 / 0 | 1 (sem uso) | O₂ interno inicial **2.000 mB**, máx. **10.000**. A cada 20 ticks (e no primeiro tick depois de colocado ou de o chunk carregar, desde a Fase 1): se FE ≥ 10 e O₂ > 0, flood-fill a partir das 6 faces por blocos sem colisão cheia (`isCollisionShapeFullBlock`), limite **1.500** blocos (acima = vazamento). Selado: **10 FE/tick** e **−10 mB/s**; sem FE ou O₂ desfaz. Estado visual `unsealed`/`pressurizing`/`sealed`. O consumo de O₂ independe do volume da sala. |
 | `electrolyzer` | 30.000 | 600 / 0 | entrada, tanque, H₂ | **60 FE/tick × 100 ticks**: `lunar_ice` +1.000 mB, `lunar_ice_shard` +400, `distilled_water_cell` +1.200 (para se não couber em 10.000). Cada operação gera 1 `hydrogen_cell` (**perdida** se o slot estiver cheio). Recarrega tanque no slot 1 a 20 mB/tick. A cada 10 ticks tenta mandar 20 mB a uma sala (a máquina está na sala, ou seja, um dos 6 vizinhos faz parte do volume; ou há um selador selado a ≤ 8 blocos) e **desconta os 20 mB mesmo sem destino**. |
 | `electrostatic_separator` | 40.000 | 800 / 0 | entrada, principal, raro | **90 FE/tick × 120 ticks**: `raw_ilmenite` → `titanium_iron_alloy_ingot`; `lunar_regolith` → `raw_lunar_quartz` + 15% `helium_3_cell` (perdida se cheio). Cada operação manda +500 mB a uma sala (mesma regra do eletrolisador). Saída principal cheia trava. |
 | `alloy_smelter` | 20.000 | 400 / 0 | A, B, saída, subproduto | Por receita JSON (padrão 40 FE/tick, 160 ticks). Única receita: `lunar_quartz_crystal` + `refined_carbon_ingot` → `silicon_ingot` + `slag`. Ordem dos slots indiferente. Procura receita todo tick. `LIT` enquanto processa. |
