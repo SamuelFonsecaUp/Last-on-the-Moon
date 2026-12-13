@@ -1,6 +1,6 @@
-# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `573df6a`)
+# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `5961af2`)
 
-> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `573df6a`: `DIAGNOSTICO.md` §8.
+> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `5961af2`: `DIAGNOSTICO.md` §8.
 
 ## 1. Build, ambiente e repositório
 
@@ -79,7 +79,7 @@ com.samtche.lastonthemoon
 ## 4. Referência classe por classe
 
 ### 4.1 registry/
-- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 61 blocos (`ancient_scrap_block` removido no `f557971`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `icicle` em `eb0f5bc`; `glowing_selenite_vines_plant` registrado direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
+- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 61 blocos (`ancient_scrap_block` removido no `f557971`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `icicle` em `eb0f5bc`, sem item desde `df5c7ac`; `glowing_selenite_vines_plant` e `icicle` registrados direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
 - **ModItems** — `DeferredRegister.Items`; constantes de capacidade de tanque (6.000/12.000/24.000/48.000). 51 itens (`titanium_ingot` e `circuit_board_t1` removidos; `thermal_berry` comestível adicionado em `a287531`; `circuit_tier_1..5` adicionados como `CircuitItem`, com FQCN inline). Tanque eterno usa capacidade do T4 e `infinite=true`. Bateria `drone_battery` 10.000 FE. EVA T1 com material `basic_eva` e durabilidade `Type.getDurability(16)`. 5 módulos (`SuitModuleItem` com chave de tooltip; raridade UNCOMMON, scanner RARE). 7 spawn eggs (`DeferredSpawnEggItem`).
 - **ModEntities** — 8 tipos (tamanhos e categorias em `SISTEMAS_E_NUMEROS.md` §4).
 - **ModBlockEntities** — 13 tipos (`icicle` desde `eb0f5bc`); usa nomes de classe totalmente qualificados em metade deles (inconsistente).
@@ -106,7 +106,7 @@ com.samtche.lastonthemoon
 - **CorruptedRegolithBlock** — random tick: vira `lunar_regolith` se coberto por bloco opaco; com 1/3 de chance tenta 4 alvos em 3×5×3 e converte `lunar_regolith` exposto. Espalhamento sem limite global.
 - **CrimsonPlantBlock** (`BushBlock`) — flora corrompida; `mayPlaceOn` lista fixa de solos; partículas; contato com espinhos (`contactDamage`) dá 1 de dano tipo cacto exceto com botas EVA. Bug: adiciona partícula no lado servidor (`CrimsonPlantBlock.java:96`, sem efeito).
 - **SporeLanternMushroomBlock**, **ThermalBerryBushBlock** (`BushBlock` decorativos com partículas), **GlowingSeleniteVinesBlock**/**GlowingSeleniteVinesPlantBlock** (`GrowingPlantHeadBlock`/`BodyBlock`, crescem para baixo) — desde `b4dc45c`…`82d5cb9`; colocados pelo `LunarTreeFeature`.
-- **IcicleBlock** (`Block` + `Fallable` + `EntityBlock`, `eb0f5bc`) — sincelo de 1–2 blocos com propriedade `TIP`; `canSurvive` exige apoio em cima; cai por falta de apoio (`updateShape` agenda tick), por projétil (`onProjectileHit`) ou pela block entity; `triggerFall` cria `FallingBlockEntity` com `setHurtsEntities(4, 20)` e `dropItem = false`; dano `fallingStalactite`. Ver `SISTEMAS_E_NUMEROS.md` §5 e B-56.
+- **IcicleBlock** (`Block` + `Fallable` + `EntityBlock`, `eb0f5bc`) — sincelo de 1–2 blocos com propriedade `TIP`; `canSurvive` exige apoio em cima; cai por falta de apoio (`updateShape` agenda tick), por projétil (`onProjectileHit`) ou pela block entity; `triggerFall` cria `FallingBlockEntity` com `setHurtsEntities(4, 20)` e `dropItem = false`; dano `fallingStalactite`. Loot: 1 `lunar_ice_shard` (desde `df5c7ac`). Ver `SISTEMAS_E_NUMEROS.md` §5 e B-56.
 - **CrimsonVeinMeshBlock** (`MultifaceBlock`), **CorruptedAnorthositeBlock**, **SporeGeyserBlock**, **Helium3OreBlock**, **ScrapBlock**, **GeothermalVentBlock** (pisar reduz hipotermia em 10), **LunarRegolithBlock** (partículas de poeira ao correr/cair), **BioluminescentLunarMossBlock** (osso de farinha espalha musgo em 5×5 sobre basalto/regolito), **OxygenFernBlock** (`BushBlock`, bolhas; aceita musgo, solo de selenita, regolito, basalto, `#dirt`).
 
 ### 4.3 block/entity/
@@ -193,7 +193,7 @@ com.samtche.lastonthemoon
 - `data/lastonthemoon/recipe/alloy_smelting_silicon.json`.
 
 ### 5.2 Gerados (`src/generated/resources`, saída do `runData`; não editar à mão)
-- No `573df6a`: 61 blockstates, 107 modelos de bloco (+7 escritos à mão em `src/main/resources`, entre eles `icicle_base`/`icicle_tip`), 111 modelos de item, lang `en_us`/`pt_br` (149 chaves cada, conjuntos idênticos).
+- No `5961af2`: 61 blockstates, 107 modelos de bloco (+7 escritos à mão em `src/main/resources`, entre eles `icicle_base`/`icicle_tip`), 110 modelos de item, lang `en_us`/`pt_br` (149 chaves cada, conjuntos idênticos).
 - 61 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
 - 72 receitas (50 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
 - Worldgen: 4 biomas, 11 configured + 11 placed features, noise settings, estrutura + structure set, world preset, dimension type.

@@ -1,6 +1,6 @@
 # PROMPT-GUIA — Reestruturação profissional do mod **Last on the Moon**
 
-> **Como usar (para o humano):** com o repositório clonado e o agente rodando dentro dele, cole este documento inteiro como primeira mensagem (ou diga ao agente: "leia e siga `docs/agentes/GUIA_REESTRUTURACAO.md`"). Ele foi escrito a partir de uma auditoria completa do commit `fbca41a` (13/12/2026) e atualizado para o `573df6a` (31 commits do dono do repositório no mesmo dia; resumo em `docs/conhecimento/DIAGNOSTICO.md` §8). Responda cedo às decisões da Seção 9; até lá, o agente usa o padrão conservador indicado em cada uma.
+> **Como usar (para o humano):** com o repositório clonado e o agente rodando dentro dele, cole este documento inteiro como primeira mensagem (ou diga ao agente: "leia e siga `docs/agentes/GUIA_REESTRUTURACAO.md`"). Ele foi escrito a partir de uma auditoria completa do commit `fbca41a` (13/12/2026) e atualizado para o `5961af2` (37 commits do dono do repositório no mesmo dia; resumo em `docs/conhecimento/DIAGNOSTICO.md` §8). Responda cedo às decisões da Seção 9; até lá, o agente usa o padrão conservador indicado em cada uma.
 
 ---
 
@@ -10,7 +10,7 @@ Você não tem contexto, mas ele já foi levantado. Leia **antes de escrever qua
 
 1. `docs/conhecimento/README.md` — resumo e regras de ouro.
 2. `docs/conhecimento/SISTEMAS_E_NUMEROS.md` — como tudo funciona hoje, com todos os números. **É a especificação do comportamento que você não pode quebrar.**
-3. `docs/conhecimento/DIAGNOSTICO.md` — todos os problemas (`B-01`…`B-56`) com arquivo:linha, impacto e direção de correção.
+3. `docs/conhecimento/DIAGNOSTICO.md` — todos os problemas (`B-01`…`B-60`) com arquivo:linha, impacto e direção de correção.
 4. `docs/conhecimento/ARQUITETURA_E_CODIGO.md` — referência classe por classe, build, recursos.
 5. Depois leia o código-fonte inteiro mesmo assim. A auditoria foi feita **sem compilar nem executar**; confirme cada afirmação e registre divergências em `docs/conhecimento/DIAGNOSTICO.md` (seção nova "Revisões").
 
@@ -41,7 +41,7 @@ Você **não** está escrevendo um mod novo. Você está refatorando com seguran
 
 ### 2.1 Zero regressão — definição operacional
 É regressão se, depois da sua mudança:
-- um mundo criado no commit `573df6a` (baseline atual) ou no `fbca41a` (depois das aliases de B-51) não carregar, ou perder blocos, itens, entidades, energia, O₂, conteúdo de máquinas/armário/traje, dados da nave ou dados do jogador;
+- um mundo criado no commit `5961af2` (baseline atual) ou no `fbca41a` (depois das aliases de B-51) não carregar, ou perder blocos, itens, entidades, energia, O₂, conteúdo de máquinas/armário/traje, dados da nave ou dados do jogador;
 - algum ID registrado sumir, mudar de nome ou de tipo (lista em `SISTEMAS_E_NUMEROS.md` §8);
 - uma receita, drop, loot ou geração que funcionava deixar de funcionar ou produzir outra coisa sem decisão explícita;
 - algum número de `SISTEMAS_E_NUMEROS.md` mudar sem estar no CHANGELOG como correção de bug ou aprovado pelo usuário;
@@ -101,7 +101,7 @@ Foram escritos para o agente anterior (Antigravity): mandam executar só a etapa
 ## 3. Resumo do projeto (detalhes na base de conhecimento)
 - Mod de sobrevivência na Lua: oxigênio (pulmão + tanques + traje EVA com mochila de 4 slots), pressurização por flood-fill (Selador de O₂), energia FE, 8 máquinas + painel solar + sifão geotérmico, bancada de "blueprints", armário de 108 slots, porta airlock, Corrupção Carmesim, 7 mobs, HUD de visor própria, céu lunar, acústica de vácuo, CTM próprio.
 - **A Lua é um world preset que substitui o Overworld**, não uma dimensão. "Na Lua" = efeitos de dimensão `lastonthemoon:lunar_sky`.
-- No `573df6a`: 149 arquivos Java, ~18.600 linhas, 61 blocos, 51 itens, 8 entidades, 13 block entities, 4 menus, 1 recipe type, 6 attachments de jogador, 2 data components.
+- No `5961af2`: 149 arquivos Java, ~18.600 linhas, 61 blocos, 51 itens, 8 entidades, 13 block entities, 4 menus, 1 recipe type, 6 attachments de jogador, 2 data components.
 - Zero testes, zero config de servidor, quase nenhuma tag própria (só `equipment_modules` e `circuits`), sem JEI, CI quebrado, textos PT/EN hardcoded.
 - Bugs mais graves: 17 itens impossíveis de obter (B-02), 3 IDs removidos sem alias no upstream (B-51), exploit de O₂ infinito (B-03), estufa que nunca liga (B-04), estado global estático de salas (B-05), integrações hostis a modpack (B-08, B-10, B-12).
 
@@ -193,7 +193,7 @@ Cada fase = uma branch + um PR. Não comece a próxima com CI vermelho. No fim d
 5. Baseline:
    - relatório automático de IDs registrados (provider de datagen ou teste) em `docs/baseline/registry-ids.json`, checado no CI;
    - mundo de teste criado **com o código atual**: sala selada, todas as máquinas com itens/energia/progresso, armário cheio, traje com tanque/bateria/módulos, tartaruga sem cristais, jogador com O₂/corrupção/hipotermia não padrão; roteiro de verificação em `docs/baseline/save-check.md`;
-   - `docs/conhecimento/SISTEMAS_E_NUMEROS.md` congelado como `docs/baseline/behavior-573df6a.md` (o `fbca41a` fica descrito pelos "antes:" do próprio arquivo).
+   - `docs/conhecimento/SISTEMAS_E_NUMEROS.md` congelado como `docs/baseline/behavior-5961af2.md` (o `fbca41a` fica descrito pelos "antes:" do próprio arquivo).
 6. Infra de testes: JUnit 5 (suporte de unit test do ModDevGradle) para lógica pura; GameTests num source set/namespace que **não vai no jar**.
 7. Higiene: `.editorconfig`, `CHANGELOG.md`, `CONTRIBUTING.md` (fluxo da Seção 2.3), `docs/STATUS.md`, atualização de `.agent/rules/workflow.md`/`ROADMAP.md` (Seção 2.7), mods de teste do `runClient` atrás de uma flag Gradle (ligada por padrão, para não mudar o fluxo de quem já usa).
 

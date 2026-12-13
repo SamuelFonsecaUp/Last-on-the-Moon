@@ -1,6 +1,6 @@
-# Diagnóstico completo (snapshot `fbca41a`, atualizado para `573df6a`)
+# Diagnóstico completo (snapshot `fbca41a`, atualizado para `5961af2`)
 
-> As linhas `Arquivo.java:N` são do `fbca41a`, salvo indicação. As mudanças do upstream até o `573df6a` estão resumidas na §8 "Revisões".
+> As linhas `Arquivo.java:N` são do `fbca41a`, salvo indicação. As mudanças do upstream até o `5961af2` estão resumidas na §8 "Revisões".
 
 Severidade:
 - **P0** — quebra progressão, permite exploit, inutiliza sistema inteiro ou quebra a infraestrutura.
@@ -188,12 +188,14 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **B-49** — O bioma "floresta escondida" aparece também na superfície (clima sem profundidade), apesar da intenção subterrânea.
 - **B-50** — O README fala em limite de 512 blocos do selador; o código usa 1.500 (`OxygenSealerBlockEntity.java:30`).
 
-## 4.1 Problemas introduzidos no upstream entre `fbca41a` e `573df6a`
+## 4.1 Problemas introduzidos no upstream entre `fbca41a` e `5961af2`
 - **B-51 (P1) — IDs removidos sem alias.** `ancient_scrap_block` (bloco + item, `f557971`), `titanium_ingot` (`3d68366`) e `circuit_board_t1` (`dc36684`) saíram do registro sem `addAlias`. Mundos criados antes perdem esses itens (inventários, baús, máquinas) e o bloco vira ar. **Direção:** `ITEMS.addAlias(circuit_board_t1 → circuit_tier_1)`, `ITEMS.addAlias(titanium_ingot → titanium_iron_alloy_ingot)`, `BLOCKS.addAlias(ancient_scrap_block → scrap_block)` + alias do item do bloco; teste que carrega os IDs antigos. Custo zero para mundos novos.
 - **B-52 (P1) — Menu de pausa substituído à força.** `ClientEvents.onScreenOpen` troca todo `PauseScreen` completo por `LastPauseScreen` (`d45fdaf`). Mesmo problema da tela de título (B-12): some com botões que outros mods acrescentam ao menu de pausa (FancyMenu, mods que abrem configs ou relatórios a partir dali), e os textos são PT fixos (`Component.literal("VOLTAR AO JOGO")` etc.). **Direção:** config de cliente (padrão = comportamento atual, como D3), preservar botões adicionados por outros mods (ou decorar o `PauseScreen` vanilla via `ScreenEvent.Init.Post` em vez de trocar a tela), chaves de tradução.
 - **B-53 (P1, design) — Tanques T2, T3, T4 e eterno sem função.** Com o slot do traje aceitando só `oxygen_tank_basic` e o inventário fora do consumo (`ed5624a`), os outros 4 tanques não servem para respirar (só o eletrolisador ainda os recarrega). Provavelmente intencional ("Tier 1 suit accepts Tier 1 Oxygen Tank only", à espera de um traje T2), mas hoje são itens sem uso e o tanque eterno do criativo também não funciona no traje. **Direção:** decisão do usuário (D19 no guia).
 - **B-54 (P2) — Texto fixo novo.** `CircuitItem` escreve `Component.literal("Tech Tier " + roman)`; `LastPauseScreen` e `FabricationBenchScreen` ("ESTAÇÃO DE FABRICAÇÃO // EVA FAB") com PT fixo. Parte de B-11.
 - **B-55 (P3) — Combustível por evento em vez de data map.** `ModFuelEvents` define 32.000 ticks para `helium3_crystal` via `FurnaceFuelBurnTimeEvent`. Funciona, mas pack makers não conseguem mudar; o NeoForge 21.1 tem o data map `neoforge:furnace_fuels`. Parte de B-26.
+- **B-59 (P1) — Item `icicle` removido sem alias.** `df5c7ac` passou o sincelo para `BLOCKS.register` (sem `BlockItem`) e trocou o drop por `lunar_ice_shard`. O item existiu do `eb0f5bc` ao `df5c7ac` (cerca de 2 horas no mesmo dia), então o impacto real é pequeno, mas mundos desse intervalo perdem os sincelos que estavam em inventários. **Direção:** `ITEMS.addAlias(icicle → lunar_ice_shard)`, o mesmo item que o bloco dropa agora. Fica em `RegistryBaselineTest.KNOWN_REMOVED` até o alias entrar.
+- **B-60 (P3) — Atalho do Windows commitado.** `Área de Trabalho.lnk` (733 bytes) entrou na raiz do repositório no `5e0a107`, junto com texturas. Não afeta o jogo; é lixo do ambiente local. **Direção:** remover e pôr `*.lnk` no `.gitignore` (decisão do dono).
 - **B-56 (P2) — Sincelo com block entity ticando e disparado por qualquer mob.** Todo `icicle` tem block entity com ticker (`IcicleBlock.getTicker`); a ponta faz `getEntitiesOfClass` numa caixa de 3,2 × 10 × 3,2 a cada 8 ticks (`IcicleBlockEntity.serverTick`). O `lunar_tree` tenta pendurar sincelos em 81 colunas com 12% cada (~10 por árvore), então as cavernas da floresta acumulam dezenas de BEs ticando por chunk. Qualquer `LivingEntity` dispara a queda (mariposas, tecelãs e iscas nascem justamente na floresta), então os sincelos tendem a cair sozinhos, sem jogador por perto. O bloco não está em `mineable/pickaxe` (o gelo vanilla está). **A confirmar com profiler.** **Direção:** medir com Spark; trocar o ticker por algo mais barato com a mesma sensação (ex.: checagem só com jogador perto, ou scan agendado) e decidir se só jogadores disparam (mudança de comportamento: precisa de aprovação). A BE continua registrada (contrato de ID), mesmo que fique sem ticker.
 
 ## 5. Documentação × código (o código vale)
@@ -264,6 +266,13 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | `b4dc45c`, `1821c7e`, `82d5cb9` | plantas `spore_lantern_mushroom`, `glowing_selenite_vines` (+ `_plant`), `thermal_berry_bush` geradas pelo `lunar_tree`; samambaia de O₂ ao redor das árvores cai de 25% para 20% | `SISTEMAS_E_NUMEROS.md` §1.5, §5, §8; só adições de ID |
 | `a287531` | arbusto de bagas com idade, colheita e osso de farinha; item comestível `thermal_berry`; modelo/textura do painel lunar | `SISTEMAS_E_NUMEROS.md` §5; só adições de ID; o `BlockState` ganhou `age` (arbustos de mundos anteriores carregam com 3) |
 | `eb0f5bc`, `573df6a` | bloco `icicle` (sincelo de gelo com block entity `icicle`, queda e dano, gerado pelo `lunar_tree`); modelo da tartaruga refeito; textura da baga | só adições de ID (61 blocos, 13 block entities); documentado em `SISTEMAS_E_NUMEROS.md` §1.5, §5, §8, §9; B-56 |
+
+### 8.1.2 Upstream `573df6a` → `5961af2`
+| Commit | Mudança | Efeito nesta base |
+| :--- | :--- | :--- |
+| `df5c7ac` | sincelo sem `BlockItem` (`BLOCKS.register`), drop trocado por `lunar_ice_shard`, fora da aba criativa | **item `icicle` removido sem alias (B-59)**; `SISTEMAS_E_NUMEROS.md` §5, §8 |
+| `5e0a107` | frames da baga térmica; junto entrou `Área de Trabalho.lnk` na raiz | B-60 |
+| `1775731`, `2ce2953`, `6ddb5a3`, `5961af2` | texturas (baga, células de água destilada, hidrogênio e hélio-3) | — |
 
 ### 8.2 Verificações feitas na Fase 0
 - `./gradlew build` e `./gradlew runData` passam no `d45fdaf`; `runData` não gera diff (o `src/generated` commitado está em dia).

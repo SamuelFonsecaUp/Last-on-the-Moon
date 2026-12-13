@@ -1,6 +1,6 @@
 # Mundo baseline — como criar e como conferir
 
-Objetivo: provar que um mundo salvo **antes** da reestruturação abre **depois** dela sem perder nada (guia, §2.1). O mundo precisa ser criado com o código atual (`573df6a` ou o commit da `main` em que a Fase 0 for mesclada) e guardado fora do repositório (ex.: release asset `baseline-world.zip`), porque mundos não vão para o git.
+Objetivo: provar que um mundo salvo **antes** da reestruturação abre **depois** dela sem perder nada (guia, §2.1). O mundo precisa ser criado com o código atual (`5961af2` ou o commit da `main` em que a Fase 0 for mesclada) e guardado fora do repositório (ex.: release asset `baseline-world.zip`), porque mundos não vão para o git.
 
 > Status: **ainda não criado** (precisa do jogo aberto). Ver `docs/STATUS.md`.
 
