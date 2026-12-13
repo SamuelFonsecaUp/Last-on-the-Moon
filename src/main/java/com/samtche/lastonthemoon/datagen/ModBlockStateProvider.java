@@ -168,7 +168,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .forAllStates(state -> ConfiguredModel.builder()
                         .modelFile(state.getValue(com.samtche.lastonthemoon.block.IcicleBlock.TIP) ? icicleTipModel : icicleBaseModel)
                         .build());
-        simpleBlockItem(ModBlocks.ICICLE.get(), icicleTipModel);
 
         ModelFile airlockParticleModel = models().getBuilder("block/spaceship_airlock_door")
                 .texture("particle", modLoc("block/spaceship_airlock_door"));

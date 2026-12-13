@@ -424,7 +424,7 @@ public final class ModBlocks {
                     .lightLevel(state -> 10)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
     );
-    public static final DeferredBlock<Block> ICICLE = registerBlock(
+    public static final DeferredBlock<Block> ICICLE = BLOCKS.register(
             "icicle",
             () -> new com.samtche.lastonthemoon.block.IcicleBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.ICE)
