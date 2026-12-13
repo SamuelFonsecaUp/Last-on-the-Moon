@@ -18,8 +18,15 @@ public class LunarButton extends Button {
     private static final ResourceLocation TEX_HOVER =
             ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "textures/gui/title/btn_hover.png");
 
+    private final float textScale;
+
     public LunarButton(int x, int y, int width, int height, Component message, OnPress onPress) {
+        this(x, y, width, height, message, onPress, 1.0F);
+    }
+
+    public LunarButton(int x, int y, int width, int height, Component message, OnPress onPress, float textScale) {
         super(x, y, width, height, message, onPress, DEFAULT_NARRATION);
+        this.textScale = textScale;
     }
 
     @Override
@@ -27,15 +34,34 @@ public class LunarButton extends Button {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
 
-        boolean active = this.isHoveredOrFocused();
-        ResourceLocation tex = active ? TEX_HOVER : TEX_NORMAL;
+        boolean hovered = this.active && this.isHoveredOrFocused();
+        ResourceLocation tex = hovered ? TEX_HOVER : TEX_NORMAL;
+        if (!this.active) {
+            RenderSystem.setShaderColor(0.55F, 0.55F, 0.62F, 0.85F);
+        }
         guiGraphics.blit(tex, getX(), getY(), getWidth(), getHeight(), 0.0F, 0.0F, 440, 64, 440, 64);
+        if (!this.active) {
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        }
 
         Font font = Minecraft.getInstance().font;
-        String label = active ? "> " + getMessage().getString() : getMessage().getString();
-        int textColor = active ? 0xFFFFFFFF : 0xFFE2E8F0;
-        int textY = getY() + (getHeight() - font.lineHeight) / 2;
-        guiGraphics.drawString(font, label, getX() + 18, textY, textColor, true);
+        String label = hovered ? "> " + getMessage().getString() : getMessage().getString();
+        int textColor = !this.active ? 0xFF64748B : (hovered ? 0xFFFFFFFF : 0xFFE2E8F0);
+
+        int padLeft = getWidth() <= 115 ? 10 : 16;
+        int padRight = 8;
+        int maxTextW = Math.max(16, getWidth() - padLeft - padRight);
+        int rawW = Math.max(1, font.width(label));
+        float scale = Math.min(this.textScale, (float) maxTextW / rawW);
+
+        float textX = getX() + padLeft;
+        float textY = getY() + (getHeight() - font.lineHeight * scale) / 2.0F;
+
+        guiGraphics.pose().pushPose();
+        guiGraphics.pose().translate(textX, textY, 0.0F);
+        guiGraphics.pose().scale(scale, scale, 1.0F);
+        guiGraphics.drawString(font, label, 0, 0, textColor, true);
+        guiGraphics.pose().popPose();
 
         RenderSystem.disableBlend();
     }
