@@ -90,13 +90,47 @@ public class OxygenSealerBlockEntity extends AbstractMachineBlockEntity {
         return false;
     }
 
+    /**
+     * Whether the block at {@code pos} sits in a sealed room: its own position or one of its six neighbors is
+     * part of the room's air. Solid blocks such as machines are never part of the volume themselves, so
+     * asking {@link #isPositionPressurized} for them is always false (B-04).
+     */
+    public static boolean isBlockInPressurizedRoom(Level level, BlockPos pos) {
+        Map<BlockPos, Set<BlockPos>> dimRooms = ACTIVE_ROOMS.get(level.dimension());
+        if (dimRooms == null || dimRooms.isEmpty()) {
+            return false;
+        }
+        for (Set<BlockPos> volume : dimRooms.values()) {
+            if (touches(volume, pos)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean touches(Set<BlockPos> volume, BlockPos pos) {
+        if (volume.contains(pos)) {
+            return true;
+        }
+        for (Direction dir : Direction.values()) {
+            if (volume.contains(pos.relative(dir))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Adds oxygen to the sealer of the room the block at {@code pos} sits in (same rule as
+     * {@link #isBlockInPressurizedRoom}), or of a sealed room whose sealer is within 8 blocks.
+     */
     public static void feedOxygenToRoom(Level level, BlockPos pos, int mb) {
         Map<BlockPos, Set<BlockPos>> dimRooms = ACTIVE_ROOMS.get(level.dimension());
         if (dimRooms == null) {
             return;
         }
         for (Map.Entry<BlockPos, Set<BlockPos>> entry : dimRooms.entrySet()) {
-            if (entry.getValue().contains(pos) || entry.getKey().distSqr(pos) <= 64.0) {
+            if (touches(entry.getValue(), pos) || entry.getKey().distSqr(pos) <= 64.0) {
                 if (level.getBlockEntity(entry.getKey()) instanceof OxygenSealerBlockEntity sealer) {
                     sealer.addOxygen(mb);
                     return;

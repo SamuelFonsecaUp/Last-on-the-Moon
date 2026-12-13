@@ -46,6 +46,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **Direção:** o menu deve operar diretamente sobre o componente do item vivo (ex.: `ComponentItemHandler` do NeoForge ligado à stack equipada) ou o servidor deve drenar através do mesmo handler do menu aberto. Teste: abrir menu, simular N ticks de dreno, fechar, conferir que o O₂ não voltou.
 
 ### B-04 — Estufa hidropônica nunca liga
+- ✔ **Resolvido na Fase 1:** `OxygenSealerBlockEntity.isBlockInPressurizedRoom` (o bloco ou um dos 6 vizinhos está no volume) usado pela estufa; `feedOxygenToRoom` usa a mesma regra. GameTests `AtmosphereTests` (estufa numa sala liga e colhe; fora da sala fica desligada; estufa a 11 blocos do selador alimenta a sala).
 - **Evidência:** `HydroponicPlanterBlockEntity.java:63` chama `isPositionPressurized(level, pos)` com a posição **da própria máquina**. O conjunto da sala só contém posições sem colisão cheia (`OxygenSealerBlockEntity.java:158`, `:184`); a máquina é bloco cheio → nunca está no conjunto.
 - **Impacto:** a etapa 3 de produção de O₂ não funciona (e, por B-02, a máquina nem é craftável).
 - **Direção:** "máquina dentro da sala" = algum dos 6 vizinhos pertence ao volume. Mesma regra deve valer para qualquer bloco funcional consultando a atmosfera.

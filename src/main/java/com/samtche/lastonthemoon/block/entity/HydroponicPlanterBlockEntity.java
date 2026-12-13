@@ -60,7 +60,8 @@ public class HydroponicPlanterBlockEntity extends AbstractMachineBlockEntity {
         }
         ItemStack seed = be.itemHandler.getStackInSlot(SLOT_SEED);
         boolean hasCrop = isValidCrop(seed);
-        boolean pressurized = OxygenSealerBlockEntity.isPositionPressurized(level, pos);
+        // The planter is a solid block, so it is never part of the room's air itself: ask by its neighbors (B-04).
+        boolean pressurized = OxygenSealerBlockEntity.isBlockInPressurizedRoom(level, pos);
 
         if (!hasCrop || !pressurized || be.energyStorage.getEnergyStored() < FE_PER_TICK) {
             be.active = false;
