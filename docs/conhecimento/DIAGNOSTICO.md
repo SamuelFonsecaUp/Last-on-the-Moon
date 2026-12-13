@@ -262,6 +262,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | `886b277` | README com logo, banner e ícones | — |
 | `b4dc45c`, `1821c7e`, `82d5cb9` | plantas `spore_lantern_mushroom`, `glowing_selenite_vines` (+ `_plant`), `thermal_berry_bush` geradas pelo `lunar_tree`; samambaia de O₂ ao redor das árvores cai de 25% para 20% | `SISTEMAS_E_NUMEROS.md` §1.5, §5, §8; só adições de ID |
 | `a287531` | arbusto de bagas com idade, colheita e osso de farinha; item comestível `thermal_berry`; modelo/textura do painel lunar | `SISTEMAS_E_NUMEROS.md` §5; só adições de ID; o `BlockState` ganhou `age` (arbustos de mundos anteriores carregam com 3) |
+| `eb0f5bc`, `573df6a` | bloco `icicle` (sincelo de gelo com block entity `icicle`, queda e dano, gerado pelo `lunar_tree`); modelo da tartaruga refeito; textura da baga | só adições de ID; **comportamento ainda não documentado** em `SISTEMAS_E_NUMEROS.md` (pendência em `docs/STATUS.md`) |
 
 ### 8.2 Verificações feitas na Fase 0
 - `./gradlew build` e `./gradlew runData` passam no `d45fdaf`; `runData` não gera diff (o `src/generated` commitado está em dia).
