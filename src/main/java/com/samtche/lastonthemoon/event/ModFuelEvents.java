@@ -9,7 +9,7 @@ import net.neoforged.neoforge.event.furnace.FurnaceFuelBurnTimeEvent;
 /**
  * Registers custom furnace/generator fuel burn times for mod items.
  */
-@EventBusSubscriber(modid = LunaDesolate.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = LunaDesolate.MODID)
 public final class ModFuelEvents {
     private ModFuelEvents() {
     }

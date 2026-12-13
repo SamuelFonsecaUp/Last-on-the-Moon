@@ -26,6 +26,18 @@ sourceSets.main.resources {
     exclude("src/generated/**/.cache") // datagen cache files
 }
 
+// GameTests live in their own source set: part of the mod in dev runs, never in the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
+}
+
 repositories {
     maven {
         name = "GeckoLib"
@@ -90,6 +102,7 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
+            sourceSet = sourceSets.gametest
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -124,9 +137,24 @@ neoForge {
         // multi mod projects should define one per mod
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
+
+    // Minecraft/NeoForge on the GameTest source set's classpath
+    addModdingDependenciesTo(sourceSets.gametest)
+
+    // JUnit tests run inside a minimal game environment (registries loaded), see src/test.
+    unitTest {
+        enable()
+        testedMod = mods."${mod_id}"
+    }
 }
+
+// Companion mods (Sodium, Iris, JEI, Jade, Distant Horizons...) are loaded in the dev runs only.
+// They never go into the jar. Disable them to isolate bugs or speed up CI:
+//   ./gradlew runClient -Pcompanion_mods=false
+def companionModsEnabled = providers.gradleProperty('companion_mods').getOrElse('true').toBoolean()
 
 // Sets up a dependency configuration called 'localRuntime'.
 // This configuration should be used instead of 'runtimeOnly' to declare
@@ -140,26 +168,35 @@ dependencies {
     // Animation engine for mobs, 3D EVA armor, and machines
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
 
-    // Companion mods for local client testing & modpack base
-    localRuntime "maven.modrinth:sound-physics-remastered:neoforge-1.21.1-1.5.5"
-    localRuntime "maven.modrinth:pipez:neoforge-1.21.1-1.2.31"
-    localRuntime "maven.modrinth:mezzconfig:20M07wi0"
-    localRuntime "maven.modrinth:jei:Eynzc0hl"
-    localRuntime "maven.modrinth:sodium:mc1.21.1-0.6.13-neoforge"
-    localRuntime "maven.modrinth:iris:1.8.12+1.21.1-neoforge"
-
-    // Category 1: Info & Progression (Jade + Patchouli)
+    // Optional integration compiled against its API (not bundled, not required at runtime)
     compileOnly "maven.modrinth:jade:15.11.0+neoforge"
-    localRuntime "maven.modrinth:jade:15.11.0+neoforge"
-    localRuntime "maven.modrinth:patchouli:1.21.1-93-neoforge"
 
-    // Category 2: Base Building
-    localRuntime "maven.modrinth:effortless-building:YxnBXtLv"
+    if (companionModsEnabled) {
+        // Companion mods for local client testing & modpack base
+        localRuntime "maven.modrinth:sound-physics-remastered:neoforge-1.21.1-1.5.5"
+        localRuntime "maven.modrinth:pipez:neoforge-1.21.1-1.2.31"
+        localRuntime "maven.modrinth:mezzconfig:20M07wi0"
+        localRuntime "maven.modrinth:jei:Eynzc0hl"
+        localRuntime "maven.modrinth:sodium:mc1.21.1-0.6.13-neoforge"
+        localRuntime "maven.modrinth:iris:1.8.12+1.21.1-neoforge"
 
-    // Category 3: Space Immersion & Visuals (Distant Horizons + First-Person Model + Not Enough Animations)
-    localRuntime "maven.modrinth:distanthorizons:3.4.1-1.21.1"
-    localRuntime "maven.modrinth:not-enough-animations:wu7rqD9A"
-    localRuntime "maven.modrinth:first-person-model:UnFqHSAN"
+        // Category 1: Info & Progression (Jade + Patchouli)
+        localRuntime "maven.modrinth:jade:15.11.0+neoforge"
+        localRuntime "maven.modrinth:patchouli:1.21.1-93-neoforge"
+
+        // Category 2: Base Building
+        localRuntime "maven.modrinth:effortless-building:YxnBXtLv"
+
+        // Category 3: Space Immersion & Visuals (Distant Horizons + First-Person Model + Not Enough Animations)
+        localRuntime "maven.modrinth:distanthorizons:3.4.1-1.21.1"
+        localRuntime "maven.modrinth:not-enough-animations:wu7rqD9A"
+        localRuntime "maven.modrinth:first-person-model:UnFqHSAN"
+    }
+
+    // Tests (JUnit 5 on the ModDevGradle unit test runtime)
+    testImplementation platform("org.junit:junit-bom:${junit_version}")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
@@ -223,6 +260,24 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+def updateBaseline = providers.gradleProperty('update_baseline').getOrElse('false').toBoolean()
+tasks.named('test', Test).configure {
+    useJUnitPlatform()
+    // Tests read baseline files from the repository (docs/baseline, src/generated).
+    systemProperty 'lastonthemoon.projectDir', project.projectDir.absolutePath
+    // Declared so that editing a baseline file reruns the tests instead of reusing a cached result.
+    inputs.dir('docs/baseline').withPropertyName('baselineFiles').withPathSensitivity(PathSensitivity.RELATIVE).optional()
+    // Regenerate docs/baseline/registry-ids.json on purpose with: ./gradlew test -Pupdate_baseline=true
+    systemProperty 'lastonthemoon.updateBaseline', updateBaseline.toString()
+    if (updateBaseline) {
+        outputs.upToDateWhen { false }
+    }
+    testLogging {
+        events 'failed', 'skipped'
+        exceptionFormat 'full'
+    }
 }
 
 // IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.

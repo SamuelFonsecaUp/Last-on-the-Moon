@@ -42,7 +42,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
  * 4. Beds and respawn anchors require a pressurized module.
  * 5. Overworld vanilla mobs/animals cannot naturally spawn on the Moon.
  */
-@EventBusSubscriber(modid = LunaDesolate.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = LunaDesolate.MODID)
 public final class LunarPhysicsEvents {
     private LunarPhysicsEvents() {
     }

@@ -1,6 +1,11 @@
 name: Build
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -21,5 +26,38 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build with Gradle
-        run: ./gradlew build
+      # Companion mods (Sodium, Iris, JEI...) are only for local runs; CI tests the mod alone.
+      - name: Build and run tests
+        run: ./gradlew build -Pcompanion_mods=false
+
+      - name: Run GameTests (dedicated server)
+        run: ./gradlew runGameTestServer -Pcompanion_mods=false
+
+      - name: Run data generators
+        run: ./gradlew runData -Pcompanion_mods=false
+
+      - name: Check that src/generated is up to date
+        run: |
+          if [ -n "$(git status --porcelain -- src/generated)" ]; then
+            echo "::error::src/generated differs from the datagen output. Run ./gradlew runData and commit the result."
+            git status --porcelain -- src/generated
+            git diff --stat -- src/generated
+            exit 1
+          fi
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            build/reports/tests/
+            run/logs/
+          if-no-files-found: ignore
+
+      - name: Upload mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: lastonthemoon-jar
+          path: build/libs/*.jar
+          if-no-files-found: error

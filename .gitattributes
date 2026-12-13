@@ -1,5 +1,22 @@
-# Disable autocrlf on generated files, they always generate with LF
-# Add any extra files or paths here to make git stop saying they
-# are changed when only line endings change.
+# Normalize text files to LF in the repository; Git converts on checkout as configured locally.
+* text=auto
+
+# Scripts must keep their native line endings or they stop working.
+gradlew text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Datagen always writes LF; keep it that way so `git diff src/generated` only shows real changes.
 src/generated/**/.cache/* text eol=lf
 src/generated/**/*.json text eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ogg binary
+*.nbt binary
+*.jar binary
+*.zip binary
