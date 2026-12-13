@@ -28,9 +28,9 @@
 
 ## Fase 1 — feito
 - [x] B-51: aliases `ancient_scrap_block` → `scrap_block` (bloco e item), `titanium_ingot` → `titanium_iron_alloy_ingot`, `circuit_board_t1` → `circuit_tier_1`; teste `RemovedIdAliasTest`.
+- [x] B-03: mochila do traje sobre o componente vivo do peitoral (`SuitContentsContainer`); GameTests `SuitMenuTests` (reproduzem o exploit no código antigo). Achado novo: B-57 (mochila pela mão secundária).
 
 ## Fase 1 — falta
-- [ ] B-03: menu do traje sem reverter o consumo de O₂/energia (GameTest).
 - [ ] B-04: hidropônico detecta a sala pelos vizinhos (GameTest).
 - [ ] B-05 mínimo: limpar salas em unload/stop, desregistrar na remoção/descarregamento, nada de leitura do mapa no cliente.
 - [ ] B-02: fontes conforme D8 (padrão do guia: implementar as sugestões) + teste de alcançabilidade no CI.

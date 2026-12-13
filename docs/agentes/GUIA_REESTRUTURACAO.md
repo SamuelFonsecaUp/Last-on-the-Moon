@@ -10,7 +10,7 @@ Você não tem contexto, mas ele já foi levantado. Leia **antes de escrever qua
 
 1. `docs/conhecimento/README.md` — resumo e regras de ouro.
 2. `docs/conhecimento/SISTEMAS_E_NUMEROS.md` — como tudo funciona hoje, com todos os números. **É a especificação do comportamento que você não pode quebrar.**
-3. `docs/conhecimento/DIAGNOSTICO.md` — todos os problemas (`B-01`…`B-56`) com arquivo:linha, impacto e direção de correção.
+3. `docs/conhecimento/DIAGNOSTICO.md` — todos os problemas (`B-01`…`B-57`) com arquivo:linha, impacto e direção de correção.
 4. `docs/conhecimento/ARQUITETURA_E_CODIGO.md` — referência classe por classe, build, recursos.
 5. Depois leia o código-fonte inteiro mesmo assim. A auditoria foi feita **sem compilar nem executar**; confirme cada afirmação e registre divergências em `docs/conhecimento/DIAGNOSTICO.md` (seção nova "Revisões").
 

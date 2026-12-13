@@ -11,6 +11,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 - Base de conhecimento (`docs/conhecimento/`), guia de reestruturação (`docs/agentes/`) e `AGENTS.md`.
 
 ### Fixed
+- Abrir e fechar a mochila do traje não restaura mais o O₂ do tanque nem a energia da bateria gastos enquanto ela estava aberta (exploit de O₂ e energia infinitos, B-03). O menu agora mostra a carga real ao vivo. Impacto na economia: só some o exploit; quem não o usava não nota diferença.
 - Mundos criados antes da remoção de `ancient_scrap_block`, `titanium_ingot` e `circuit_board_t1` voltam a carregar esses itens e blocos: os IDs antigos agora são aliases de `scrap_block`, `titanium_iron_alloy_ingot` e `circuit_tier_1` (B-51). Impacto na economia: nenhum para mundos novos; em mundos antigos o jogador recupera o que já tinha, convertido no item que substituiu o antigo no upstream (a liga Ti-Fe já ocupa o lugar do lingote de titânio em todas as receitas).
 - CI: `gradlew` sem bit de execução fazia todo build do GitHub Actions falhar (B-01). O workflow agora roda testes, confere se `src/generated` está em dia e publica o jar.
 
