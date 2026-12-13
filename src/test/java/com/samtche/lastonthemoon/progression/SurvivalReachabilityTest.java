@@ -57,13 +57,10 @@ class SurvivalReachabilityTest {
             ProjectFiles.resolve("src/main/resources"));
 
     /**
-     * Items known to be unobtainable in survival, without the namespace. Remove entries as their sources are
-     * added. All come from B-02: the hydroponic planter needs dirt and corrupted_lunar_regolith neither generates
-     * nor has a recipe.
+     * Items known to be unobtainable in survival (full IDs), each with its bug ID. Empty since Phase 1 fixed B-02
+     * and B-58: a new item without a survival source fails the build. If one must wait for a fix, list it here.
      */
-    private static final Set<String> KNOWN_UNREACHABLE = Stream.of(
-            "corrupted_lunar_regolith", "hydroponic_planter"
-    ).map(path -> MOD + path).collect(Collectors.toUnmodifiableSet());
+    private static final Set<String> KNOWN_UNREACHABLE = Set.of();
 
     // ---------------------------------------------------------------- what the start and the world give
 

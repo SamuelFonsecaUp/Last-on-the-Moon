@@ -35,9 +35,9 @@
 - [x] B-58 (D21): bancada com 4 troncos lunares, gravetos de tronco lunar, pedregulho lunar nas tags de pedra vanilla, picareta de pedra no baú inicial (inclusive em nave vinda de NBT antigo). Inalcançáveis: 71 → 34.
 - [x] B-02 (D8), parte 1: solo de selenita e vents geotérmicos geram na floresta (energia sem circuito pelo sifão). Inalcançáveis: 34 → 15.
 - [x] B-02 (D8), parte 2: separador com poeira lunar → silício bruto (+25% pó de quartzo) e cristal de He-3 → pó de He-3, numa tabela (`separations()`) que o teste de alcançabilidade lê; GameTests `SeparatorTests` (inclusive as entradas antigas). Inalcançáveis: 15 → 2.
+- [x] B-02 (D8), parte 3: estufa com musgo lunar e receita do regolito corrompido. **Inalcançáveis: 0**; o teste quebra o build se algum item novo ficar sem fonte.
 
 ## Fase 1 — falta
-- [ ] B-02: fontes conforme D8 (decidido: padrão do guia).
 - [ ] Conferir o mundo baseline (depende do mundo da Fase 0).
 
 ## Decisões

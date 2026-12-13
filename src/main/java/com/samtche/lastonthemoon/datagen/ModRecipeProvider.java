@@ -419,6 +419,28 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
                 .save(output);
 
+        // B-02 (decision D8): there is no dirt on the Moon; lunar moss takes its place.
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.HYDROPONIC_PLANTER.get())
+                .pattern("GGG")
+                .pattern("AMA")
+                .pattern("ACA")
+                .define('G', ModBlocks.LUNAR_GLASS.get())
+                .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('M', ModBlocks.LUNAR_MOSS.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
+                .save(output, LunaDesolate.MODID + ":hydroponic_planter_from_lunar_moss");
+
+        // B-02 (decision D8): corrupted lunar regolith never generates; crimson shards corrupt plain regolith.
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.CORRUPTED_LUNAR_REGOLITH.get(), 8)
+                .pattern("RRR")
+                .pattern("RSR")
+                .pattern("RRR")
+                .define('R', ModBlocks.LUNAR_REGOLITH.get())
+                .define('S', ModItems.CRIMSON_SHARD.get())
+                .unlockedBy("has_crimson_shard", has(ModItems.CRIMSON_SHARD.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.COSMIC_COLLECTOR.get())
                 .pattern("WWW")
                 .pattern("ACA")
