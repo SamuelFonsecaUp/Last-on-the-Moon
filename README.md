@@ -20,13 +20,13 @@
 
 ## 📖 A História do Mod (Lore)
 
-Em **2089**, sensores orbitais de espaço profundo detectaram uma anomalia térmica e biológica anômala se expandindo em uma das crateras do lado oculto da Lua — batizada pelos cientistas da Terra de **Cratera da Corrupção**.
+Em **2089**, sensores orbitais detectaram uma anomalia biológica e tecnológica se expandindo no lado oculto da Lua — uma ferida viva batizada de **Cratera da Corrupção**. Enquanto as grandes potências hesitavam em enviar tripulações tripuladas, **um cientista brasileiro** — o primeiro e **único ser humano corajoso o bastante** para ir ver de perto o que estava acontecendo — partiu sozinho a bordo da nave **S.V. Brasílis**.
 
-Para investigar a origem do fenômeno antes que ele comprometesse as estações orbitais, o Brasil lançou a missão de reconhecimento avançado **S.V. Brasílis**, comandada pelo engenheiro aeroespacial e geólogo **Lucas Tavares**.
+Ao tentar sobrevoar a zona de interferência lunar, os sistemas da nave entraram em colapso sob tempestades eletrostáticas e esporos carmesins. Sem controle, o **astronauta brasileiro** acabou **caindo em uma cratera na Lua**, a mais de **1.000 blocos** da área infectada, com o casco partido, os reatores destruídos e sem comunicação com o planeta.
 
-Ao cruzar a órbita baixa lunar, uma tempestade eletrostática gerada pelos esporos carmesins atingiu os sistemas de navegação da **S.V. Brasílis**. Em queda livre, Lucas conseguiu acionar os propulsores de emergência e desviar a nave para uma planície segura a **mais de 1.000 blocos** da zona infectada — mas o impacto destruiu os reatores principais, partiu o casco e interrompeu as comunicações com a Terra.
+Sem nome registrado nos arquivos de emergência — lembrado apenas como **o astronauta brasileiro**, o **Último na Lua** —, ele descobre que a corrupção não é apenas uma praga orgânica: há máquinas hostis e uma inteligência tecnológica protegendo a fonte do sinal.
 
-Sozinho, com reservas limitadas de oxigênio, destroços espalhados pela cratera de impacto e uma infecção viva crescendo além do horizonte, **Lucas Tavares** precisa reconstruir sua infraestrutura do zero, dominar os recursos ocultos sob a crosta lunar e descobrir o segredo da Corrupção Carmesim para sobreviver como o **Último na Lua**.
+**Seu objetivo final** vai muito além de coletar recursos e sobreviver ao vácuo: ele precisa evoluir sua tecnologia, enfrentar e destruir um **grande robô — o boss tecnológico** que guarda o coração da anomalia — para fazer surgir a **estrutura de transmissão** e, enfim, **enviar um sinal de alerta para a Terra avisando que a Terra está em perigo**.
 
 ---
 
@@ -58,8 +58,9 @@ Sozinho, com reservas limitadas de oxigênio, destroços espalhados pela cratera
 3. **Exploração Subterrânea (*Subterranean Lunar Forest*):**
    - Desça aos tubos de lava bioluminescentes para encontrar **`geothermal_vent`** (alimenta o **`geothermal_siphon`** 24h por dia), **`oxygen_fern`** (bolhas de oxigênio que ajudam a recarregar o fôlego), `selenite_soil` e `lunar_moss`.
    - Minere nas crateras e camadas profundas para obter **Ilmenita**, **Quartzo Lunar**, **Grafite**, **Ferro Lunar** e o raro **Hélio-3**.
-4. **Endgame (*Crimson Corruption*):**
+4. **Endgame (*Crimson Corruption*, Boss & Sinal para a Terra):**
    - Com proteção EVA avançada, entre nas terras corrompidas para coletar esporos e isótopos carmesins e alimentar geradores de alta potência (`crimson_rtg_generator`).
+   - Derrote o **boss tecnológico (o grande robô)** para revelar a **estrutura de transmissão**, ativando o sinal de emergência para alertar a Terra sobre o perigo iminente.
 
 ---
 
