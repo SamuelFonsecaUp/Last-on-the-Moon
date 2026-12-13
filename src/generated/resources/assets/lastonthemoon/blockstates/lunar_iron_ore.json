@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/lunar_iron_ore"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_iron_ore",
+        "y": 90
+      },
+      {
+        "model": "lastonthemoon:block/lunar_iron_ore",
+        "y": 180
+      },
+      {
+        "model": "lastonthemoon:block/lunar_iron_ore",
+        "y": 270
+      }
+    ]
+  }
+}

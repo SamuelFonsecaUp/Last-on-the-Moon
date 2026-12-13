@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lunar_ice_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_ice_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:distilled_water_cell_from_smelting_lunar_ice_shard"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lunar_ice_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:distilled_water_cell_from_smelting_lunar_ice_shard"
+    ]
+  }
+}

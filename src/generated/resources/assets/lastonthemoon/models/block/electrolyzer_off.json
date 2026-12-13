@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "lastonthemoon:block/electrolyzer_back",
+    "east": "lastonthemoon:block/electrolyzer_side_orange",
+    "north": "lastonthemoon:block/electrolyzer_front_off",
+    "particle": "lastonthemoon:block/electrolyzer_front_off",
+    "south": "lastonthemoon:block/electrolyzer_back",
+    "up": "lastonthemoon:block/electrolyzer_back",
+    "west": "lastonthemoon:block/electrolyzer_side_blue_off"
+  }
+}

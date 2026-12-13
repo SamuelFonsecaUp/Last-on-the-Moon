@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "lastonthemoon:block/corrupted_regolith_bottom",
+    "side": "lastonthemoon:block/corrupted_regolith_side",
+    "top": "lastonthemoon:block/corrupted_regolith_top"
+  }
+}

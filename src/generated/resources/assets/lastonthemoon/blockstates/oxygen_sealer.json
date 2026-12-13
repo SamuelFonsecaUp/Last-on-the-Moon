@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=east,powered=false,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
+      "y": 90
+    },
+    "facing=east,powered=false,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer",
+      "y": 90
+    },
+    "facing=east,powered=false,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
+      "y": 90
+    },
+    "facing=east,powered=true,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
+      "y": 90
+    },
+    "facing=east,powered=true,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer",
+      "y": 90
+    },
+    "facing=east,powered=true,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
+      "y": 90
+    },
+    "facing=north,powered=false,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing"
+    },
+    "facing=north,powered=false,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer"
+    },
+    "facing=north,powered=false,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed"
+    },
+    "facing=north,powered=true,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing"
+    },
+    "facing=north,powered=true,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer"
+    },
+    "facing=north,powered=true,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed"
+    },
+    "facing=south,powered=false,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
+      "y": 180
+    },
+    "facing=south,powered=false,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer",
+      "y": 180
+    },
+    "facing=south,powered=false,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
+      "y": 180
+    },
+    "facing=south,powered=true,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
+      "y": 180
+    },
+    "facing=south,powered=true,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer",
+      "y": 180
+    },
+    "facing=south,powered=true,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
+      "y": 180
+    },
+    "facing=west,powered=false,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
+      "y": 270
+    },
+    "facing=west,powered=false,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer",
+      "y": 270
+    },
+    "facing=west,powered=false,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
+      "y": 270
+    },
+    "facing=west,powered=true,sealer_state=pressurizing": {
+      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
+      "y": 270
+    },
+    "facing=west,powered=true,sealer_state=sealed": {
+      "model": "lastonthemoon:block/oxygen_sealer",
+      "y": 270
+    },
+    "facing=west,powered=true,sealer_state=unsealed": {
+      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
+      "y": 270
+    }
+  }
+}

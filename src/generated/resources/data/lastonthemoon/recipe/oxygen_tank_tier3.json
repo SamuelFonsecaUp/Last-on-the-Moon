@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:titanium_block"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "H": {
+      "item": "lastonthemoon:helium3_crystal"
+    },
+    "O": {
+      "item": "lastonthemoon:oxygen_tank_tier2"
+    }
+  },
+  "pattern": [
+    "BHB",
+    "COC",
+    "BHB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:oxygen_tank_tier3"
+  }
+}

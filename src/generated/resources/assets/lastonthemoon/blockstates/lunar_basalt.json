@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/lunar_basalt"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_basalt_1"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_basalt_2"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_basalt_3"
+      }
+    ]
+  }
+}

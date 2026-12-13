@@ -1,0 +1,19 @@
+{
+  "type": "lastonthemoon:alloy_smelting",
+  "input_a": {
+    "item": "lastonthemoon:lunar_quartz_crystal"
+  },
+  "input_b": {
+    "item": "lastonthemoon:refined_carbon_ingot"
+  },
+  "result": {
+    "id": "lastonthemoon:silicon_ingot",
+    "count": 1
+  },
+  "byproduct": {
+    "id": "lastonthemoon:slag",
+    "count": 1
+  },
+  "energy_per_tick": 40,
+  "process_time": 160
+}

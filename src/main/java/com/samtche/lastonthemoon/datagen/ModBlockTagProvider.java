@@ -1,0 +1,122 @@
+package com.samtche.lastonthemoon.datagen;
+
+import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.registry.ModBlocks;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.concurrent.CompletableFuture;
+
+/**
+ * Generates mining tool tags for Last on the Moon blocks.
+ */
+public class ModBlockTagProvider extends BlockTagsProvider {
+    public ModBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, @Nullable ExistingFileHelper existingFileHelper) {
+        super(output, lookupProvider, LunaDesolate.MODID, existingFileHelper);
+    }
+
+    @Override
+    protected void addTags(HolderLookup.Provider provider) {
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(ModBlocks.LUNAR_REGOLITH.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_REGOLITH.get())
+                .add(ModBlocks.CORRUPTED_REGOLITH.get())
+                .add(ModBlocks.CRIMSON_BIOMASS_BLOCK.get())
+                .add(ModBlocks.LUNAR_MOSS.get())
+                .add(ModBlocks.SELENITE_SOIL.get());
+
+        tag(BlockTags.MINEABLE_WITH_AXE)
+                .add(ModBlocks.LUNAR_LOG.get());
+
+        tag(BlockTags.LOGS)
+                .add(ModBlocks.LUNAR_LOG.get());
+
+        tag(BlockTags.LEAVES)
+                .add(ModBlocks.LUNAR_LEAVES.get());
+
+        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                .add(ModBlocks.LUNAR_BASALT.get())
+                .add(ModBlocks.LUNAR_ICE.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_BASALT.get())
+                .add(ModBlocks.GEOTHERMAL_VENT.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_ICE.get())
+                .add(ModBlocks.LUNAR_QUARTZ_ORE.get())
+                .add(ModBlocks.LUNAR_CARBON_ORE.get())
+                .add(ModBlocks.LUNAR_ILMENITE_ORE.get())
+                .add(ModBlocks.LUNAR_IRON_ORE.get())
+                .add(ModBlocks.HELIUM3_ORE.get())
+                .add(ModBlocks.LUNAR_COBBLESTONE.get())
+                .add(ModBlocks.POLISHED_LUNAR_BASALT.get())
+                .add(ModBlocks.LUNAR_BASALT_BRICKS.get())
+                .add(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS.get())
+                .add(ModBlocks.ANCIENT_SCRAP_BLOCK.get())
+                .add(ModBlocks.SCRAP_BLOCK.get())
+                .add(ModBlocks.TITANIUM_BLOCK.get())
+                .add(ModBlocks.HULL_PLATING_WHITE.get())
+                .add(ModBlocks.HULL_PLATING_DARK.get())
+                .add(ModBlocks.REINFORCED_HULL_CLADDING.get())
+                .add(ModBlocks.HAZARD_STRIPE_BLOCK.get())
+                .add(ModBlocks.INDUSTRIAL_GRATING.get())
+                .add(ModBlocks.BULKHEAD_RIBBED_PILLAR.get())
+                .add(ModBlocks.LUNAR_LIGHT_PANEL.get())
+                .add(ModBlocks.FABRICATION_BENCH.get())
+                .add(ModBlocks.OXYGEN_SEALER.get())
+                .add(ModBlocks.ALLOY_SMELTER.get())
+                .add(ModBlocks.ELECTROLYZER.get())
+                .add(ModBlocks.ELECTROSTATIC_SEPARATOR.get())
+                .add(ModBlocks.HYDROPONIC_PLANTER.get())
+                .add(ModBlocks.COSMIC_COLLECTOR.get())
+                .add(ModBlocks.HYDROGEN_GENERATOR.get())
+                .add(ModBlocks.CRIMSON_RTG_GENERATOR.get())
+                .add(ModBlocks.LUNAR_PANEL.get())
+                .add(ModBlocks.GEOTHERMAL_SIPHON.get())
+                .add(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())
+                .add(ModBlocks.EMERGENCY_LOCKER.get())
+                .add(ModBlocks.INFESTED_ANORTHOSITE.get())
+                .add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
+                .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
+                .add(ModBlocks.SPORE_GEYSER.get())
+                .add(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
+
+        tag(BlockTags.NEEDS_STONE_TOOL)
+                .add(ModBlocks.LUNAR_QUARTZ_ORE.get())
+                .add(ModBlocks.LUNAR_CARBON_ORE.get())
+                .add(ModBlocks.LUNAR_IRON_ORE.get())
+                .add(ModBlocks.ANCIENT_SCRAP_BLOCK.get())
+                .add(ModBlocks.SCRAP_BLOCK.get());
+
+        tag(BlockTags.NEEDS_IRON_TOOL)
+                .add(ModBlocks.LUNAR_ILMENITE_ORE.get())
+                .add(ModBlocks.HELIUM3_ORE.get())
+                .add(ModBlocks.TITANIUM_BLOCK.get())
+                .add(ModBlocks.HULL_PLATING_WHITE.get())
+                .add(ModBlocks.HULL_PLATING_DARK.get())
+                .add(ModBlocks.REINFORCED_HULL_CLADDING.get())
+                .add(ModBlocks.HAZARD_STRIPE_BLOCK.get())
+                .add(ModBlocks.INDUSTRIAL_GRATING.get())
+                .add(ModBlocks.BULKHEAD_RIBBED_PILLAR.get())
+                .add(ModBlocks.LUNAR_LIGHT_PANEL.get())
+                .add(ModBlocks.FABRICATION_BENCH.get())
+                .add(ModBlocks.OXYGEN_SEALER.get())
+                .add(ModBlocks.ALLOY_SMELTER.get())
+                .add(ModBlocks.ELECTROLYZER.get())
+                .add(ModBlocks.ELECTROSTATIC_SEPARATOR.get())
+                .add(ModBlocks.HYDROPONIC_PLANTER.get())
+                .add(ModBlocks.COSMIC_COLLECTOR.get())
+                .add(ModBlocks.HYDROGEN_GENERATOR.get())
+                .add(ModBlocks.CRIMSON_RTG_GENERATOR.get())
+                .add(ModBlocks.LUNAR_PANEL.get())
+                .add(ModBlocks.GEOTHERMAL_SIPHON.get())
+                .add(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())
+                .add(ModBlocks.EMERGENCY_LOCKER.get())
+                .add(ModBlocks.INFESTED_ANORTHOSITE.get())
+                .add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
+                .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
+                .add(ModBlocks.SPORE_GEYSER.get())
+                .add(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
+    }
+}

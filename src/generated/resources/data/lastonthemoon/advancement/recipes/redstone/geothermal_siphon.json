@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:geothermal_siphon"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_titanium_alloy": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:titanium_iron_alloy_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_titanium_alloy"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:geothermal_siphon"
+    ]
+  }
+}

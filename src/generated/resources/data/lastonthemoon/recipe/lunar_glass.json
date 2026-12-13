@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "lastonthemoon:lunar_dust"
+    },
+    "S": {
+      "item": "lastonthemoon:raw_silicon"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "SDS",
+    "DTD",
+    "SDS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lastonthemoon:lunar_glass"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 160,
+  "experience": 0.3,
+  "group": "distilled_water_cell",
+  "ingredient": {
+    "item": "lastonthemoon:lunar_ice"
+  },
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:distilled_water_cell"
+  }
+}

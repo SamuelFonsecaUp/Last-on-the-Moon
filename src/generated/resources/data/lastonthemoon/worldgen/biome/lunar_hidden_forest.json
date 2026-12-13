@@ -1,0 +1,79 @@
+{
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ]
+  },
+  "creature_spawn_probability": 0.007,
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 267284,
+    "sky_color": 0,
+    "water_color": 1981023,
+    "water_fog_color": 660774
+  },
+  "features": [
+    [],
+    [],
+    [
+      "lastonthemoon:lunar_crater"
+    ],
+    [],
+    [],
+    [],
+    [
+      "lastonthemoon:ore_lunar_quartz",
+      "lastonthemoon:ore_lunar_carbon",
+      "lastonthemoon:ore_lunar_ilmenite",
+      "lastonthemoon:ore_lunar_iron",
+      "lastonthemoon:ore_helium3",
+      "lastonthemoon:pocket_lunar_ice"
+    ],
+    [],
+    [],
+    [
+      "lastonthemoon:lunar_tree"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [
+      {
+        "type": "lastonthemoon:anorthosite_tortoise",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      }
+    ],
+    "misc": [],
+    "monster": [
+      {
+        "type": "lastonthemoon:lunar_crawler",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      },
+      {
+        "type": "lastonthemoon:resonance_cyst",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 1
+      },
+      {
+        "type": "lastonthemoon:corrupted_drill_drone",
+        "maxCount": 1,
+        "minCount": 1,
+        "weight": 3
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.5
+}

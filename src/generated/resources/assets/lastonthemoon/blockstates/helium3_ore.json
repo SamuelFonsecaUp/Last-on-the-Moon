@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/helium3_ore"
+      },
+      {
+        "model": "lastonthemoon:block/helium3_ore",
+        "y": 90
+      },
+      {
+        "model": "lastonthemoon:block/helium3_ore",
+        "y": 180
+      },
+      {
+        "model": "lastonthemoon:block/helium3_ore",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.emergency_locker",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 3,
+        "visible_bounds_offset": [0, 1, 0]
+      },
+      "bones": [
+        {
+          "name": "body",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-8, 0, -6],
+              "size": [16, 32, 14],
+              "uv": {
+                "north": { "uv": [96, 32], "uv_size": [32, 32] },
+                "south": { "uv": [64, 0], "uv_size": [32, 64] },
+                "east":  { "uv": [32, 0], "uv_size": [32, 64] },
+                "west":  { "uv": [32, 0], "uv_size": [32, 64] },
+                "up":    { "uv": [96, 0], "uv_size": [32, 32] },
+                "down":  { "uv": [96, 32], "uv_size": [32, 32] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "door",
+          "pivot": [-7.5, 0, -7],
+          "cubes": [
+            {
+              "origin": [-8, 0, -8],
+              "size": [16, 32, 2],
+              "uv": {
+                "north": { "uv": [0, 0], "uv_size": [32, 64] },
+                "south": { "uv": [96, 32], "uv_size": [32, 32] },
+                "east":  { "uv": [32, 0], "uv_size": [4, 64] },
+                "west":  { "uv": [32, 0], "uv_size": [4, 64] },
+                "up":    { "uv": [96, 0], "uv_size": [32, 4] },
+                "down":  { "uv": [96, 32], "uv_size": [32, 4] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

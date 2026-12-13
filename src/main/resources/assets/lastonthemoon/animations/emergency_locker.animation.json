@@ -1,0 +1,30 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.emergency_locker.open": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.35,
+      "bones": {
+        "door": {
+          "rotation": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.35": { "vector": [0, 95, 0], "easing": "easeOutCubic" }
+          }
+        }
+      }
+    },
+    "animation.emergency_locker.close": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.3,
+      "bones": {
+        "door": {
+          "rotation": {
+            "0.0": { "vector": [0, 95, 0] },
+            "0.3": { "vector": [0, 0, 0], "easing": "easeInOutSine" }
+          }
+        }
+      }
+    }
+  },
+  "geckolib_format_version": 2
+}

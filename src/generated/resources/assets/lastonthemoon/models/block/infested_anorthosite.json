@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "lastonthemoon:block/infested_anorthosite_bottom",
+    "east": "lastonthemoon:block/infested_anorthosite_east",
+    "north": "lastonthemoon:block/infested_anorthosite_north",
+    "particle": "lastonthemoon:block/infested_anorthosite_north",
+    "south": "lastonthemoon:block/infested_anorthosite_south",
+    "up": "lastonthemoon:block/infested_anorthosite_top",
+    "west": "lastonthemoon:block/infested_anorthosite_west"
+  }
+}

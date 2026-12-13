@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:crimson_shard"
+    },
+    "H": {
+      "item": "lastonthemoon:helium3_crystal"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_block"
+    }
+  },
+  "pattern": [
+    "HCH",
+    "CTC",
+    "HCH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:lunar_filament"
+  }
+}

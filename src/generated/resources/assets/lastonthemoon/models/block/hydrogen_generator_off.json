@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "lastonthemoon:block/hydrogen_generator_bottom",
+    "east": "lastonthemoon:block/hydrogen_generator_side",
+    "north": "lastonthemoon:block/hydrogen_generator_front_off",
+    "particle": "lastonthemoon:block/hydrogen_generator_front_off",
+    "south": "lastonthemoon:block/hydrogen_generator_back",
+    "up": "lastonthemoon:block/hydrogen_generator_top",
+    "west": "lastonthemoon:block/hydrogen_generator_side"
+  }
+}

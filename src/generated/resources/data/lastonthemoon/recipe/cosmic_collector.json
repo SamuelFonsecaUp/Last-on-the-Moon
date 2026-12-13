@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "C": {
+      "item": "lastonthemoon:circuit_board_t1"
+    },
+    "T": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "W": {
+      "item": "lastonthemoon:cosmic_wafer"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "ACA",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:cosmic_collector"
+  }
+}

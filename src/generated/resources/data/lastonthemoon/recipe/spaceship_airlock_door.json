@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "G": {
+      "item": "lastonthemoon:lunar_glass"
+    },
+    "H": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    }
+  },
+  "pattern": [
+    "HG",
+    "HS",
+    "HA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:spaceship_airlock_door"
+  }
+}

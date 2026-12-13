@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lastonthemoon:block/bulkhead_ribbed_pillar_end",
+    "side": "lastonthemoon:block/bulkhead_ribbed_pillar_side"
+  }
+}

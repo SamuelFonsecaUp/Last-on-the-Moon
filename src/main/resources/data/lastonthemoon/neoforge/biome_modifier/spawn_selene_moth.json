@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "lastonthemoon:lunar_hidden_forest",
+  "spawners": {
+    "type": "lastonthemoon:selene_moth",
+    "weight": 18,
+    "minCount": 2,
+    "maxCount": 4
+  }
+}

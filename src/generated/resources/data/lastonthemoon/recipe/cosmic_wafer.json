@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "item": "lastonthemoon:scrap_metal"
+    },
+    "Q": {
+      "item": "lastonthemoon:lunar_quartz_crystal"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    }
+  },
+  "pattern": [
+    "SQS",
+    " M "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:cosmic_wafer"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "item": "lastonthemoon:lunar_glass"
+    },
+    "S": {
+      "item": "lastonthemoon:raw_silicon"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TGS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:basic_eva_helmet"
+  }
+}

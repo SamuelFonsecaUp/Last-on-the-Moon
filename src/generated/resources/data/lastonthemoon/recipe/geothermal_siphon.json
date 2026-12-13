@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "C": {
+      "item": "lastonthemoon:lunar_quartz_crystal"
+    },
+    "G": {
+      "item": "lastonthemoon:lunar_glass"
+    },
+    "H": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "S": {
+      "item": "lastonthemoon:industrial_grating"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "ATA",
+    "CGC",
+    "HSH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:geothermal_siphon"
+  }
+}

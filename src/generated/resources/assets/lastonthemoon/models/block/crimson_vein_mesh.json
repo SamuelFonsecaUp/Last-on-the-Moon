@@ -1,0 +1,37 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "north": {
+          "texture": "#vein",
+          "uv": [
+            16.0,
+            0.0,
+            0.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#vein"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0.1
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        0.1
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastonthemoon:block/crimson_vein_mesh",
+    "vein": "lastonthemoon:block/crimson_vein_mesh"
+  }
+}

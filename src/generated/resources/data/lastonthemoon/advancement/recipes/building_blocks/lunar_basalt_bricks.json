@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_polished_lunar_basalt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:polished_lunar_basalt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:lunar_basalt_bricks"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_polished_lunar_basalt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:lunar_basalt_bricks"
+    ]
+  }
+}

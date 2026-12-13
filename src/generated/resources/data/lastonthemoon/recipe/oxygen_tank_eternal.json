@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:titanium_block"
+    },
+    "F": {
+      "item": "lastonthemoon:lunar_filament"
+    },
+    "H": {
+      "item": "lastonthemoon:helium3_crystal"
+    },
+    "O": {
+      "item": "lastonthemoon:oxygen_tank_tier4"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_block"
+    }
+  },
+  "pattern": [
+    "BFT",
+    "HOH",
+    "TFB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:oxygen_tank_eternal"
+  }
+}

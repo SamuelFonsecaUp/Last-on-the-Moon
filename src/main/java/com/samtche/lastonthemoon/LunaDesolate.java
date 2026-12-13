@@ -1,0 +1,49 @@
+package com.samtche.lastonthemoon;
+
+import com.mojang.logging.LogUtils;
+import com.samtche.lastonthemoon.client.ModClientConfig;
+import com.samtche.lastonthemoon.registry.ModArmorMaterials;
+import com.samtche.lastonthemoon.registry.ModAttachments;
+import com.samtche.lastonthemoon.registry.ModBlockEntities;
+import com.samtche.lastonthemoon.registry.ModBlocks;
+import com.samtche.lastonthemoon.registry.ModCreativeTabs;
+import com.samtche.lastonthemoon.registry.ModDataComponents;
+import com.samtche.lastonthemoon.registry.ModEntities;
+import com.samtche.lastonthemoon.registry.ModFeatures;
+import com.samtche.lastonthemoon.registry.ModItems;
+import com.samtche.lastonthemoon.registry.ModMenuTypes;
+import com.samtche.lastonthemoon.registry.ModParticles;
+import com.samtche.lastonthemoon.registry.ModRecipes;
+import com.samtche.lastonthemoon.registry.ModStructures;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
+import org.slf4j.Logger;
+
+/**
+ * Main entry point for the Last on the Moon mod.
+ */
+@Mod(LunaDesolate.MODID)
+public class LunaDesolate {
+    public static final String MODID = "lastonthemoon";
+    public static final Logger LOGGER = LogUtils.getLogger();
+
+    public LunaDesolate(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ModClientConfig.SPEC);
+        ModDataComponents.register(modEventBus);
+        ModAttachments.register(modEventBus);
+        ModArmorMaterials.register(modEventBus);
+        ModBlocks.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
+        ModItems.register(modEventBus);
+        ModRecipes.register(modEventBus);
+        ModEntities.register(modEventBus);
+        ModMenuTypes.register(modEventBus);
+        ModCreativeTabs.register(modEventBus);
+        ModFeatures.register(modEventBus);
+        ModStructures.register(modEventBus);
+        ModParticles.register(modEventBus);
+        LOGGER.info("Last on the Moon initialized.");
+    }
+}

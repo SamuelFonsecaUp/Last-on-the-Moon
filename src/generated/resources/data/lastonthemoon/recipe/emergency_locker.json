@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "H": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    }
+  },
+  "pattern": [
+    "HHH",
+    "ACA",
+    "HHH"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:emergency_locker"
+  }
+}

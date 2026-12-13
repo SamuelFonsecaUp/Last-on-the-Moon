@@ -1,0 +1,88 @@
+{
+  "ambientocclusion": false,
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#vein",
+          "uv": [
+            0.0,
+            16.0,
+            16.0,
+            0.0
+          ]
+        },
+        "up": {
+          "texture": "#vein"
+        }
+      },
+      "from": [
+        0,
+        0.1,
+        0
+      ],
+      "shade": false,
+      "to": [
+        16,
+        0.1,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#vein",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            5.0
+          ]
+        },
+        "north": {
+          "texture": "#vein",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            5.0
+          ]
+        },
+        "south": {
+          "texture": "#vein",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            5.0
+          ]
+        },
+        "west": {
+          "texture": "#vein",
+          "uv": [
+            0.0,
+            0.0,
+            16.0,
+            5.0
+          ]
+        }
+      },
+      "from": [
+        -0.05,
+        -5,
+        -0.05
+      ],
+      "shade": false,
+      "to": [
+        16.05,
+        0,
+        16.05
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastonthemoon:block/crimson_vein_mesh",
+    "vein": "lastonthemoon:block/crimson_vein_mesh"
+  }
+}

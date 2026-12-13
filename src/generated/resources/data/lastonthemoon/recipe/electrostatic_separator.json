@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "B": {
+      "item": "minecraft:copper_block"
+    },
+    "C": {
+      "item": "lastonthemoon:circuit_board_t1"
+    },
+    "H": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "RHR",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:electrostatic_separator"
+  }
+}

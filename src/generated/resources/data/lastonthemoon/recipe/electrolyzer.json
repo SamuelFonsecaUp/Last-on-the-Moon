@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "C": {
+      "item": "lastonthemoon:circuit_board_t1"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    },
+    "W": {
+      "item": "minecraft:copper_ingot"
+    }
+  },
+  "pattern": [
+    "TCT",
+    "W W",
+    "TBT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:electrolyzer"
+  }
+}

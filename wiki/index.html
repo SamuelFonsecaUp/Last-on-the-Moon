@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last on the Moon — Wiki Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hud-topbar">
+    <div class="hud-topbar-inner">
+      <a class="brand-mini" href="#">
+        <img src="assets/img/ui/lastonthemoon_logo.png" alt="Last on the Moon" />
+        <span class="brand-tag">EVA TELEMETRY // WIKI v1.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#progressao">Progressão &amp; Mecânicas</a>
+        <a href="#vacio">Regras Lunares</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div>
+        <img class="hero-logo" src="assets/img/ui/lastonthemoon_logo.png" alt="Last on the Moon Logo" />
+        <p class="hero-subtitle">
+          Enciclopédia técnica de sobrevivência na Cratera Polar Lunar: consulte todos os trajes EVA,
+          tanques de oxigênio, máquinas industriais, minérios, flora bioluminescente, corrupção carmesim e criaturas.
+        </p>
+        <div class="telemetry-pills">
+          <span class="pill">MC 1.21.1 // NEOFORGE</span>
+          <span class="pill">GRAV: 0.16G</span>
+          <span class="pill">MODID: lastonthemoon</span>
+          <span class="pill crimson">ALERTA: CRIMSON CORRUPTION</span>
+        </div>
+      </div>
+
+      <div class="hud-box">
+        <div class="hud-box-title">
+          <span>SYSTEM // DATABASE STATUS</span>
+          <span>ONLINE</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-val" id="stat-total">--</div>
+            <div class="stat-label">Entradas Catalogadas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="stat-machines">--</div>
+            <div class="stat-label">Máquinas &amp; Geradores</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val" id="stat-eva">--</div>
+            <div class="stat-label">Equipamentos EVA</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val crimson" id="stat-crimson">--</div>
+            <div class="stat-label">Corrupção &amp; Mobs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="catalogo">
+    <div class="section-head">
+      <h2>Catálogo Técnico de Itens, Blocos &amp; Entidades</h2>
+      <span id="results-count">Carregando registros...</span>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <span class="search-icon">&gt;_</span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar por nome, ID (ex: alloy_smelter, oxygen_tank, crimson) ou função..."
+        />
+      </div>
+      <div class="tabs" id="category-tabs">
+        <button class="tab-btn active" data-cat="all">Todos</button>
+        <button class="tab-btn" data-cat="eva">Traje EVA &amp; Tanques</button>
+        <button class="tab-btn" data-cat="maquinas">Máquinas &amp; Energia</button>
+        <button class="tab-btn" data-cat="recursos">Recursos, Minérios &amp; Ligas</button>
+        <button class="tab-btn" data-cat="terreno">Terreno &amp; Subterrâneo</button>
+        <button class="tab-btn" data-cat="corrupcao">Bioma Corrompido</button>
+        <button class="tab-btn" data-cat="criaturas">Criaturas &amp; Biomas</button>
+      </div>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </main>
+
+  <section class="container" id="progressao">
+    <div class="section-head">
+      <h2>Cadeias de Progressão Hard Sci-Fi</h2>
+      <span>FLUXO INDUSTRIAL LUNAR</span>
+    </div>
+    <div class="mechanics-grid">
+      <div class="mech-card">
+        <h3>1. Cadeia do Silício Composto</h3>
+        <ul class="mech-list">
+          <li>Extraia <code>raw_lunar_quartz</code> nas paredes de crateras e <code>raw_lunar_carbon</code> no basalto profundo.</li>
+          <li>Funda ambos em <code>lunar_quartz_crystal</code> e <code>refined_carbon_ingot</code>.</li>
+          <li>No <code>alloy_smelter</code> (40 FE/t), combine-os para produzir <code>silicon_ingot</code> + <code>slag</code>.</li>
+          <li>Use o silício para fabricar <code>cosmic_wafer</code> e <code>circuit_board_t1</code>.</li>
+        </ul>
+      </div>
+      <div class="mech-card">
+        <h3>2. Oxigênio (O2) &amp; Pressurização</h3>
+        <ul class="mech-list">
+          <li>Colete <code>lunar_ice</code> ou <code>lunar_ice_shard</code> em crateras profundas.</li>
+          <li>No <code>electrolyzer</code> (60 FE/t), gere <strong>O2</strong> para recarregar tanques e <code>hydrogen_cell</code> como subproduto.</li>
+          <li>Instale o <code>oxygen_sealer</code> em salas fechadas para criar áreas <code>PRESSURIZED</code>.</li>
+          <li>Evolua seu tanque do Tier 1 (<code>6.000</code>) até o <code>oxygen_tank_eternal</code> (Tier 5 com <code>lunar_filament</code>).</li>
+        </ul>
+      </div>
+      <div class="mech-card crimson" id="vacio">
+        <h3>3. Física Lunar &amp; Corrupção Carmesim</h3>
+        <ul class="mech-list">
+          <li><strong>Vácuo:</strong> Tochas, fogueiras e fogo apagam fora de áreas seladas; água sublima/congela; camas só funcionam pressurizadas.</li>
+          <li><strong>Energia Escura:</strong> <code>cosmic_collector</code> gera energia contínua; <code>hydrogen_generator</code> (80 FE/t) e <code>crimson_rtg_generator</code> (160 FE/t) sustentam a base.</li>
+          <li><strong>Corrupção:</strong> Blocos carmesins aumentam o termômetro de radiação na HUD EVA e drenam oxigênio/vida se o limite do traje for excedido.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    LAST ON THE MOON // WIKI ESTÁTICA • MINECRAFT 1.21.1 NEOFORGE • MODID: <code>lastonthemoon</code>
+  </footer>
+
+  <!-- Modal Inspector -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close">ESC [X]</button>
+      <div class="modal-header">
+        <div class="modal-sprite" id="modal-sprite"></div>
+        <div>
+          <h3 id="modal-title" style="font-size:1.25rem;color:#f8fafc;"></h3>
+          <div class="modal-id-row">
+            <code id="modal-id" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--cyan);"></code>
+            <button class="copy-btn" id="copy-id-btn">Copiar ID</button>
+          </div>
+        </div>
+      </div>
+      <p id="modal-desc" style="color:#cbd5e1;font-size:0.92rem;"></p>
+      <div class="modal-specs" id="modal-specs"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

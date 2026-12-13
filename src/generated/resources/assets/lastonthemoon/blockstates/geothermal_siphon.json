@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=east,lit=false": {
+      "model": "lastonthemoon:block/geothermal_siphon",
+      "y": 90
+    },
+    "facing=east,lit=true": {
+      "model": "lastonthemoon:block/geothermal_siphon",
+      "y": 90
+    },
+    "facing=north,lit=false": {
+      "model": "lastonthemoon:block/geothermal_siphon"
+    },
+    "facing=north,lit=true": {
+      "model": "lastonthemoon:block/geothermal_siphon"
+    },
+    "facing=south,lit=false": {
+      "model": "lastonthemoon:block/geothermal_siphon",
+      "y": 180
+    },
+    "facing=south,lit=true": {
+      "model": "lastonthemoon:block/geothermal_siphon",
+      "y": 180
+    },
+    "facing=west,lit=false": {
+      "model": "lastonthemoon:block/geothermal_siphon",
+      "y": 270
+    },
+    "facing=west,lit=true": {
+      "model": "lastonthemoon:block/geothermal_siphon",
+      "y": 270
+    }
+  }
+}

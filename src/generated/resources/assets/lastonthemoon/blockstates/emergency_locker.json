@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=east,half=lower,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=east,half=lower,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=east,half=upper,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=east,half=upper,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=north,half=lower,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=north,half=lower,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=north,half=upper,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=north,half=upper,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=south,half=lower,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=south,half=lower,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=south,half=upper,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=south,half=upper,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=west,half=lower,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=west,half=lower,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=west,half=upper,open=false": {
+      "model": "lastonthemoon:block/emergency_locker"
+    },
+    "facing=west,half=upper,open=true": {
+      "model": "lastonthemoon:block/emergency_locker"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_reinforced_hull": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:reinforced_hull_cladding"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:emergency_locker"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_reinforced_hull"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:emergency_locker"
+    ]
+  }
+}

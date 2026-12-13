@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lastonthemoon:block/corrupted_hive_pillar",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lastonthemoon:block/corrupted_hive_pillar"
+    },
+    "axis=z": {
+      "model": "lastonthemoon:block/corrupted_hive_pillar",
+      "x": 90
+    }
+  }
+}

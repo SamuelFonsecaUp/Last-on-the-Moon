@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_crimson_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crimson_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:crimson_rtg_generator"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_crimson_shard"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:crimson_rtg_generator"
+    ]
+  }
+}

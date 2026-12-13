@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/scrap_block"
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block",
+        "y": 90
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block",
+        "y": 180
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block",
+        "y": 270
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block_alt"
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block_alt",
+        "y": 90
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block_alt",
+        "y": 180
+      },
+      {
+        "model": "lastonthemoon:block/scrap_block_alt",
+        "y": 270
+      }
+    ]
+  }
+}

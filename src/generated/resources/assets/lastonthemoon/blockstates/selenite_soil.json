@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/selenite_soil"
+      },
+      {
+        "model": "lastonthemoon:block/selenite_soil_alt1"
+      },
+      {
+        "model": "lastonthemoon:block/selenite_soil_alt2"
+      }
+    ]
+  }
+}

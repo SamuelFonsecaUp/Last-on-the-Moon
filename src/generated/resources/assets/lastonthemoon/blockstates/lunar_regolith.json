@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/lunar_regolith"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_regolith_1"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_regolith_2"
+      },
+      {
+        "model": "lastonthemoon:block/lunar_regolith_3"
+      }
+    ]
+  }
+}

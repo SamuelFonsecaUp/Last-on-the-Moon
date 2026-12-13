@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_center"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_edge_up"
+      },
+      "when": {
+        "up": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_edge_down"
+      },
+      "when": {
+        "down": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_edge_north"
+      },
+      "when": {
+        "north": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_edge_south"
+      },
+      "when": {
+        "south": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_edge_west"
+      },
+      "when": {
+        "west": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/lunar_ice_edge_east"
+      },
+      "when": {
+        "east": "false"
+      }
+    }
+  ]
+}

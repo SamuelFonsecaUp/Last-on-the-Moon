@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lastonthemoon:block/crystalline_crimson_cluster"
+  }
+}

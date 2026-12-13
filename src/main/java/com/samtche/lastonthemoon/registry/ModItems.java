@@ -1,0 +1,174 @@
+package com.samtche.lastonthemoon.registry;
+
+import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
+import com.samtche.lastonthemoon.item.DroneBatteryItem;
+import com.samtche.lastonthemoon.item.Helium3CrystalItem;
+import com.samtche.lastonthemoon.item.Helium3DustItem;
+import com.samtche.lastonthemoon.item.OxygenTankItem;
+import com.samtche.lastonthemoon.item.SuitModuleItem;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+/**
+ * Registers all items for Last on the Moon.
+ */
+public final class ModItems {
+    public static final int BASIC_TANK_MAX_OXYGEN = 6000;
+    public static final int TIER2_TANK_MAX_OXYGEN = 12000;
+    public static final int TIER3_TANK_MAX_OXYGEN = 24000;
+    public static final int TIER4_TANK_MAX_OXYGEN = 48000;
+
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LunaDesolate.MODID);
+
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_BASIC = ITEMS.register(
+            "oxygen_tank_basic",
+            () -> new OxygenTankItem(new Item.Properties(), BASIC_TANK_MAX_OXYGEN, 1, false)
+    );
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_TIER2 = ITEMS.register(
+            "oxygen_tank_tier2",
+            () -> new OxygenTankItem(new Item.Properties(), TIER2_TANK_MAX_OXYGEN, 2, false)
+    );
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_TIER3 = ITEMS.register(
+            "oxygen_tank_tier3",
+            () -> new OxygenTankItem(new Item.Properties(), TIER3_TANK_MAX_OXYGEN, 3, false)
+    );
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_TIER4 = ITEMS.register(
+            "oxygen_tank_tier4",
+            () -> new OxygenTankItem(new Item.Properties(), TIER4_TANK_MAX_OXYGEN, 4, false)
+    );
+    public static final DeferredItem<OxygenTankItem> OXYGEN_TANK_ETERNAL = ITEMS.register(
+            "oxygen_tank_eternal",
+            () -> new OxygenTankItem(new Item.Properties(), TIER4_TANK_MAX_OXYGEN, 5, true)
+    );
+
+    public static final DeferredItem<Item> LUNAR_FILAMENT = ITEMS.registerSimpleItem("lunar_filament");
+    public static final DeferredItem<Item> LUMINESCENT_SELENITE_DUST = ITEMS.registerSimpleItem("luminescent_selenite_dust");
+
+    // Hard Sci-Fi Resource & Refining Chain
+    public static final DeferredItem<Item> RAW_LUNAR_QUARTZ = ITEMS.registerSimpleItem("raw_lunar_quartz");
+    public static final DeferredItem<Item> LUNAR_QUARTZ_CRYSTAL = ITEMS.registerSimpleItem("lunar_quartz_crystal");
+    public static final DeferredItem<Item> LUNAR_QUARTZ_DUST = ITEMS.registerSimpleItem("lunar_quartz_dust");
+    public static final DeferredItem<Item> RAW_LUNAR_CARBON = ITEMS.registerSimpleItem("raw_lunar_carbon");
+    public static final DeferredItem<Item> REFINED_CARBON_INGOT = ITEMS.registerSimpleItem("refined_carbon_ingot");
+    public static final DeferredItem<Item> TITANIUM_IRON_ALLOY_INGOT = ITEMS.registerSimpleItem("titanium_iron_alloy_ingot");
+    public static final DeferredItem<Item> SILICON_INGOT = ITEMS.registerSimpleItem("silicon_ingot");
+    public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
+    public static final DeferredItem<Item> LUNAR_ICE_SHARD = ITEMS.registerSimpleItem("lunar_ice_shard");
+    public static final DeferredItem<Item> DISTILLED_WATER_CELL = ITEMS.registerSimpleItem("distilled_water_cell");
+    public static final DeferredItem<Item> COSMIC_WAFER = ITEMS.registerSimpleItem("cosmic_wafer");
+    public static final DeferredItem<Item> CIRCUIT_BOARD_T1 = ITEMS.registerSimpleItem("circuit_board_t1");
+    public static final DeferredItem<Item> HYDROGEN_CELL = ITEMS.registerSimpleItem("hydrogen_cell");
+    public static final DeferredItem<Item> HELIUM_3_CELL = ITEMS.registerSimpleItem("helium_3_cell");
+
+    public static final DeferredItem<Item> RAW_SILICON = ITEMS.registerSimpleItem("raw_silicon");
+    public static final DeferredItem<Item> LUNAR_DUST = ITEMS.registerSimpleItem("lunar_dust");
+    public static final DeferredItem<Item> RAW_ILMENITE = ITEMS.registerSimpleItem("raw_ilmenite");
+    public static final DeferredItem<Item> TITANIUM_INGOT = ITEMS.registerSimpleItem("titanium_ingot");
+    public static final DeferredItem<Helium3CrystalItem> HELIUM3_CRYSTAL = ITEMS.register(
+            "helium3_crystal",
+            () -> new Helium3CrystalItem(new Item.Properties().rarity(Rarity.RARE))
+    );
+    public static final DeferredItem<Helium3DustItem> HELIUM3_DUST = ITEMS.register(
+            "helium3_dust",
+            () -> new Helium3DustItem(new Item.Properties().rarity(Rarity.RARE))
+    );
+    public static final DeferredItem<Item> SCRAP_METAL = ITEMS.registerSimpleItem("scrap_metal");
+    public static final DeferredItem<Item> CRIMSON_SHARD = ITEMS.registerSimpleItem("crimson_shard");
+    public static final DeferredItem<Item> DAMAGED_THRUSTER = ITEMS.registerSimpleItem("damaged_thruster");
+    public static final DeferredItem<DroneBatteryItem> DRONE_BATTERY = ITEMS.register(
+            "drone_battery",
+            () -> new DroneBatteryItem(new Item.Properties(), 10000)
+    );
+
+    // Tier 1 EVA Suit
+    public static final DeferredItem<ArmorItem> BASIC_EVA_HELMET = ITEMS.register(
+            "basic_eva_helmet",
+            () -> new ArmorItem(ModArmorMaterials.BASIC_EVA, ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(16)))
+    );
+    public static final DeferredItem<BasicEvaChestplateItem> BASIC_EVA_CHESTPLATE = ITEMS.register(
+            "basic_eva_chestplate",
+            () -> new BasicEvaChestplateItem(ModArmorMaterials.BASIC_EVA,
+                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(16)))
+    );
+    public static final DeferredItem<ArmorItem> BASIC_EVA_LEGGINGS = ITEMS.register(
+            "basic_eva_leggings",
+            () -> new ArmorItem(ModArmorMaterials.BASIC_EVA, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(16)))
+    );
+    public static final DeferredItem<ArmorItem> BASIC_EVA_BOOTS = ITEMS.register(
+            "basic_eva_boots",
+            () -> new ArmorItem(ModArmorMaterials.BASIC_EVA, ArmorItem.Type.BOOTS,
+                    new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(16)))
+    );
+
+    // Tier 1 Suit Modules
+    public static final DeferredItem<SuitModuleItem> REBREATHER_MODULE = ITEMS.register(
+            "rebreather_module",
+            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.rebreather")
+    );
+    public static final DeferredItem<SuitModuleItem> VISOR_LAMP_MODULE = ITEMS.register(
+            "visor_lamp_module",
+            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.visor_lamp")
+    );
+    public static final DeferredItem<SuitModuleItem> GRAV_DAMPER_MODULE = ITEMS.register(
+            "grav_damper_module",
+            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.grav_damper")
+    );
+    public static final DeferredItem<SuitModuleItem> SEISMIC_PING_MODULE = ITEMS.register(
+            "seismic_ping_module",
+            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.seismic_ping")
+    );
+    public static final DeferredItem<SuitModuleItem> SCANNER_MODULE = ITEMS.register(
+            "scanner_module",
+            () -> new SuitModuleItem(new Item.Properties(), "tooltip.lastonthemoon.module.scanner")
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> LUNAR_CRAWLER_SPAWN_EGG = ITEMS.register(
+            "lunar_crawler_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.LUNAR_CRAWLER, 0x261E33, 0xFF3B4D, new Item.Properties())
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> RESONANCE_CYST_SPAWN_EGG = ITEMS.register(
+            "resonance_cyst_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.RESONANCE_CYST, 0x301724, 0xD93845, new Item.Properties())
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> CORRUPTED_DRILL_DRONE_SPAWN_EGG = ITEMS.register(
+            "corrupted_drill_drone_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.CORRUPTED_DRILL_DRONE, 0x3A3D45, 0xFF4D2E, new Item.Properties())
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> ANORTHOSITE_TORTOISE_SPAWN_EGG = ITEMS.register(
+            "anorthosite_tortoise_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.ANORTHOSITE_TORTOISE, 0xD8D4C8, 0x99F6FF, new Item.Properties())
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> SELENE_MOTH_SPAWN_EGG = ITEMS.register(
+            "selene_moth_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.SELENE_MOTH, 0xE2E8F0, 0x22D3EE, new Item.Properties())
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> SELENITE_WEAVER_SPAWN_EGG = ITEMS.register(
+            "selenite_weaver_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.SELENITE_WEAVER, 0x1E293B, 0x22D3EE, new Item.Properties())
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> SPORE_LURE_SPAWN_EGG = ITEMS.register(
+            "spore_lure_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.SPORE_LURE, 0x2A4A45, 0x00E5FF, new Item.Properties())
+    );
+
+    private ModItems() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        ITEMS.register(modEventBus);
+    }
+}

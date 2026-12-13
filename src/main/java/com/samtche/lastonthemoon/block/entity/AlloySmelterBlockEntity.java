@@ -1,0 +1,147 @@
+package com.samtche.lastonthemoon.block.entity;
+
+import com.samtche.lastonthemoon.menu.MachineKind;
+import com.samtche.lastonthemoon.menu.MachineMenu;
+import com.samtche.lastonthemoon.recipe.AlloySmeltingRecipe;
+import com.samtche.lastonthemoon.registry.ModBlockEntities;
+import com.samtche.lastonthemoon.registry.ModRecipes;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
+
+/**
+ * Alloy Smelter BlockEntity (Forno de Arco):
+ * Consumes 40 FE/t for 160 ticks to smelt two ingredients into Silicon Ingot + Slag.
+ */
+public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity {
+    public static final int SLOT_INPUT_A = 0;
+    public static final int SLOT_INPUT_B = 1;
+    public static final int SLOT_OUTPUT = 2;
+    public static final int SLOT_BYPRODUCT = 3;
+
+    private int progress = 0;
+    private int maxProgress = 160;
+
+    public AlloySmelterBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.ALLOY_SMELTER.get(), pos, state, 20_000, 400, 0, 4);
+    }
+
+    public int getProgress() {
+        return progress;
+    }
+
+    public int getMaxProgress() {
+        return maxProgress;
+    }
+
+    @Override
+    public MachineKind getMachineKind() {
+        return MachineKind.ALLOY_SMELTER;
+    }
+
+    @Override
+    protected int getMachineSyncData(int index) {
+        return switch (index) {
+            case MachineMenu.DATA_PROGRESS -> progress;
+            case MachineMenu.DATA_MAX_PROGRESS -> maxProgress;
+            default -> 0;
+        };
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, AlloySmelterBlockEntity be) {
+        if (level.isClientSide()) {
+            return;
+        }
+        boolean isLit = tickSmelting(level, be);
+        if (state.hasProperty(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT)
+                && state.getValue(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT) != isLit) {
+            level.setBlock(pos, state.setValue(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT, isLit), 3);
+        }
+    }
+
+    private static boolean tickSmelting(Level level, AlloySmelterBlockEntity be) {
+        ItemStack a = be.itemHandler.getStackInSlot(SLOT_INPUT_A);
+        ItemStack b = be.itemHandler.getStackInSlot(SLOT_INPUT_B);
+        if (a.isEmpty() || b.isEmpty()) {
+            be.progress = 0;
+            return false;
+        }
+
+        AlloySmeltingRecipe.AlloyInput input = new AlloySmeltingRecipe.AlloyInput(a, b);
+        Optional<RecipeHolder<AlloySmeltingRecipe>> match = level.getRecipeManager()
+                .getRecipeFor(ModRecipes.ALLOY_SMELTING_TYPE.get(), input, level);
+
+        if (match.isEmpty()) {
+            be.progress = 0;
+            return false;
+        }
+
+        AlloySmeltingRecipe recipe = match.get().value();
+        be.maxProgress = recipe.processTime();
+
+        if (!canInsert(be, SLOT_OUTPUT, recipe.result()) || !canInsert(be, SLOT_BYPRODUCT, recipe.byproduct())) {
+            return false;
+        }
+
+        if (be.energyStorage.getEnergyStored() >= recipe.energyPerTick()) {
+            be.energyStorage.extractInternal(recipe.energyPerTick());
+            be.progress++;
+            if (be.progress >= be.maxProgress) {
+                be.progress = 0;
+                be.itemHandler.extractItem(SLOT_INPUT_A, 1, false);
+                be.itemHandler.extractItem(SLOT_INPUT_B, 1, false);
+                insertResult(be, SLOT_OUTPUT, recipe.result().copy());
+                if (!recipe.byproduct().isEmpty()) {
+                    insertResult(be, SLOT_BYPRODUCT, recipe.byproduct().copy());
+                }
+            }
+            be.setChanged();
+            return true;
+        }
+        return false;
+    }
+
+    private static boolean canInsert(AlloySmelterBlockEntity be, int slot, ItemStack stack) {
+        if (stack.isEmpty()) {
+            return true;
+        }
+        ItemStack existing = be.itemHandler.getStackInSlot(slot);
+        if (existing.isEmpty()) {
+            return true;
+        }
+        return ItemStack.isSameItemSameComponents(existing, stack)
+                && existing.getCount() + stack.getCount() <= existing.getMaxStackSize();
+    }
+
+    private static void insertResult(AlloySmelterBlockEntity be, int slot, ItemStack stack) {
+        ItemStack existing = be.itemHandler.getStackInSlot(slot);
+        if (existing.isEmpty()) {
+            be.itemHandler.setStackInSlot(slot, stack);
+        } else {
+            existing.grow(stack.getCount());
+            be.itemHandler.setStackInSlot(slot, existing);
+        }
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.putInt("Progress", progress);
+        tag.putInt("MaxProgress", maxProgress);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
+        progress = tag.getInt("Progress");
+        if (tag.contains("MaxProgress")) {
+            maxProgress = Math.max(1, tag.getInt("MaxProgress"));
+        }
+    }
+}

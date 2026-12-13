@@ -1,0 +1,42 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.spaceship_airlock_door.open": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.5,
+      "bones": {
+        "door_left": {
+          "position": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.5": { "vector": [-5.5, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "door_right": {
+          "position": {
+            "0.0": { "vector": [0, 0, 0] },
+            "0.5": { "vector": [5.5, 0, 0], "easing": "easeInOutSine" }
+          }
+        }
+      }
+    },
+    "animation.spaceship_airlock_door.close": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.5,
+      "bones": {
+        "door_left": {
+          "position": {
+            "0.0": { "vector": [-5.5, 0, 0] },
+            "0.5": { "vector": [0, 0, 0], "easing": "easeInOutSine" }
+          }
+        },
+        "door_right": {
+          "position": {
+            "0.0": { "vector": [5.5, 0, 0] },
+            "0.5": { "vector": [0, 0, 0], "easing": "easeInOutSine" }
+          }
+        }
+      }
+    }
+  },
+  "geckolib_format_version": 2
+}

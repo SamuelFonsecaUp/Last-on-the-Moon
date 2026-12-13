@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lastonthemoon:item/refined_carbon_ingot"
+  }
+}

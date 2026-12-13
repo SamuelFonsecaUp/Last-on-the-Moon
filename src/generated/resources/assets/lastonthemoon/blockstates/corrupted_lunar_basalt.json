@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lastonthemoon:block/corrupted_lunar_basalt_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lastonthemoon:block/corrupted_lunar_basalt"
+    },
+    "axis=z": {
+      "model": "lastonthemoon:block/corrupted_lunar_basalt_horizontal",
+      "x": 90
+    }
+  }
+}

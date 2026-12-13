@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "G": {
+      "item": "lastonthemoon:lunar_glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "lastonthemoon:raw_silicon"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "TGS",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:oxygen_tank_basic"
+  }
+}

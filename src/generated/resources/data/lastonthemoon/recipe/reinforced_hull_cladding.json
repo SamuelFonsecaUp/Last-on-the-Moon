@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "lastonthemoon:polished_lunar_basalt"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "TPT",
+    "ITI"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lastonthemoon:reinforced_hull_cladding"
+  }
+}

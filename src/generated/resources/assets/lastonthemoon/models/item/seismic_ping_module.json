@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lastonthemoon:item/seismic_ping_module"
+  }
+}

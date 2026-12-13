@@ -1,0 +1,32 @@
+{
+  "values": [
+    "lastonthemoon:lunar_ilmenite_ore",
+    "lastonthemoon:helium3_ore",
+    "lastonthemoon:titanium_block",
+    "lastonthemoon:hull_plating_white",
+    "lastonthemoon:hull_plating_dark",
+    "lastonthemoon:reinforced_hull_cladding",
+    "lastonthemoon:hazard_stripe_block",
+    "lastonthemoon:industrial_grating",
+    "lastonthemoon:bulkhead_ribbed_pillar",
+    "lastonthemoon:lunar_light_panel",
+    "lastonthemoon:fabrication_bench",
+    "lastonthemoon:oxygen_sealer",
+    "lastonthemoon:alloy_smelter",
+    "lastonthemoon:electrolyzer",
+    "lastonthemoon:electrostatic_separator",
+    "lastonthemoon:hydroponic_planter",
+    "lastonthemoon:cosmic_collector",
+    "lastonthemoon:hydrogen_generator",
+    "lastonthemoon:crimson_rtg_generator",
+    "lastonthemoon:lunar_panel",
+    "lastonthemoon:geothermal_siphon",
+    "lastonthemoon:spaceship_airlock_door",
+    "lastonthemoon:emergency_locker",
+    "lastonthemoon:infested_anorthosite",
+    "lastonthemoon:crystalline_crimson_cluster",
+    "lastonthemoon:corrupted_hive_pillar",
+    "lastonthemoon:spore_geyser",
+    "lastonthemoon:corrupted_fossilized_rib"
+  ]
+}

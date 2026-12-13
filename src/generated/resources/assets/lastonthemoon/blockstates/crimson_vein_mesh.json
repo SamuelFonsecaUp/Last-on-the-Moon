@@ -1,0 +1,56 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "lastonthemoon:block/crimson_vein_mesh"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/crimson_vein_mesh",
+        "y": 90
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/crimson_vein_mesh",
+        "y": 180
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/crimson_vein_mesh",
+        "y": 270
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/crimson_vein_mesh",
+        "x": 270
+      },
+      "when": {
+        "up": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "lastonthemoon:block/crimson_vein_mesh_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    }
+  ]
+}

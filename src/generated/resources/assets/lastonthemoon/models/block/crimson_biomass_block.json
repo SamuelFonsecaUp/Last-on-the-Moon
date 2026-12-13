@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "lastonthemoon:block/crimson_biomass_block"
+  }
+}

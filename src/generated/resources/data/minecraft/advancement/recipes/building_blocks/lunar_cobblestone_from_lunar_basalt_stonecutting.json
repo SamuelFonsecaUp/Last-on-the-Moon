@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lunar_basalt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_basalt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "minecraft:lunar_cobblestone_from_lunar_basalt_stonecutting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lunar_basalt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "minecraft:lunar_cobblestone_from_lunar_basalt_stonecutting"
+    ]
+  }
+}

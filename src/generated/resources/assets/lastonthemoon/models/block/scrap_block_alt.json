@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "lastonthemoon:block/scrap_block_bottom",
+    "east": "lastonthemoon:block/scrap_block_front",
+    "north": "lastonthemoon:block/scrap_block_left",
+    "particle": "lastonthemoon:block/scrap_block_front",
+    "south": "lastonthemoon:block/scrap_block_right",
+    "up": "lastonthemoon:block/scrap_block_top",
+    "west": "lastonthemoon:block/scrap_block_back"
+  }
+}

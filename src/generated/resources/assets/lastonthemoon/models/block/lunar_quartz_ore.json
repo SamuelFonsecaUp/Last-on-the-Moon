@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "lastonthemoon:block/lunar_quartz_ore_bottom",
+    "east": "lastonthemoon:block/lunar_quartz_ore_east",
+    "north": "lastonthemoon:block/lunar_quartz_ore_north",
+    "particle": "lastonthemoon:block/lunar_quartz_ore_north",
+    "south": "lastonthemoon:block/lunar_quartz_ore_south",
+    "up": "lastonthemoon:block/lunar_quartz_ore_top",
+    "west": "lastonthemoon:block/lunar_quartz_ore_west"
+  }
+}

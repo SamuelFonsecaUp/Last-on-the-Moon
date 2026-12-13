@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:lunar_ice"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "lastonthemoon:raw_silicon"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "SIS",
+    "TBT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:rebreather_module"
+  }
+}

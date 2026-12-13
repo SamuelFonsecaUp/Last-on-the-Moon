@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:scrap_metal"
+    },
+    "R": {
+      "item": "lastonthemoon:crimson_shard"
+    },
+    "S": {
+      "item": "lastonthemoon:raw_silicon"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "SRS",
+    "TCT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:seismic_ping_module"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "T T",
+    "I I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:basic_eva_boots"
+  }
+}

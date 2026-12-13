@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:circuit_board_t1"
+    },
+    "H": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "R": {
+      "item": "lastonthemoon:crimson_shard"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_block"
+    }
+  },
+  "pattern": [
+    "TCT",
+    "RSR",
+    "THT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:crimson_rtg_generator"
+  }
+}

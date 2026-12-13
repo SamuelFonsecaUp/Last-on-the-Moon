@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "lastonthemoon:block/selenite_soil_bottom",
+    "side": "lastonthemoon:block/selenite_soil_alt1",
+    "top": "lastonthemoon:block/selenite_soil_top"
+  }
+}

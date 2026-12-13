@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "lastonthemoon:lunar_regolith"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "lastonthemoon:lunar_dust"
+  }
+}

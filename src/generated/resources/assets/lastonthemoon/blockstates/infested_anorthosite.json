@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastonthemoon:block/infested_anorthosite"
+      },
+      {
+        "model": "lastonthemoon:block/infested_anorthosite",
+        "y": 90
+      },
+      {
+        "model": "lastonthemoon:block/infested_anorthosite",
+        "y": 180
+      },
+      {
+        "model": "lastonthemoon:block/infested_anorthosite",
+        "y": 270
+      }
+    ]
+  }
+}

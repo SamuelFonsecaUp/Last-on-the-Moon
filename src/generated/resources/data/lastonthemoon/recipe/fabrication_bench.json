@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:lunar_basalt"
+    },
+    "C": {
+      "item": "lastonthemoon:circuit_board_t1"
+    },
+    "M": {
+      "item": "lastonthemoon:scrap_metal"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    },
+    "T": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "MTM",
+    "BMB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:fabrication_bench"
+  }
+}

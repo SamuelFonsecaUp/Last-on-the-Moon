@@ -1,0 +1,102 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#down_glow"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#east_glow"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#north_glow"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#south_glow"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#up_glow"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#west_glow"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "neoforge_data": {
+        "block_light": 15,
+        "sky_light": 15
+      },
+      "shade": false,
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "down": "lastonthemoon:block/helium3_ore_bottom",
+    "down_glow": "lastonthemoon:block/helium3_ore_bottom_glow",
+    "east": "lastonthemoon:block/helium3_ore_east",
+    "east_glow": "lastonthemoon:block/helium3_ore_east_glow",
+    "north": "lastonthemoon:block/helium3_ore_north",
+    "north_glow": "lastonthemoon:block/helium3_ore_north_glow",
+    "particle": "lastonthemoon:block/helium3_ore_north",
+    "south": "lastonthemoon:block/helium3_ore_south",
+    "south_glow": "lastonthemoon:block/helium3_ore_south_glow",
+    "up": "lastonthemoon:block/helium3_ore_top",
+    "up_glow": "lastonthemoon:block/helium3_ore_top_glow",
+    "west": "lastonthemoon:block/helium3_ore_west",
+    "west_glow": "lastonthemoon:block/helium3_ore_west_glow"
+  }
+}

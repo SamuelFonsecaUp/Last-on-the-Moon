@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.0,
+  "group": "helium3_crystal",
+  "ingredient": {
+    "item": "lastonthemoon:helium3_ore"
+  },
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:helium3_crystal"
+  }
+}

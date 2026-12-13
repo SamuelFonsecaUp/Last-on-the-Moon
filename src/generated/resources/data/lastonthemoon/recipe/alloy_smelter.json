@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:lunar_basalt_bricks"
+    },
+    "C": {
+      "item": "lastonthemoon:scrap_metal"
+    },
+    "F": {
+      "item": "minecraft:blast_furnace"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_ingot"
+    }
+  },
+  "pattern": [
+    "ITI",
+    "BFB",
+    "ICI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:alloy_smelter"
+  }
+}

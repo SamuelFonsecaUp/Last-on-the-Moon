@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "C": {
+      "item": "lastonthemoon:lunar_quartz_crystal"
+    },
+    "G": {
+      "item": "lastonthemoon:lunar_glass"
+    },
+    "H": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "SCS",
+    "AHA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:lunar_panel"
+  }
+}

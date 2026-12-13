@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:titanium_block"
+    },
+    "H": {
+      "item": "lastonthemoon:helium3_crystal"
+    },
+    "I": {
+      "item": "lastonthemoon:lunar_ice"
+    },
+    "O": {
+      "item": "lastonthemoon:oxygen_tank_tier3"
+    },
+    "T": {
+      "item": "lastonthemoon:damaged_thruster"
+    }
+  },
+  "pattern": [
+    "IHI",
+    "BOB",
+    "ITI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:oxygen_tank_tier4"
+  }
+}

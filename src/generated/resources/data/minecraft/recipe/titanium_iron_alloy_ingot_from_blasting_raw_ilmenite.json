@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.8,
+  "group": "titanium_iron_alloy_ingot",
+  "ingredient": {
+    "item": "lastonthemoon:raw_ilmenite"
+  },
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:titanium_iron_alloy_ingot"
+  }
+}
