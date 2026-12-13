@@ -39,9 +39,7 @@ class RegistryBaselineTest {
      * IDs removed upstream that do not have an alias yet (see docs/conhecimento/DIAGNOSTICO.md). When one gets
      * its alias the test asks for the entry to be removed here, so the list never goes stale.
      */
-    private static final Set<String> KNOWN_REMOVED = Set.of(
-            "builtin minecraft:item -> lastonthemoon:icicle" // B-59
-    );
+    private static final Set<String> KNOWN_REMOVED = Set.of();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 
     @Test

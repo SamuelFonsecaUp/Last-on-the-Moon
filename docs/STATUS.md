@@ -30,9 +30,9 @@
 - [x] B-03: mochila do traje sobre o componente vivo do peitoral (`SuitContentsContainer`); GameTests `SuitMenuTests` (reproduzem o exploit no código antigo). Achado novo: B-57 (mochila pela mão secundária).
 - [x] B-04: estufa (e o O₂ que as máquinas mandam para a sala) detecta a sala pelos 6 vizinhos; GameTests `AtmosphereTests` (falham no código antigo).
 - [x] B-05 mínimo: salas limpas no unload do nível e no stop do servidor, desregistradas no `setRemoved` do selador (quebra e chunk descarregado) e reescaneadas ao carregar; o cliente não lê mais o mapa do servidor (usa o `in_pressurized_area` do jogador). GameTest `removedSealerForgetsItsRoom`. A reescrita completa fica para a Fase 3.
+- [x] B-59: alias do item `icicle` → `lunar_ice_shard` (o que o bloco dropa desde o `df5c7ac`); `RemovedIdAliasTest`.
 
 ## Fase 1 — falta
-- [ ] B-59: alias do item `icicle` → `lunar_ice_shard`.
 - [ ] B-58 (novo, P0): sem bancada de trabalho, fornalha e primeira picareta na Lua. Decisão D21: receitas com material lunar + picareta no baú inicial.
 - [ ] B-02: fontes conforme D8 (decidido: padrão do guia) + teste de alcançabilidade no CI que modela bancadas e ferramentas.
 - [ ] Conferir o mundo baseline (depende do mundo da Fase 0).

@@ -17,8 +17,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 /**
- * B-51: three IDs were removed upstream without an alias, so worlds from {@code fbca41a} lost those
- * items and blocks. The aliases must keep resolving to the replacements, both through the registry and
+ * B-51, B-59: IDs removed upstream without an alias made saved worlds lose those items and blocks. The aliases must keep resolving to the replacements, both through the registry and
  * through the codecs that read chunks and inventories.
  */
 class RemovedIdAliasTest {
@@ -26,7 +25,8 @@ class RemovedIdAliasTest {
         return Map.of(
                 "titanium_ingot", ModItems.TITANIUM_IRON_ALLOY_INGOT.get(),
                 "circuit_board_t1", ModItems.CIRCUIT_TIER_1.get(),
-                "ancient_scrap_block", ModBlocks.SCRAP_BLOCK.get().asItem());
+                "ancient_scrap_block", ModBlocks.SCRAP_BLOCK.get().asItem(),
+                "icicle", ModItems.LUNAR_ICE_SHARD.get());
     }
 
     @Test

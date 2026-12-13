@@ -201,6 +201,8 @@ public final class ModItems {
         ITEMS.addAlias(LunaDesolate.id("titanium_ingot"), TITANIUM_IRON_ALLOY_INGOT.getId()); // 3d68366
         ITEMS.addAlias(LunaDesolate.id("circuit_board_t1"), CIRCUIT_TIER_1.getId()); // dc36684
         ITEMS.addAlias(LunaDesolate.id("ancient_scrap_block"), LunaDesolate.id("scrap_block")); // f557971
+        // B-59: the icicle lost its item in df5c7ac; the block now drops ice shards, so old icicle items become those.
+        ITEMS.addAlias(LunaDesolate.id("icicle"), LUNAR_ICE_SHARD.getId());
     }
 
     private ModItems() {
