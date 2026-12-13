@@ -147,7 +147,10 @@ public final class EvaVisorHudOverlay {
 
         graphics.pose().popPose();
 
-        // 5. Bottom-Center Rounded Vitals & Nutrition Dock
+        // 5. Sci-Fi Blue Hotbar Effect + Selected Slot Glow & Vitals Dock
+        if (!player.isSpectator()) {
+            renderBlueHotbarOverlay(graphics, player, w, h, player.tickCount, deltaTracker.getGameTimeDeltaPartialTick(true));
+        }
         if (!player.isCreative() && !player.isSpectator()) {
             renderVitalsAboveHotbar(graphics, font, player, w, h, corruptionLevel);
         }
@@ -160,6 +163,76 @@ public final class EvaVisorHudOverlay {
         int bh = Math.round(h / botScale);
         renderSystemDiagnostics(graphics, font, player, bw, bh, scrambled, pt);
         graphics.pose().popPose();
+    }
+
+    private static void renderBlueHotbarOverlay(GuiGraphics graphics, Player player, int w, int h,
+                                                int tickCount, float partialTick) {
+        int hotbarX = w / 2 - 91;
+        int hotbarY = h - 22;
+        int hotbarW = 182;
+        int hotbarH = 22;
+
+        // Soft outer blue holographic aura around the hotbar
+        graphics.fill(hotbarX - 2, hotbarY - 2, hotbarX + hotbarW + 2, hotbarY + hotbarH + 2, 0x220EA5E9);
+        // Subtle blue glass tint over the hotbar slots (keeps item icons clear)
+        graphics.fill(hotbarX + 1, hotbarY + 1, hotbarX + hotbarW - 1, hotbarY + hotbarH - 1, 0x260284C7);
+        // Blue tech border + corner brackets
+        graphics.renderOutline(hotbarX, hotbarY, hotbarW, hotbarH, 0xCC38BDF8);
+        graphics.fill(hotbarX, hotbarY, hotbarX + 6, hotbarY + 1, 0xFF7DD3FC);
+        graphics.fill(hotbarX + hotbarW - 6, hotbarY, hotbarX + hotbarW, hotbarY + 1, 0xFF7DD3FC);
+        graphics.fill(hotbarX, hotbarY + hotbarH - 1, hotbarX + 6, hotbarY + hotbarH, 0xFF7DD3FC);
+        graphics.fill(hotbarX + hotbarW - 6, hotbarY + hotbarH - 1, hotbarX + hotbarW, hotbarY + hotbarH, 0xFF7DD3FC);
+
+        // Subtle blue dividers between the 9 slots
+        for (int i = 1; i < 9; i++) {
+            int divX = hotbarX + 1 + i * 20;
+            graphics.fill(divX, hotbarY + 2, divX + 1, hotbarY + hotbarH - 2, 0x4438BDF8);
+        }
+
+        // Offhand slot blue frame if offhand has an item
+        if (!player.getOffhandItem().isEmpty()) {
+            int offX = player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT
+                    ? (hotbarX - 29)
+                    : (hotbarX + hotbarW + 7);
+            graphics.fill(offX - 1, hotbarY - 1, offX + 23, hotbarY + 23, 0x220EA5E9);
+            graphics.fill(offX + 1, hotbarY + 1, offX + 21, hotbarY + 21, 0x260284C7);
+            graphics.renderOutline(offX, hotbarY, 22, 22, 0xCC38BDF8);
+        }
+
+        // Selected slot animated cyan-blue glow
+        int selected = Mth.clamp(player.getInventory().selected, 0, 8);
+        int selX = hotbarX - 1 + selected * 20;
+        int selY = hotbarY - 1;
+        int selSize = 24;
+
+        float pulse = 0.55F + 0.45F * Mth.sin((tickCount + partialTick) * 0.14F);
+        int outerAlpha = Math.round(52 + 48 * pulse) << 24;
+        int innerAlpha = Math.round(40 + 45 * pulse) << 24;
+        int borderAlpha = Math.round(215 + 40 * pulse) << 24;
+
+        // Multi-layer outer glow
+        graphics.fill(selX - 2, selY - 2, selX + selSize + 2, selY + selSize + 2, outerAlpha | 0x000EA5E9);
+        graphics.fill(selX - 1, selY - 1, selX + selSize + 1, selY + selSize + 1, (outerAlpha >>> 1) | 0x0038BDF8);
+        // Inner cyan wash
+        graphics.fill(selX + 2, selY + 2, selX + selSize - 2, selY + selSize - 2, innerAlpha | 0x0038BDF8);
+
+        // Crisp double border + bright corner ticks + bottom indicator bar
+        graphics.renderOutline(selX, selY, selSize, selSize, borderAlpha | 0x0038BDF8);
+        graphics.renderOutline(selX + 1, selY + 1, selSize - 2, selSize - 2, 0xAAE0F2FE);
+
+        int cornerCol = 0xFFFFFFFF;
+        // Top-left & top-right
+        graphics.fill(selX, selY, selX + 4, selY + 1, cornerCol);
+        graphics.fill(selX, selY, selX + 1, selY + 4, cornerCol);
+        graphics.fill(selX + selSize - 4, selY, selX + selSize, selY + 1, cornerCol);
+        graphics.fill(selX + selSize - 1, selY, selX + selSize, selY + 4, cornerCol);
+        // Bottom-left & bottom-right
+        graphics.fill(selX, selY + selSize - 1, selX + 4, selY + selSize, cornerCol);
+        graphics.fill(selX, selY + selSize - 4, selX + 1, selY + selSize, cornerCol);
+        graphics.fill(selX + selSize - 4, selY + selSize - 1, selX + selSize, selY + selSize, cornerCol);
+        graphics.fill(selX + selSize - 1, selY + selSize - 4, selX + selSize, selY + selSize, cornerCol);
+        // Active bottom bar
+        graphics.fill(selX + 4, selY + selSize - 2, selX + selSize - 4, selY + selSize - 1, 0xFF7DD3FC);
     }
 
     private static float computeCorruptionLevel(boolean scrambled, float nearestDist) {
