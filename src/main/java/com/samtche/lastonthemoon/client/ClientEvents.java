@@ -131,14 +131,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void addPlayerLayers(EntityRenderersEvent.AddLayers event) {
-        for (PlayerSkin.Model skinType : event.getSkins()) {
-            if (event.getSkin(skinType) instanceof PlayerRenderer playerRenderer) {
-                playerRenderer.addLayer(new EvaHelmetVisorLayer(
-                        playerRenderer,
-                        event.getEntityModels().bakeLayer(EvaHelmetVisorLayer.VISOR_LAYER)
-                ));
-            }
-        }
+        // Golden visor is now rendered directly as part of BasicEvaArmorModel (traje_espacial_eva_brasil_v3).
     }
 
     @SubscribeEvent
@@ -150,10 +143,7 @@ public final class ClientEvents {
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
                                                           EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                 if (model == null) {
-                    model = new BasicEvaArmorModel(
-                            Minecraft.getInstance().getEntityModels().bakeLayer(BasicEvaArmorModel.LAYER_1),
-                            true
-                    );
+                    model = new BasicEvaArmorModel(true);
                 }
                 boolean hasTank = equipmentSlot == EquipmentSlot.CHEST
                         && !BasicEvaChestplateItem.getSlotStack(itemStack, BasicEvaChestplateItem.SLOT_OXYGEN).isEmpty();
@@ -168,10 +158,7 @@ public final class ClientEvents {
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
                                                           EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                 if (model == null) {
-                    model = new BasicEvaArmorModel(
-                            Minecraft.getInstance().getEntityModels().bakeLayer(BasicEvaArmorModel.LAYER_2),
-                            false
-                    );
+                    model = new BasicEvaArmorModel(false);
                 }
                 return model;
             }
