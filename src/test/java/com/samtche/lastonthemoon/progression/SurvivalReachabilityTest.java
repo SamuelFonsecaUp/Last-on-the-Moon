@@ -7,6 +7,7 @@ import com.google.gson.JsonParser;
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.menu.FabricationBlueprints;
 import com.samtche.lastonthemoon.testsupport.ProjectFiles;
+import com.samtche.lastonthemoon.worldgen.CrashedSurveyVesselBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -55,35 +56,20 @@ class SurvivalReachabilityTest {
 
     /**
      * Items known to be unobtainable in survival, without the namespace. Remove entries as their sources are
-     * added. Almost all come from B-58 (no crafting table, furnace or first pickaxe on the Moon); the rest
-     * from B-02 (raw_silicon, the dusts and some blocks have no source).
+     * added. All come from B-02: raw_silicon, the dusts and some blocks have no source, and every power source
+     * for the alloy smelter needs silicon or circuits, except the geothermal siphon, whose vents do not generate.
      */
     private static final Set<String> KNOWN_UNREACHABLE = Stream.of(
-            "alloy_smelter", "bulkhead_ribbed_pillar", "circuit_tier_1", "circuit_tier_2", "circuit_tier_3",
-            "circuit_tier_4", "circuit_tier_5", "corrupted_fossilized_rib", "corrupted_lunar_basalt",
-            "corrupted_lunar_ice", "corrupted_lunar_regolith", "corrupted_regolith", "cosmic_collector",
-            "cosmic_wafer", "cracked_lunar_basalt_bricks", "crimson_rtg_generator", "crystalline_crimson_cluster",
-            "distilled_water_cell", "electrolyzer", "electrostatic_separator", "emergency_locker",
-            "fabrication_bench", "geothermal_siphon", "geothermal_vent", "grav_damper_module",
-            "hazard_stripe_block", "helium3_crystal", "helium3_dust", "helium3_ore", "helium_3_cell",
-            "hull_plating_dark", "hull_plating_white", "hydrogen_cell", "hydrogen_generator", "hydroponic_planter",
-            "industrial_grating", "infested_anorthosite", "lunar_basalt", "lunar_basalt_bricks",
-            "lunar_carbon_ore", "lunar_cobblestone", "lunar_filament", "lunar_ice", "lunar_ilmenite_ore",
-            "lunar_iron_ore", "lunar_light_panel", "lunar_panel", "lunar_quartz_dust", "lunar_quartz_ore",
-            "oxygen_sealer", "oxygen_tank_eternal", "oxygen_tank_tier2", "oxygen_tank_tier3", "oxygen_tank_tier4",
-            "polished_lunar_basalt", "raw_ilmenite", "raw_lunar_carbon", "raw_silicon", "rebreather_module",
-            "refined_carbon_ingot", "reinforced_hull_cladding", "scanner_module", "scrap_block",
-            "seismic_ping_module", "selenite_soil", "silicon_ingot", "slag", "spaceship_airlock_door",
-            "titanium_block", "titanium_iron_alloy_ingot", "visor_lamp_module"
+            "circuit_tier_1", "circuit_tier_2", "circuit_tier_3", "circuit_tier_4", "circuit_tier_5",
+            "corrupted_lunar_regolith", "cosmic_collector", "cosmic_wafer", "crimson_rtg_generator",
+            "electrolyzer", "electrostatic_separator", "geothermal_vent", "grav_damper_module", "helium3_dust",
+            "helium_3_cell", "hydrogen_cell", "hydrogen_generator", "hydroponic_planter", "lunar_panel",
+            "lunar_quartz_dust", "oxygen_sealer", "oxygen_tank_eternal", "oxygen_tank_tier2", "oxygen_tank_tier3",
+            "oxygen_tank_tier4", "raw_silicon", "rebreather_module", "scanner_module", "seismic_ping_module",
+            "selenite_soil", "silicon_ingot", "slag", "spaceship_airlock_door", "visor_lamp_module"
     ).map(path -> MOD + path).collect(Collectors.toUnmodifiableSet());
 
     // ---------------------------------------------------------------- what the start and the world give
-
-    /** Starter chest of the crashed vessel ({@code CrashedSurveyVesselBuilder#populateSupplyChest}). */
-    private static final List<String> STARTER_KIT = List.of(
-            MOD + "basic_eva_helmet", MOD + "basic_eva_chestplate", MOD + "basic_eva_leggings",
-            MOD + "basic_eva_boots", MOD + "oxygen_tank_basic", MOD + "drone_battery",
-            "minecraft:cooked_beef", "minecraft:torch");
 
     /** Vanilla {@code chests/simple_dungeon}: the outpost chest. Opening it needs no tool. */
     private static final List<String> OUTPOST_LOOT = List.of(
@@ -260,7 +246,8 @@ class SurvivalReachabilityTest {
         final Map<String, Integer> tierByBlock = new HashMap<>();
 
         Model() {
-            have.addAll(STARTER_KIT);
+            // Starter chest of the crashed vessel, read from the code that fills it.
+            CrashedSurveyVesselBuilder.starterKit().forEach(stack -> have.add(key(BuiltInRegistries.ITEM.getKey(stack.getItem()))));
             have.addAll(OUTPOST_LOOT);
             PLACED_BY_CODE.values().forEach(worldBlocks::addAll);
             worldBlocks.addAll(worldgenBlocks());

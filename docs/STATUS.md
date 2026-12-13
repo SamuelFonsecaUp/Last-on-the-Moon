@@ -32,9 +32,9 @@
 - [x] B-05 mínimo: salas limpas no unload do nível e no stop do servidor, desregistradas no `setRemoved` do selador (quebra e chunk descarregado) e reescaneadas ao carregar; o cliente não lê mais o mapa do servidor (usa o `in_pressurized_area` do jogador). GameTest `removedSealerForgetsItsRoom`. A reescrita completa fica para a Fase 3.
 - [x] B-59: alias do item `icicle` → `lunar_ice_shard` (o que o bloco dropa desde o `df5c7ac`); `RemovedIdAliasTest`.
 - [x] Teste de alcançabilidade no CI (`SurvivalReachabilityTest`, substitui o script Python): modela bancadas, fornalhas, máquinas com energia e o nível de ferramenta. Revelou o B-58 (71 itens inalcançáveis, listados no teste até as correções).
+- [x] B-58 (D21): bancada com 4 troncos lunares, gravetos de tronco lunar, pedregulho lunar nas tags de pedra vanilla, picareta de pedra no baú inicial (inclusive em nave vinda de NBT antigo). Inalcançáveis: 71 → 34.
 
 ## Fase 1 — falta
-- [ ] B-58 (novo, P0): sem bancada de trabalho, fornalha e primeira picareta na Lua. Decisão D21: receitas com material lunar + picareta no baú inicial.
 - [ ] B-02: fontes conforme D8 (decidido: padrão do guia).
 - [ ] Conferir o mundo baseline (depende do mundo da Fase 0).
 

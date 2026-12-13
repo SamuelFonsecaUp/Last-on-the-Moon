@@ -123,6 +123,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_lunar_regolith", has(ModBlocks.LUNAR_REGOLITH.get()))
                 .save(output, LunaDesolate.MODID + ":lunar_dust_from_regolith");
 
+        // --- Lunar start (B-58, decision D21): the Moon has no vanilla wood, so lunar logs stand in ---
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.CRAFTING_TABLE)
+                .pattern("LL")
+                .pattern("LL")
+                .define('L', ModBlocks.LUNAR_LOG.get())
+                .unlockedBy("has_lunar_log", has(ModBlocks.LUNAR_LOG.get()))
+                .save(output, LunaDesolate.MODID + ":crafting_table_from_lunar_logs");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.STICK, 4)
+                .requires(ModBlocks.LUNAR_LOG.get())
+                .unlockedBy("has_lunar_log", has(ModBlocks.LUNAR_LOG.get()))
+                .save(output, LunaDesolate.MODID + ":stick_from_lunar_log");
+
         // --- Building & Industrial Blocks ---
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.POLISHED_LUNAR_BASALT.get(), 4)
                 .pattern("BB")

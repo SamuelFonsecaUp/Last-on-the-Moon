@@ -15,6 +15,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -39,6 +40,7 @@ import net.neoforged.fml.loading.FMLPaths;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 /**
  * Procedural 38x19x11 builder for the unique S.V. Brasílis Crashed Survey Vessel at world spawn:
@@ -112,7 +114,15 @@ public final class CrashedSurveyVesselBuilder {
             Vec3i size = template.getSize();
             BlockPos placePos = origin.offset(-size.getX() / 2, -1, -size.getZ() / 2);
             StructurePlaceSettings settings = new StructurePlaceSettings().setIgnoreEntities(false);
-            return template.placeInWorld(level, placePos, placePos, settings, rand, 2);
+            boolean placed = template.placeInWorld(level, placePos, placePos, settings, rand, 2);
+            if (placed) {
+                for (StructureTemplate.StructureBlockInfo info : template.filterBlocks(placePos, settings, Blocks.CHEST)) {
+                    if (level.getBlockEntity(info.pos()) instanceof ChestBlockEntity chest) {
+                        addMissingStarterTools(chest);
+                    }
+                }
+            }
+            return placed;
         } catch (Exception e) {
             return false;
         }
@@ -407,27 +417,56 @@ public final class CrashedSurveyVesselBuilder {
         set(level, dishBase.above(3), Blocks.LIGHTNING_ROD.defaultBlockState());
     }
 
+    /**
+     * What the supply chest of the vessel holds, in slot order. The stone pickaxe was added for B-58
+     * (decision D21): the Moon has no vanilla wood or stone, and basalt and ores need a pickaxe.
+     */
+    public static List<ItemStack> starterKit() {
+        ItemStack tank = new ItemStack(ModItems.OXYGEN_TANK_BASIC.get());
+        if (tank.getItem() instanceof OxygenTankItem tankItem) {
+            tankItem.setOxygen(tank, tankItem.getMaxOxygen());
+        }
+        ItemStack battery = new ItemStack(ModItems.DRONE_BATTERY.get());
+        if (battery.getItem() instanceof DroneBatteryItem batItem) {
+            batItem.setEnergy(battery, batItem.getMaxEnergy());
+        }
+        return List.of(
+                new ItemStack(ModItems.BASIC_EVA_HELMET.get()),
+                new ItemStack(ModItems.BASIC_EVA_CHESTPLATE.get()),
+                new ItemStack(ModItems.BASIC_EVA_LEGGINGS.get()),
+                new ItemStack(ModItems.BASIC_EVA_BOOTS.get()),
+                tank,
+                battery,
+                new ItemStack(Items.COOKED_BEEF, 12),
+                new ItemStack(Items.TORCH, 16),
+                new ItemStack(Items.STONE_PICKAXE));
+    }
+
     private static void populateSupplyChest(ServerLevel level, BlockPos pos) {
         set(level, pos, Blocks.CHEST.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH));
         if (level.getBlockEntity(pos) instanceof ChestBlockEntity chest) {
-            chest.setItem(0, new ItemStack(ModItems.BASIC_EVA_HELMET.get()));
-            chest.setItem(1, new ItemStack(ModItems.BASIC_EVA_CHESTPLATE.get()));
-            chest.setItem(2, new ItemStack(ModItems.BASIC_EVA_LEGGINGS.get()));
-            chest.setItem(3, new ItemStack(ModItems.BASIC_EVA_BOOTS.get()));
-
-            ItemStack tank = new ItemStack(ModItems.OXYGEN_TANK_BASIC.get());
-            if (tank.getItem() instanceof OxygenTankItem tankItem) {
-                tankItem.setOxygen(tank, tankItem.getMaxOxygen());
+            List<ItemStack> kit = starterKit();
+            for (int slot = 0; slot < kit.size(); slot++) {
+                chest.setItem(slot, kit.get(slot));
             }
-            chest.setItem(4, tank);
+        }
+    }
 
-            ItemStack battery = new ItemStack(ModItems.DRONE_BATTERY.get());
-            if (battery.getItem() instanceof DroneBatteryItem batItem) {
-                batItem.setEnergy(battery, batItem.getMaxEnergy());
+    /**
+     * Vessels placed from a template exported by an older version carry an older supply chest: give it the
+     * starter pickaxe if it has none (B-58).
+     */
+    private static void addMissingStarterTools(ChestBlockEntity chest) {
+        for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+            if (chest.getItem(slot).is(ItemTags.PICKAXES)) {
+                return;
             }
-            chest.setItem(5, battery);
-            chest.setItem(6, new ItemStack(Items.COOKED_BEEF, 12));
-            chest.setItem(7, new ItemStack(Items.TORCH, 16));
+        }
+        for (int slot = 0; slot < chest.getContainerSize(); slot++) {
+            if (chest.getItem(slot).isEmpty()) {
+                chest.setItem(slot, new ItemStack(Items.STONE_PICKAXE));
+                return;
+            }
         }
     }
 

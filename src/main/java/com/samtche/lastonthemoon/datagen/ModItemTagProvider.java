@@ -1,6 +1,7 @@
 package com.samtche.lastonthemoon.datagen;
 
 import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.registry.ModBlocks;
 import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -44,5 +45,10 @@ public class ModItemTagProvider extends ItemTagsProvider {
                 .add(ModItems.GRAV_DAMPER_MODULE.get())
                 .add(ModItems.SEISMIC_PING_MODULE.get())
                 .add(ModItems.SCANNER_MODULE.get());
+
+        // B-58 (decision D21): with no vanilla stone on the Moon, lunar cobblestone makes the vanilla
+        // furnace and stone tools.
+        tag(ItemTags.STONE_CRAFTING_MATERIALS).add(ModBlocks.LUNAR_COBBLESTONE.get().asItem());
+        tag(ItemTags.STONE_TOOL_MATERIALS).add(ModBlocks.LUNAR_COBBLESTONE.get().asItem());
     }
 }
