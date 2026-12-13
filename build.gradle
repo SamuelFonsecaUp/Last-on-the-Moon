@@ -128,6 +128,11 @@ neoForge {
     }
 }
 
+// Companion mods (Sodium, Iris, JEI, Jade, Distant Horizons...) are loaded in the dev runs only.
+// They never go into the jar. Disable them to isolate bugs or speed up CI:
+//   ./gradlew runClient -Pcompanion_mods=false
+def companionModsEnabled = providers.gradleProperty('companion_mods').getOrElse('true').toBoolean()
+
 // Sets up a dependency configuration called 'localRuntime'.
 // This configuration should be used instead of 'runtimeOnly' to declare
 // a dependency that will be present for runtime testing but that is
@@ -140,26 +145,30 @@ dependencies {
     // Animation engine for mobs, 3D EVA armor, and machines
     implementation "software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.6"
 
-    // Companion mods for local client testing & modpack base
-    localRuntime "maven.modrinth:sound-physics-remastered:neoforge-1.21.1-1.5.5"
-    localRuntime "maven.modrinth:pipez:neoforge-1.21.1-1.2.31"
-    localRuntime "maven.modrinth:mezzconfig:20M07wi0"
-    localRuntime "maven.modrinth:jei:Eynzc0hl"
-    localRuntime "maven.modrinth:sodium:mc1.21.1-0.6.13-neoforge"
-    localRuntime "maven.modrinth:iris:1.8.12+1.21.1-neoforge"
-
-    // Category 1: Info & Progression (Jade + Patchouli)
+    // Optional integration compiled against its API (not bundled, not required at runtime)
     compileOnly "maven.modrinth:jade:15.11.0+neoforge"
-    localRuntime "maven.modrinth:jade:15.11.0+neoforge"
-    localRuntime "maven.modrinth:patchouli:1.21.1-93-neoforge"
 
-    // Category 2: Base Building
-    localRuntime "maven.modrinth:effortless-building:YxnBXtLv"
+    if (companionModsEnabled) {
+        // Companion mods for local client testing & modpack base
+        localRuntime "maven.modrinth:sound-physics-remastered:neoforge-1.21.1-1.5.5"
+        localRuntime "maven.modrinth:pipez:neoforge-1.21.1-1.2.31"
+        localRuntime "maven.modrinth:mezzconfig:20M07wi0"
+        localRuntime "maven.modrinth:jei:Eynzc0hl"
+        localRuntime "maven.modrinth:sodium:mc1.21.1-0.6.13-neoforge"
+        localRuntime "maven.modrinth:iris:1.8.12+1.21.1-neoforge"
 
-    // Category 3: Space Immersion & Visuals (Distant Horizons + First-Person Model + Not Enough Animations)
-    localRuntime "maven.modrinth:distanthorizons:3.4.1-1.21.1"
-    localRuntime "maven.modrinth:not-enough-animations:wu7rqD9A"
-    localRuntime "maven.modrinth:first-person-model:UnFqHSAN"
+        // Category 1: Info & Progression (Jade + Patchouli)
+        localRuntime "maven.modrinth:jade:15.11.0+neoforge"
+        localRuntime "maven.modrinth:patchouli:1.21.1-93-neoforge"
+
+        // Category 2: Base Building
+        localRuntime "maven.modrinth:effortless-building:YxnBXtLv"
+
+        // Category 3: Space Immersion & Visuals (Distant Horizons + First-Person Model + Not Enough Animations)
+        localRuntime "maven.modrinth:distanthorizons:3.4.1-1.21.1"
+        localRuntime "maven.modrinth:not-enough-animations:wu7rqD9A"
+        localRuntime "maven.modrinth:first-person-model:UnFqHSAN"
+    }
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
