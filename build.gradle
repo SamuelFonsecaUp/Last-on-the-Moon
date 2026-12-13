@@ -26,6 +26,18 @@ sourceSets.main.resources {
     exclude("src/generated/**/.cache") // datagen cache files
 }
 
+// GameTests live in their own source set: part of the mod in dev runs, never in the jar.
+sourceSets {
+    gametest {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    gametestImplementation.extendsFrom implementation
+    gametestCompileOnly.extendsFrom compileOnly
+}
+
 repositories {
     maven {
         name = "GeckoLib"
@@ -90,6 +102,7 @@ neoForge {
         // The gametest system is also enabled by default for other run configs under the /test command.
         gameTestServer {
             type = "gameTestServer"
+            sourceSet = sourceSets.gametest
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
@@ -124,8 +137,12 @@ neoForge {
         // multi mod projects should define one per mod
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
+
+    // Minecraft/NeoForge on the GameTest source set's classpath
+    addModdingDependenciesTo(sourceSets.gametest)
 
     // JUnit tests run inside a minimal game environment (registries loaded), see src/test.
     unitTest {

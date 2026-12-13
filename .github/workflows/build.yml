@@ -30,6 +30,9 @@ jobs:
       - name: Build and run tests
         run: ./gradlew build -Pcompanion_mods=false
 
+      - name: Run GameTests (dedicated server)
+        run: ./gradlew runGameTestServer -Pcompanion_mods=false
+
       - name: Run data generators
         run: ./gradlew runData -Pcompanion_mods=false
 
@@ -47,7 +50,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-reports
-          path: build/reports/tests/
+          path: |
+            build/reports/tests/
+            run/logs/
           if-no-files-found: ignore
 
       - name: Upload mod jar
