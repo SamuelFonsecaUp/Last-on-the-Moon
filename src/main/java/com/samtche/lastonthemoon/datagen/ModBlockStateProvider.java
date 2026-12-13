@@ -185,18 +185,36 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.GEOTHERMAL_SIPHON.get(), geothermalSiphonModel);
 
         registerCubeAllBlock(ModBlocks.LUNAR_LIGHT_PANEL);
-        simpleBlockWithItem(
-                ModBlocks.FABRICATION_BENCH.get(),
-                models().cube(
-                        "fabrication_bench",
-                        modLoc("block/fabrication_bench_bottom"),
-                        modLoc("block/fabrication_bench_top"),
-                        modLoc("block/fabrication_bench_front"),
-                        modLoc("block/fabrication_bench_back"),
-                        modLoc("block/fabrication_bench_right"),
-                        modLoc("block/fabrication_bench_left")
-                ).texture("particle", modLoc("block/fabrication_bench_front"))
-        );
+        ModelFile fabricationBenchModel = models().getBuilder("block/fabrication_bench")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .renderType("cutout")
+                .texture("particle", modLoc("block/fabrication_bench_front"))
+                .texture("up", modLoc("block/fabrication_bench_top"))
+                .texture("down", modLoc("block/fabrication_bench_bottom"))
+                .texture("north", modLoc("block/fabrication_bench_front"))
+                .texture("south", modLoc("block/fabrication_bench_back"))
+                .texture("west", modLoc("block/fabrication_bench_left"))
+                .texture("east", modLoc("block/fabrication_bench_right"))
+                .texture("up_glow", modLoc("block/fabrication_bench_top_glow"))
+                .texture("north_glow", modLoc("block/fabrication_bench_front_glow"))
+                .element()
+                .from(0, 0, 0).to(16, 16, 16)
+                .face(Direction.DOWN).texture("#down").cullface(Direction.DOWN).end()
+                .face(Direction.UP).texture("#up").cullface(Direction.UP).end()
+                .face(Direction.NORTH).texture("#north").cullface(Direction.NORTH).end()
+                .face(Direction.SOUTH).texture("#south").cullface(Direction.SOUTH).end()
+                .face(Direction.WEST).texture("#west").cullface(Direction.WEST).end()
+                .face(Direction.EAST).texture("#east").cullface(Direction.EAST).end()
+                .end()
+                .element()
+                .from(0, 0, 0).to(16, 16, 16)
+                .shade(false)
+                .emissivity(15, 15)
+                .face(Direction.UP).texture("#up_glow").cullface(Direction.UP).end()
+                .face(Direction.NORTH).texture("#north_glow").cullface(Direction.NORTH).end()
+                .end();
+        horizontalBlock(ModBlocks.FABRICATION_BENCH.get(), fabricationBenchModel);
+        simpleBlockItem(ModBlocks.FABRICATION_BENCH.get(), fabricationBenchModel);
 
         registerConnectedBlock(ModBlocks.LUNAR_GLASS, "cutout", "cutout");
 

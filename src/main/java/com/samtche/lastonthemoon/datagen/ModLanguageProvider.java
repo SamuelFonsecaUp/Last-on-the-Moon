@@ -67,7 +67,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.INDUSTRIAL_GRATING, "Grade Metálica Industrial");
             addBlock(ModBlocks.BULKHEAD_RIBBED_PILLAR, "Pilar Estrutural de Antepara");
             addBlock(ModBlocks.LUNAR_LIGHT_PANEL, "Painel de Luz LED Lunar");
-            addBlock(ModBlocks.FABRICATION_BENCH, "Bancada de Fabricação (Blueprints)");
+            addBlock(ModBlocks.FABRICATION_BENCH, "Estação de Fabricação");
             addBlock(ModBlocks.LUNAR_PANEL, "Painel Lunar");
             addBlock(ModBlocks.GEOTHERMAL_SIPHON, "Sifão Geotérmico Lunar");
             addBlock(ModBlocks.SPACESHIP_AIRLOCK_DOOR, "Porta Automática da Nave");
@@ -215,7 +215,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.GEOTHERMAL_SIPHON, "Lunar Geothermal Siphon");
             addBlock(ModBlocks.SPACESHIP_AIRLOCK_DOOR, "Spaceship Airlock Door");
             addBlock(ModBlocks.EMERGENCY_LOCKER, "Emergency Locker");
-            addBlock(ModBlocks.FABRICATION_BENCH, "Blueprint Fabrication Bench");
+            addBlock(ModBlocks.FABRICATION_BENCH, "Fabrication Station");
             addBlock(ModBlocks.LUNAR_GLASS, "Reinforced Lunar Glass");
             addBlock(ModBlocks.LUNAR_LOG, "Lunar Log");
             addBlock(ModBlocks.LUNAR_LEAVES, "Lunar Leaves");

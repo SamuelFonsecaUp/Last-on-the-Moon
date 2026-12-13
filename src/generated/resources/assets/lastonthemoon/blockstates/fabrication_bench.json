@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=east": {
+      "model": "lastonthemoon:block/fabrication_bench",
+      "y": 90
+    },
+    "facing=north": {
       "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south": {
+      "model": "lastonthemoon:block/fabrication_bench",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lastonthemoon:block/fabrication_bench",
+      "y": 270
     }
   }
 }

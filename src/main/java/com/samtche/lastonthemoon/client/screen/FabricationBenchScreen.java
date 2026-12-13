@@ -83,7 +83,7 @@ public class FabricationBenchScreen extends AbstractContainerScreen<FabricationB
         g.renderOutline(x, y, GUI_W, GUI_H, 0xFF38BDF8);
         // Header strip
         g.fill(x + 1, y + 1, x + GUI_W - 1, y + 18, 0xFF0C2238);
-        g.drawString(this.font, "BANCADA DE BLUEPRINTS // EVA FAB", x + 10, y + 6, 0xFF38BDF8, false);
+        g.drawString(this.font, "ESTAÇÃO DE FABRICAÇÃO // EVA FAB", x + 10, y + 6, 0xFF38BDF8, false);
 
         // Left blueprint list panel
         int listX = x + 10;
