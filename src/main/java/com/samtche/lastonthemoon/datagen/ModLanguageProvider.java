@@ -104,7 +104,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER, "Cluster de Cristal Carmesim");
             addBlock(ModBlocks.CORRUPTED_HIVE_PILLAR, "Pilar de Colmeia Corrompida");
             addBlock(ModBlocks.SPORE_GEYSER, "Gêiser de Esporos");
-            addBlock(ModBlocks.CORRUPTED_FOSSILIZED_RIB, "Costela Fossilizada Corrompida");
             addItem(ModItems.OXYGEN_TANK_BASIC, "Tanque de Oxigênio Básico");
             addItem(ModItems.OXYGEN_TANK_TIER2, "Tanque de Oxigênio Reforçado (Tier 2)");
             addItem(ModItems.OXYGEN_TANK_TIER3, "Tanque de Oxigênio Pressurizado (Tier 3)");
@@ -253,7 +252,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER, "Crystalline Crimson Cluster");
             addBlock(ModBlocks.CORRUPTED_HIVE_PILLAR, "Corrupted Hive Pillar");
             addBlock(ModBlocks.SPORE_GEYSER, "Spore Geyser");
-            addBlock(ModBlocks.CORRUPTED_FOSSILIZED_RIB, "Corrupted Fossilized Rib");
             addItem(ModItems.OXYGEN_TANK_BASIC, "Basic Oxygen Tank");
             addItem(ModItems.OXYGEN_TANK_TIER2, "Reinforced Oxygen Tank (Tier 2)");
             addItem(ModItems.OXYGEN_TANK_TIER3, "Pressurized Oxygen Tank (Tier 3)");

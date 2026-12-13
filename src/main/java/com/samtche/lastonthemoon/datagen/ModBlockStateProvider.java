@@ -341,8 +341,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerSporeTendril3D();
         registerCrimsonSporePod3D();
         registerPulsingSporeCap3D();
-        registerCrossPlant(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES);
-        registerCrossPlant(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER);
+        ModelFile spikesModel = models().getExistingFile(modLoc("block/crimson_crystalline_spikes"));
+        simpleBlockWithItem(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES.get(), spikesModel);
+        simpleBlock(
+                ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get(),
+                models().cross("crystalline_crimson_cluster", modLoc("block/crystalline_crimson_cluster")).renderType("cutout")
+        );
         ModelFile pillarModel = models().getBuilder("block/corrupted_hive_pillar")
                 .parent(models().getExistingFile(mcLoc("block/block")))
                 .texture("side", modLoc("block/corrupted_hive_pillar"))
@@ -354,8 +358,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .end();
         axisBlock((RotatedPillarBlock) ModBlocks.CORRUPTED_HIVE_PILLAR.get(), pillarModel, pillarModel);
         simpleBlockItem(ModBlocks.CORRUPTED_HIVE_PILLAR.get(), pillarModel);
-        logBlock((RotatedPillarBlock) ModBlocks.CORRUPTED_FOSSILIZED_RIB.get());
-        simpleBlockItem(ModBlocks.CORRUPTED_FOSSILIZED_RIB.get(), models().getExistingFile(modLoc("block/corrupted_fossilized_rib")));
         registerMultifaceVein(ModBlocks.CRIMSON_VEIN_MESH);
     }
 
