@@ -62,6 +62,7 @@ public class LunarTreeFeature extends Feature<NoneFeatureConfiguration> {
         BlockState moss = ModBlocks.LUNAR_MOSS.get().defaultBlockState();
         BlockState fern = ModBlocks.OXYGEN_FERN.get().defaultBlockState();
         BlockState lanternMushroom = ModBlocks.SPORE_LANTERN_MUSHROOM.get().defaultBlockState();
+        BlockState berryBush = ModBlocks.THERMAL_BERRY_BUSH.get().defaultBlockState();
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
                 if (dx * dx + dz * dz <= 10 && random.nextFloat() < 0.78F) {
@@ -70,10 +71,12 @@ public class LunarTreeFeature extends Feature<NoneFeatureConfiguration> {
                         level.setBlock(ground, moss, 2);
                         if (dx != 0 || dz != 0) {
                             float plantRoll = random.nextFloat();
-                            if (plantRoll < 0.22F) {
+                            if (plantRoll < 0.20F) {
                                 level.setBlock(ground.above(), fern, 2);
-                            } else if (plantRoll < 0.34F) {
+                            } else if (plantRoll < 0.30F) {
                                 level.setBlock(ground.above(), lanternMushroom, 2);
+                            } else if (plantRoll < 0.40F) {
+                                level.setBlock(ground.above(), berryBush, 2);
                             }
                         }
                     }

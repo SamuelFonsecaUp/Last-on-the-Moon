@@ -413,6 +413,17 @@ public final class ModBlocks {
                     .lightLevel(state -> 11)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
     );
+    public static final DeferredBlock<Block> THERMAL_BERRY_BUSH = registerBlock(
+            "thermal_berry_bush",
+            () -> new com.samtche.lastonthemoon.block.ThermalBerryBushBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollission()
+                    .noOcclusion()
+                    .instabreak()
+                    .sound(SoundType.SWEET_BERRY_BUSH)
+                    .lightLevel(state -> 10)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    );
     public static final DeferredBlock<Block> SELENITE_SOIL = registerBlock(
             "selenite_soil",
             () -> new Block(BlockBehaviour.Properties.of()

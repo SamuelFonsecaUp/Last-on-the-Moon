@@ -1,0 +1,201 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastonthemoon:block/thermal_berry_bush",
+    "tex": "lastonthemoon:block/thermal_berry_bush",
+    "glow": "lastonthemoon:block/thermal_berry_bush_glow"
+  },
+  "elements": [
+    {
+      "name": "base_stem",
+      "from": [6, 0, 6],
+      "to": [10, 5, 10],
+      "faces": {
+        "north": {"uv": [0, 8, 8, 16], "texture": "#tex"},
+        "east":  {"uv": [0, 8, 8, 16], "texture": "#tex"},
+        "south": {"uv": [0, 8, 8, 16], "texture": "#tex"},
+        "west":  {"uv": [0, 8, 8, 16], "texture": "#tex"},
+        "down":  {"uv": [0, 8, 8, 16], "texture": "#tex", "cullface": "down"}
+      }
+    },
+    {
+      "name": "foliage_core_main",
+      "from": [3, 3, 3],
+      "to": [13, 12, 13],
+      "faces": {
+        "north": {"uv": [0, 0, 8, 8], "texture": "#tex"},
+        "east":  {"uv": [0, 0, 8, 8], "texture": "#tex"},
+        "south": {"uv": [0, 0, 8, 8], "texture": "#tex"},
+        "west":  {"uv": [0, 0, 8, 8], "texture": "#tex"},
+        "up":    {"uv": [0, 0, 8, 8], "texture": "#tex"},
+        "down":  {"uv": [0, 0, 8, 8], "texture": "#tex"}
+      }
+    },
+    {
+      "name": "foliage_core_top",
+      "from": [4, 12, 4],
+      "to": [12, 14, 12],
+      "faces": {
+        "north": {"uv": [1, 1, 7, 4], "texture": "#tex"},
+        "east":  {"uv": [1, 1, 7, 4], "texture": "#tex"},
+        "south": {"uv": [1, 1, 7, 4], "texture": "#tex"},
+        "west":  {"uv": [1, 1, 7, 4], "texture": "#tex"},
+        "up":    {"uv": [1, 1, 7, 7], "texture": "#tex"}
+      }
+    },
+    {
+      "name": "foliage_core_x",
+      "from": [2, 5, 4],
+      "to": [14, 11, 12],
+      "faces": {
+        "north": {"uv": [0, 1, 8, 7], "texture": "#tex"},
+        "east":  {"uv": [1, 1, 7, 7], "texture": "#tex"},
+        "south": {"uv": [0, 1, 8, 7], "texture": "#tex"},
+        "west":  {"uv": [1, 1, 7, 7], "texture": "#tex"},
+        "up":    {"uv": [0, 1, 8, 7], "texture": "#tex"},
+        "down":  {"uv": [0, 1, 8, 7], "texture": "#tex"}
+      }
+    },
+    {
+      "name": "foliage_core_z",
+      "from": [4, 5, 2],
+      "to": [12, 11, 14],
+      "faces": {
+        "north": {"uv": [1, 1, 7, 7], "texture": "#tex"},
+        "east":  {"uv": [0, 1, 8, 7], "texture": "#tex"},
+        "south": {"uv": [1, 1, 7, 7], "texture": "#tex"},
+        "west":  {"uv": [0, 1, 8, 7], "texture": "#tex"},
+        "up":    {"uv": [1, 0, 7, 8], "texture": "#tex"},
+        "down":  {"uv": [1, 0, 7, 8], "texture": "#tex"}
+      }
+    },
+    {
+      "name": "serrated_frond_1",
+      "from": [0.5, 1, 8],
+      "to": [15.5, 13, 8],
+      "shade": false,
+      "rotation": {"origin": [8, 4, 8], "axis": "y", "angle": 45},
+      "faces": {
+        "north": {"uv": [8, 0, 16, 8], "texture": "#tex"},
+        "south": {"uv": [8, 0, 16, 8], "texture": "#tex"}
+      }
+    },
+    {
+      "name": "serrated_frond_2",
+      "from": [0.5, 1, 8],
+      "to": [15.5, 13, 8],
+      "shade": false,
+      "rotation": {"origin": [8, 4, 8], "axis": "y", "angle": -45},
+      "faces": {
+        "north": {"uv": [8, 0, 16, 8], "texture": "#tex"},
+        "south": {"uv": [8, 0, 16, 8], "texture": "#tex"}
+      }
+    },
+    {
+      "name": "berry_n1",
+      "from": [4, 8, 1.5],
+      "to": [6.5, 10.5, 3.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    },
+    {
+      "name": "berry_n2",
+      "from": [9.5, 4.5, 2],
+      "to": [12, 7, 4],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    },
+    {
+      "name": "berry_s1",
+      "from": [9, 8.5, 12.5],
+      "to": [11.5, 11, 14.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    },
+    {
+      "name": "berry_s2",
+      "from": [4.5, 5, 12],
+      "to": [7, 7.5, 14],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    },
+    {
+      "name": "berry_e1",
+      "from": [12.5, 7, 5],
+      "to": [14.5, 9.5, 7.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    },
+    {
+      "name": "berry_w1",
+      "from": [1.5, 6.5, 8.5],
+      "to": [3.5, 9, 11],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    },
+    {
+      "name": "berry_top",
+      "from": [6.5, 12.5, 6.5],
+      "to": [9.5, 15, 9.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 15, "sky_light": 15},
+      "faces": {
+        "north": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "east":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "south": {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "west":  {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "up":    {"uv": [8, 8, 16, 16], "texture": "#glow"},
+        "down":  {"uv": [8, 8, 16, 16], "texture": "#glow"}
+      }
+    }
+  ]
+}
