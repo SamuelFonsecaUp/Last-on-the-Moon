@@ -10,7 +10,7 @@ Calcula quais itens/blocos do mod podem ser obtidos num mundo com o preset lunar
   - fechamento por receitas (crafting, fornalha, alto-forno, cortador, alloy_smelting).
 
 Premissas (revisar quando o design mudar): não há terra, água, lava, mobs vanilla nem Nether
-acessível na Lua. As listas NATURAL_BLOCKS, MACHINES e BLUEPRINTS refletem o commit d45fdaf e
+acessível na Lua. As listas NATURAL_BLOCKS, MACHINES e BLUEPRINTS refletem o commit 82d5cb9 e
 PRECISAM ser atualizadas quando o código mudar (ou o script deve ser substituído por um teste
 automatizado que leia os registros reais).
 """
@@ -34,7 +34,8 @@ NATURAL_BLOCKS = (
     "corrupted_fossilized_rib lunar_log lunar_leaves lunar_moss oxygen_fern polished_lunar_basalt "
     "lunar_basalt_bricks cracked_lunar_basalt_bricks reinforced_hull_cladding titanium_block "
     "lunar_glass hull_plating_white hull_plating_dark hazard_stripe_block industrial_grating "
-    "bulkhead_ribbed_pillar lunar_light_panel fabrication_bench scrap_block"
+    "bulkhead_ribbed_pillar lunar_light_panel fabrication_bench scrap_block "
+    "spore_lantern_mushroom glowing_selenite_vines thermal_berry_bush"
 ).split()
 NATURAL_MOBS = ["lunar_crawler", "resonance_cyst", "corrupted_drill_drone", "anorthosite_tortoise",
                 "selene_moth", "selenite_weaver", "spore_lure"]
@@ -137,7 +138,9 @@ def main():
 
     src = open(os.path.join(JAVA, "registry", "ModItems.java"), encoding="utf-8").read() + \
         open(os.path.join(JAVA, "registry", "ModBlocks.java"), encoding="utf-8").read()
-    all_ids = [M + i for i in re.findall(r'register(?:Block|SimpleItem)?\(\s*"([a-z0-9_]+)"', src)]
+    # Só o que existe como item: registerBlock (bloco + item) e ITEMS.register*. Blocos registrados
+    # direto em BLOCKS (ex.: glowing_selenite_vines_plant) não têm item e ficam de fora.
+    all_ids = [M + i for i in re.findall(r'(?:registerBlock|ITEMS\.register(?:SimpleItem)?)\(\s*"([a-z0-9_]+)"', src)]
     unreachable = [i for i in all_ids if i not in have and not i.endswith("spawn_egg")]
 
     print(f"Itens inalcançáveis em sobrevivência (sem contar spawn eggs): {len(unreachable)}")

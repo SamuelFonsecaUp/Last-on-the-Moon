@@ -79,7 +79,7 @@ com.samtche.lastonthemoon
 ## 4. Referência classe por classe
 
 ### 4.1 registry/
-- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 56 blocos (`ancient_scrap_block` removido no `f557971`). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
+- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 60 blocos (`ancient_scrap_block` removido no `f557971`; 4 plantas da floresta adicionadas em `b4dc45c`/`1821c7e`/`82d5cb9`; `glowing_selenite_vines_plant` registrado direto em `BLOCKS`, sem item). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
 - **ModItems** — `DeferredRegister.Items`; constantes de capacidade de tanque (6.000/12.000/24.000/48.000). 50 itens (`titanium_ingot` e `circuit_board_t1` removidos; `circuit_tier_1..5` adicionados como `CircuitItem`, com FQCN inline). Tanque eterno usa capacidade do T4 e `infinite=true`. Bateria `drone_battery` 10.000 FE. EVA T1 com material `basic_eva` e durabilidade `Type.getDurability(16)`. 5 módulos (`SuitModuleItem` com chave de tooltip; raridade UNCOMMON, scanner RARE). 7 spawn eggs (`DeferredSpawnEggItem`).
 - **ModEntities** — 8 tipos (tamanhos e categorias em `SISTEMAS_E_NUMEROS.md` §4).
 - **ModBlockEntities** — 12 tipos; usa nomes de classe totalmente qualificados em metade deles (inconsistente).
@@ -105,6 +105,7 @@ com.samtche.lastonthemoon
 - **ConnectedBlock** / **LunarGlassBlock** / **HullPlatingBlock** — 6 booleanas (`NORTH..DOWN`) = "vizinho é o mesmo bloco". Para vidro/gelo/titânio o blockstate multipart desenha moldura nas faces não conectadas. Para as chapas de casco as booleanas não são usadas pelo modelo (o CTM é feito pelo `HullPlatingBakedModel`), mas multiplicam os estados (64 por bloco).
 - **CorruptedRegolithBlock** — random tick: vira `lunar_regolith` se coberto por bloco opaco; com 1/3 de chance tenta 4 alvos em 3×5×3 e converte `lunar_regolith` exposto. Espalhamento sem limite global.
 - **CrimsonPlantBlock** (`BushBlock`) — flora corrompida; `mayPlaceOn` lista fixa de solos; partículas; contato com espinhos (`contactDamage`) dá 1 de dano tipo cacto exceto com botas EVA. Bug: adiciona partícula no lado servidor (`CrimsonPlantBlock.java:96`, sem efeito).
+- **SporeLanternMushroomBlock**, **ThermalBerryBushBlock** (`BushBlock` decorativos com partículas), **GlowingSeleniteVinesBlock**/**GlowingSeleniteVinesPlantBlock** (`GrowingPlantHeadBlock`/`BodyBlock`, crescem para baixo) — desde `b4dc45c`…`82d5cb9`; colocados pelo `LunarTreeFeature`.
 - **CrimsonVeinMeshBlock** (`MultifaceBlock`), **CorruptedAnorthositeBlock**, **SporeGeyserBlock**, **Helium3OreBlock**, **ScrapBlock**, **GeothermalVentBlock** (pisar reduz hipotermia em 10), **LunarRegolithBlock** (partículas de poeira ao correr/cair), **BioluminescentLunarMossBlock** (osso de farinha espalha musgo em 5×5 sobre basalto/regolito), **OxygenFernBlock** (`BushBlock`, bolhas; aceita musgo, solo de selenita, regolito, basalto, `#dirt`).
 
 ### 4.3 block/entity/
@@ -190,8 +191,8 @@ com.samtche.lastonthemoon
 - `data/lastonthemoon/recipe/alloy_smelting_silicon.json`.
 
 ### 5.2 Gerados (`src/generated/resources`, saída do `runData`; não editar à mão)
-- No `d45fdaf`: 56 blockstates, 103 modelos de bloco, 106 modelos de item, lang `en_us`/`pt_br` (143 chaves cada, conjuntos idênticos).
-- 56 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
+- No `82d5cb9`: 60 blockstates, 107 modelos de bloco (+2 escritos à mão), 109 modelos de item, lang `en_us`/`pt_br` (147 chaves cada, conjuntos idênticos).
+- 60 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
 - 72 receitas (50 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
 - Worldgen: 4 biomas, 11 configured + 11 placed features, noise settings, estrutura + structure set, world preset, dimension type.
 - Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`. Tag `lastonthemoon:equipment_modules`.

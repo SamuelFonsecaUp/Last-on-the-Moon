@@ -27,6 +27,8 @@
       "fabrication_bench",
       "geothermal_siphon",
       "geothermal_vent",
+      "glowing_selenite_vines",
+      "glowing_selenite_vines_plant",
       "hazard_stripe_block",
       "helium3_ore",
       "hull_plating_dark",
@@ -59,7 +61,9 @@
       "selenite_soil",
       "spaceship_airlock_door",
       "spore_geyser",
+      "spore_lantern_mushroom",
       "spore_tendril",
+      "thermal_berry_bush",
       "titanium_block"
     ],
     "minecraft:block_entity_type": [
@@ -132,6 +136,7 @@
       "fabrication_bench",
       "geothermal_siphon",
       "geothermal_vent",
+      "glowing_selenite_vines",
       "grav_damper_module",
       "hazard_stripe_block",
       "helium3_crystal",
@@ -195,8 +200,10 @@
       "slag",
       "spaceship_airlock_door",
       "spore_geyser",
+      "spore_lantern_mushroom",
       "spore_lure_spawn_egg",
       "spore_tendril",
+      "thermal_berry_bush",
       "titanium_block",
       "titanium_iron_alloy_ingot",
       "visor_lamp_module"

@@ -256,7 +256,14 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | `d45fdaf` | `LastPauseScreen` substitui o menu de pausa | B-52 |
 | demais | texturas novas (sem mudança de ID) | — |
 
+### 8.1.1 Upstream `d45fdaf` → `82d5cb9`
+| Commit | Mudança | Efeito nesta base |
+| :--- | :--- | :--- |
+| `886b277` | README com logo, banner e ícones | — |
+| `b4dc45c`, `1821c7e`, `82d5cb9` | plantas `spore_lantern_mushroom`, `glowing_selenite_vines` (+ `_plant`), `thermal_berry_bush` geradas pelo `lunar_tree`; samambaia de O₂ ao redor das árvores cai de 25% para 20% | `SISTEMAS_E_NUMEROS.md` §1.5, §5, §8; só adições de ID |
+
 ### 8.2 Verificações feitas na Fase 0
 - `./gradlew build` e `./gradlew runData` passam no `d45fdaf`; `runData` não gera diff (o `src/generated` commitado está em dia).
-- Reachability refeita com as listas atualizadas para o `d45fdaf`: 17 itens inalcançáveis (B-02).
+- Reachability refeita com as listas atualizadas para o `d45fdaf` e o `82d5cb9`: 17 itens inalcançáveis (B-02).
+- `RegistryBaselineTest` confirma que do `d45fdaf` para o `82d5cb9` só houve adições de ID.
 - B-40 revisado (não é bug; `bus` depreciado).
