@@ -5,11 +5,13 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.block.entity.ElectrostaticSeparatorBlockEntity;
 import com.samtche.lastonthemoon.menu.FabricationBlueprints;
 import com.samtche.lastonthemoon.testsupport.ProjectFiles;
 import com.samtche.lastonthemoon.worldgen.CrashedSurveyVesselBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import org.junit.jupiter.api.Test;
 
@@ -56,14 +58,11 @@ class SurvivalReachabilityTest {
 
     /**
      * Items known to be unobtainable in survival, without the namespace. Remove entries as their sources are
-     * added. All come from B-02: raw_silicon and the dusts have no source, the hydroponic planter needs dirt
-     * and corrupted_lunar_regolith neither generates nor has a recipe.
+     * added. All come from B-02: the hydroponic planter needs dirt and corrupted_lunar_regolith neither generates
+     * nor has a recipe.
      */
     private static final Set<String> KNOWN_UNREACHABLE = Stream.of(
-            "circuit_tier_4", "circuit_tier_5", "corrupted_lunar_regolith", "grav_damper_module", "helium3_dust",
-            "hydroponic_planter", "lunar_quartz_dust", "oxygen_tank_eternal", "oxygen_tank_tier2",
-            "oxygen_tank_tier3", "oxygen_tank_tier4", "raw_silicon", "rebreather_module", "seismic_ping_module",
-            "visor_lamp_module"
+            "corrupted_lunar_regolith", "hydroponic_planter"
     ).map(path -> MOD + path).collect(Collectors.toUnmodifiableSet());
 
     // ---------------------------------------------------------------- what the start and the world give
@@ -156,14 +155,19 @@ class SurvivalReachabilityTest {
         return rules;
     }
 
-    /** Machine conversions hardcoded in Java (until Phase 4 makes them recipes). */
+    /** Machine conversions coded in Java (until Phase 4 makes them recipes). */
     private static List<Rule> machineRules() {
         List<Rule> rules = new ArrayList<>();
-        // ElectrostaticSeparatorBlockEntity
-        rules.add(Rule.of("separator: regolith", List.of(MOD + "lunar_regolith"),
-                List.of(MOD + "raw_lunar_quartz", MOD + "helium_3_cell"), MOD + "electrostatic_separator", POWER));
-        rules.add(Rule.of("separator: ilmenite", List.of(MOD + "raw_ilmenite"),
-                List.of(MOD + "titanium_iron_alloy_ingot"), MOD + "electrostatic_separator", POWER));
+        // ElectrostaticSeparatorBlockEntity, read from its table
+        for (ElectrostaticSeparatorBlockEntity.Separation separation : ElectrostaticSeparatorBlockEntity.separations()) {
+            List<String> outputs = new ArrayList<>();
+            outputs.add(itemId(separation.main()));
+            if (separation.rare() != null) {
+                outputs.add(itemId(separation.rare()));
+            }
+            rules.add(Rule.of("separator: " + itemId(separation.input()), List.of(itemId(separation.input())),
+                    outputs, MOD + "electrostatic_separator", POWER));
+        }
         // ElectrolyzerBlockEntity
         for (String water : mod("lunar_ice", "lunar_ice_shard", "distilled_water_cell")) {
             rules.add(Rule.of("electrolyzer: " + water, List.of(water), List.of(MOD + "hydrogen_cell"),
@@ -574,6 +578,10 @@ class SurvivalReachabilityTest {
 
     private static List<String> concat(List<String> a, List<String> b) {
         return Stream.concat(a.stream(), b.stream()).toList();
+    }
+
+    private static String itemId(ItemLike item) {
+        return key(BuiltInRegistries.ITEM.getKey(item.asItem()));
     }
 
     private static String key(ResourceLocation id) {
