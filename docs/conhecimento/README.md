@@ -6,13 +6,13 @@
 | Campo | Valor |
 | :--- | :--- |
 | Snapshot auditado | commit `fbca41a` (branch `main`), 13/12/2026 |
-| Atualizado para | commit `573df6a` (31 commits do SamuelFonsecaUp em 13/12/2026: circuitos T1–T5, remoção de 3 IDs, O₂ só pelo slot do traje, menu de pausa próprio, 4 plantas novas da floresta subterrânea, a baga térmica comestível, o sincelo de gelo, texturas novas). Ver `DIAGNOSTICO.md` §8 "Revisões". |
+| Atualizado para | commit `5961af2` (37 commits do SamuelFonsecaUp em 13/12/2026: circuitos T1–T5, remoção de 3 IDs, O₂ só pelo slot do traje, menu de pausa próprio, 4 plantas novas da floresta subterrânea, a baga térmica comestível, o sincelo de gelo, texturas novas). Ver `DIAGNOSTICO.md` §8 "Revisões". |
 | Repositório | `https://github.com/SamuelFonsecaUp/Last-on-the-Moon` (dono: SamuelFonsecaUp) |
 | Stack | Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21 · ModDevGradle 2.0.150 · Gradle 9.2.1 · Parchment 2024.11.17 · GeckoLib 4.9.6 |
 | Mod ID | `lastonthemoon` · pacote `com.samtche.lastonthemoon` · classe principal `LunaDesolate` |
 | Tamanho | 149 arquivos Java (139 no `fbca41a`), ~18.600 linhas; ~1.300 arquivos no total |
 | Método da auditoria | leitura integral de todo o código Java, recursos escritos à mão e gerados, build scripts, docs e CI; scripts de checagem (lang, IDs, alcançabilidade de itens) |
-| Verificado em execução | `./gradlew build` (com testes) e `./gradlew runData` passam no `573df6a` (runData sem diff em `src/generated`). Jogo ainda não executado: ver `DIAGNOSTICO.md` §6 "Verificações pendentes". |
+| Verificado em execução | `./gradlew build` (com testes) e `./gradlew runData` passam no `5961af2` (runData sem diff em `src/generated`). Jogo ainda não executado: ver `DIAGNOSTICO.md` §6 "Verificações pendentes". |
 
 ## Arquivos desta base
 
@@ -28,7 +28,7 @@
 
 - **O que é:** mod de sobrevivência "hard sci-fi" na Lua. O jogador cai com a nave S.V. Brasílis, precisa de oxigênio (pulmão + tanques + traje EVA), pressurizar salas (Selador de O₂ com flood-fill), gerar energia FE, processar recursos lunares e enfrentar a Corrupção Carmesim.
 - **A Lua NÃO é uma dimensão própria.** É um *world preset* (`lastonthemoon:lunar_world`) que substitui o Overworld. "Estar na Lua" = o dimension type do nível usa os efeitos `lastonthemoon:lunar_sky`.
-- **Estado real:** protótipo funcional, gerado às pressas com IA. Muito conteúdo (61 blocos, 51 itens, 8 entidades, 13 block entities no `573df6a`), mas com bugs graves: **17 itens impossíveis de obter em sobrevivência** (o `raw_silicon` não tem fonte), exploit de O₂ infinito no menu do traje, estufa hidropônica que nunca liga, estado global estático de salas pressurizadas, CI quebrado, textos hardcoded PT/EN, integrações hostis a modpacks (esconde o Jade, substitui a tela de título e o menu de pausa, cancela spawns de outros mods).
+- **Estado real:** protótipo funcional, gerado às pressas com IA. Muito conteúdo (61 blocos, 51 itens, 8 entidades, 13 block entities no `5961af2`), mas com bugs graves: **17 itens impossíveis de obter em sobrevivência** (o `raw_silicon` não tem fonte), exploit de O₂ infinito no menu do traje, estufa hidropônica que nunca liga, estado global estático de salas pressurizadas, CI quebrado, textos hardcoded PT/EN, integrações hostis a modpacks (esconde o Jade, substitui a tela de título e o menu de pausa, cancela spawns de outros mods).
 - **Sem testes, sem config de servidor, sem tags próprias, sem JEI.** Quase tudo é hardcoded em Java.
 
 ## Regras de ouro para quem for mexer

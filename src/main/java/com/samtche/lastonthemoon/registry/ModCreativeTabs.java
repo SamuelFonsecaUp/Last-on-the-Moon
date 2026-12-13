@@ -59,7 +59,6 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.SPORE_LANTERN_MUSHROOM.get());
                         output.accept(ModBlocks.GLOWING_SELENITE_VINES.get());
                         output.accept(ModBlocks.THERMAL_BERRY_BUSH.get());
-                        output.accept(ModBlocks.ICICLE.get());
                         output.accept(ModItems.THERMAL_BERRY.get());
                         output.accept(ModBlocks.SELENITE_SOIL.get());
                         output.accept(ModBlocks.GEOTHERMAL_VENT.get());

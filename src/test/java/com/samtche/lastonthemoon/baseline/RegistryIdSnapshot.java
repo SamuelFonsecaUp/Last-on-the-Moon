@@ -60,6 +60,19 @@ final class RegistryIdSnapshot {
         return out;
     }
 
+    /**
+     * Whether {@code lastonthemoon:<path>} still loads in the given built-in registry through an alias
+     * ({@code DeferredRegister#addAlias}), so saved worlds that use the old ID keep working.
+     */
+    static boolean resolvesThroughAlias(String registryName, String path) {
+        Registry<?> registry = BuiltInRegistries.REGISTRY.get(ResourceLocation.parse(registryName));
+        if (registry == null) {
+            return false;
+        }
+        ResourceLocation resolved = registry.resolve(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, path));
+        return !resolved.getPath().equals(path) && registry.containsKey(resolved);
+    }
+
     /** Folder (e.g. {@code worldgen/biome}) to the IDs of the JSON files found in the given resource roots. */
     static SortedMap<String, SortedSet<String>> datapackRegistries(List<Path> resourceRoots) {
         SortedMap<String, SortedSet<String>> out = new TreeMap<>();
