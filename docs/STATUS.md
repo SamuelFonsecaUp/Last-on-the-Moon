@@ -5,7 +5,7 @@
 | Fase atual | **Fase 0 — Fundação e rede de segurança** (quase pronta; falta o que depende do jogo aberto e do GitHub) |
 | Branch | `overhaul/fase-00-fundacao` (rebaseada sobre `a287531`) |
 | Baseline de comportamento | `a287531` — vivo em `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, congelado em `docs/baseline/behavior-a287531.md` |
-| Bloqueio | push e PR: falta autenticação no GitHub (`gh auth login` + `gh auth setup-git`) e confirmar permissão de escrita no repositório do SamuelFonsecaUp |
+| Bloqueio | push e PR: o `gh` está autenticado como `ppedrolacerda`, mas essa conta não tem permissão de escrita no repositório. Decisão do usuário (13/12/2026): esperar o SamuelFonsecaUp adicioná-la como colaboradora (sem fork). |
 
 ## Fase 0 — feito
 - [x] Base de conhecimento commitada e atualizada para o upstream `a287531` (B-51…B-55 novos; B-14 resolvido no upstream; B-40 fechado como não-bug).
