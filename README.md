@@ -20,13 +20,15 @@
 
 ## 📖 A História do Mod (Lore)
 
-Em **2089**, sensores orbitais detectaram uma anomalia biológica e tecnológica se expandindo no lado oculto da Lua — uma ferida viva batizada de **Cratera da Corrupção**. Enquanto as grandes potências hesitavam em enviar tripulações tripuladas, **um cientista brasileiro** — o primeiro e **único ser humano corajoso o bastante** para ir ver de perto o que estava acontecendo — partiu sozinho a bordo da nave **S.V. Brasílis**.
+Tudo começou com um silêncio estranho nos rádios de espaço profundo. Em uma noite comum de plantão em um laboratório no Brasil, um cientista notou que os telescópios e sondas em órbita estavam perdendo sinal sempre que passavam sobre uma mesma região da face oculta da Lua. As imagens de satélite mostravam uma mancha escura e avermelhada crescendo devagar no fundo de uma cratera, junto de picos de energia que não faziam sentido para rocha morta.
 
-Ao tentar sobrevoar a zona de interferência lunar, os sistemas da nave entraram em colapso sob tempestades eletrostáticas e esporos carmesins. Sem controle, o **astronauta brasileiro** acabou **caindo em uma cratera na Lua**, a mais de **1.000 blocos** da área infectada, com o casco partido, os reatores destruídos e sem comunicação com o planeta.
+As grandes agências espaciais preferiram esperar, discutir comitês e adiar missões. Ninguém queria arriscar uma equipe lá em cima. O cientista brasileiro cansou de olhar gráficos à distância. Sem alarde, usando uma nave experimental de reconhecimento batizada de **S.V. Brasílis**, ele decidiu ir pessoalmente ver o que estava acontecendo. Foi o primeiro e único ser humano a ter coragem de cruzar aquele trecho do espaço.
 
-Sem nome registrado nos arquivos de emergência — lembrado apenas como **o astronauta brasileiro**, o **Último na Lua** —, ele descobre que a corrupção não é apenas uma praga orgânica: há máquinas hostis e uma inteligência tecnológica protegendo a fonte do sinal.
+Só que a Lua não recebeu bem a visita. Assim que a **S.V. Brasílis** entrou em órbita baixa sobre a zona da anomalia, uma tempestade eletrostática silenciosa fritou os painéis de navegação e apagou os reatores principais. Sem controle, a nave raspou em um platô e acabou caindo em uma cratera distante, a mais de mil blocos da área infectada. O impacto abriu o casco, espalhou sucata e destroços pela poeira cinzenta e deixou o astronauta brasileiro completamente isolado, com pouca reserva de oxigênio e nenhuma resposta no comunicador.
 
-**Seu objetivo final** vai muito além de coletar recursos e sobreviver ao vácuo: ele precisa evoluir sua tecnologia, enfrentar e destruir um **grande robô — o boss tecnológico** que guarda o coração da anomalia — para fazer surgir a **estrutura de transmissão** e, enfim, **enviar um sinal de alerta para a Terra avisando que a Terra está em perigo**.
+Nos registros de emergência da nave não há sobrenome nem patente, apenas a história do **astronauta brasileiro**, o **Último na Lua**. Lá fora, o céu é sempre escuro, a Terra brilha baixa no horizonte e o silêncio do vácuo engana quem olha de longe. Perto das crateras infectadas, o chão pulsa em vermelho, esporos sobem de fendas no basalto e máquinas antigas patrulham a escuridão como se estivessem protegendo alguma coisa.
+
+Sobreviver é só o começo. Para entender o que está crescendo ali e por que a infecção parece olhar na direção do nosso planeta, o astronauta brasileiro precisa reconstruir sua base do zero, selar cada sala contra o vácuo, dominar a energia lunar e avançar até o coração da corrupção. Somente depois de enfrentar e destruir um **boss tecnológico, um grande robô** que guarda a anomalia, uma estrutura oculta emerge na superfície lunar. É nela que está a única chance de romper a interferência e disparar um último sinal de alerta para a Terra, avisando que o perigo já começou.
 
 ---
 
