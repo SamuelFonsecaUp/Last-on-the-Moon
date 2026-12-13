@@ -1,6 +1,6 @@
-# Arquitetura e Código — referência completa (snapshot `fbca41a`)
+# Arquitetura e Código — referência completa (snapshot `fbca41a`, atualizado para `d45fdaf`)
 
-> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método.
+> Linhas citadas como `Arquivo.java:N` são do commit `fbca41a`. Se o arquivo mudou, procure pelo nome do método. Mudanças do upstream até o `d45fdaf`: `DIAGNOSTICO.md` §8.
 
 ## 1. Build, ambiente e repositório
 
@@ -26,13 +26,14 @@
 - `.gitattributes`: só força LF em `src/generated/**`. Sem regra para `gradlew` (deveria ser `eol=lf`) e `*.bat` (`eol=crlf`).
 - `.gitignore`: padrão MDK (build, .gradle, .idea, run, repo, .cache do datagen).
 - `TEMPLATE_LICENSE.txt`: licença MIT do template do MDK NeoForged (não é a licença do mod).
-- Histórico: um único commit (`fbca41a feat: initial Last on the Moon mod, lore README, and wiki`, autor SamuelFonsecaUp).
+- Histórico: `fbca41a feat: initial Last on the Moon mod, lore README, and wiki` (autor SamuelFonsecaUp) + 24 commits do mesmo autor em 13/12/2026 até `d45fdaf` (títulos em português com prefixo Conventional Commits, push direto na `main`).
 - Não há `src/test`, GameTests, CHANGELOG, CONTRIBUTING, AGENTS/CLAUDE.md (antes desta base).
 
 ### 1.3 Documentos na raiz
-- `README.md` (PT-BR): lore (2089, Brasil, missão S.V. Brasílis, engenheiro Lucas Tavares, Cratera da Corrupção, queda a mais de 1.000 blocos da zona infectada), regras de sobrevivência, progressão, tabelas de máquinas. **Desatualizado** em vários IDs e números (ver `DIAGNOSTICO.md` §5).
+- `README.md` (PT-BR): lore (desde `c5a262a`/`047c52e`: cientista brasileiro sem nome que vai sozinho na nave experimental S.V. Brasílis, queda a mais de mil blocos da zona infectada, boss "grande robô" que guarda a anomalia e estrutura de transmissão para avisar a Terra — boss e estrutura ainda não existem no código; antes: 2089, engenheiro Lucas Tavares), regras de sobrevivência, progressão, tabelas de máquinas. **Desatualizado** em vários IDs e números (ver `DIAGNOSTICO.md` §5).
 - `ROADMAP.md`: cronograma de "fatias verticais" escrito para o agente Antigravity, com portão "APROVADO". Etapas 0 e 1 concluídas, Etapa 2 "aguardando validação"; numeração duplicada (duas "ETAPA 2"); várias etapas descrevem coisas já implementadas de outro jeito e outras nunca feitas (Emissor de Contenção, purificador, traje T2 `reinforced_eva_suit`, NPC `stranded_astronaut`, `life_support_cell`). A seção "Registro de Classes Criadas" lista nomes que não batem com o código (ex.: `LUNAR_SILICON_ORE`, `REINFORCED_HULL_PLATING`).
 - `.agent/rules/workflow.md`: regra do Antigravity (ler ROADMAP, executar só a etapa em andamento, parar até "APROVADO").
+- `.agent/rules/git-sync.md` (`007d36c`, `5817474`): regra do dono do repositório para o agente dele — manter `main` local e remota sincronizadas, `git add -A`, commit com título em português, `git push origin main` ao fim de cada tarefa.
 - `wiki/`: wiki estática HTML/CSS/JS em PT-BR (`index.html`, `app.js`, `styles.css`, `data.js` com 54 entradas mantidas à mão; imagens em `wiki/assets/img`, 4,3 MB). Os dados da wiki são copiados à mão do jogo e podem divergir.
 
 ### 1.4 Nomes legados
@@ -49,22 +50,22 @@ com.samtche.lastonthemoon
 ├── block/                        24 classes de bloco + state/OxygenSealerState
 │   └── entity/                   13 block entities (base AbstractMachineBlockEntity)
 ├── item/                         OxygenTankItem, DroneBatteryItem, BasicEvaChestplateItem, SuitModuleItem,
-│                                 Helium3CrystalItem, Helium3DustItem
+│                                 Helium3CrystalItem, Helium3DustItem, CircuitItem
 ├── entity/                       7 mobs + SporeProjectileEntity
 ├── menu/                         MachineMenu (+MachineKind), EvaSuitMenu, EmergencyLockerMenu,
 │                                 FabricationBenchMenu (+FabricationBlueprints)
 ├── recipe/                       AlloySmeltingRecipe (único recipe type)
 ├── network/                      ModNetwork (2 payloads C2S)
 ├── event/                        handlers de jogo: oxigênio, gravidade, física do vácuo, corrupção,
-│                                 spawn da nave, capabilities, comandos, atributos/spawn placements
+│                                 spawn da nave, capabilities, comandos, atributos/spawn placements, combustível
 ├── world/atmosphere/             LunarEnvironmentHelper (isMoon / isPressurized)
 ├── worldgen/                     ModWorldGen (bootstrap de worldgen p/ datagen), CrashedSurveyVesselBuilder,
 │                                 LunarSpawnSavedData, feature/ (4), structure/ (outpost)
 ├── compat/                       LunaJadePlugin
 ├── client/                       ClientEvents, EvaVisorHudOverlay, LunarSkyEffects, VacuumAcousticsHandler,
-│                                 ModClientConfig, gui/ (tela de título), screen/ (5), model/ (11),
+│                                 ModClientConfig, gui/ (tela de título, menu de pausa), screen/ (5), model/ (11),
 │                                 renderer/ (11), particle/ (3)
-└── datagen/                      DataGenerators + 8 providers
+└── datagen/                      DataGenerators + 9 providers
 ```
 
 ## 3. Ciclo de vida e barramentos
@@ -78,8 +79,8 @@ com.samtche.lastonthemoon
 ## 4. Referência classe por classe
 
 ### 4.1 registry/
-- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 57 blocos. `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
-- **ModItems** — `DeferredRegister.Items`; constantes de capacidade de tanque (6.000/12.000/24.000/48.000). 47 itens. Tanque eterno usa capacidade do T4 e `infinite=true`. Bateria `drone_battery` 10.000 FE. EVA T1 com material `basic_eva` e durabilidade `Type.getDurability(16)`. 5 módulos (`SuitModuleItem` com chave de tooltip). 7 spawn eggs (`DeferredSpawnEggItem`).
+- **ModBlocks** — `DeferredRegister.Blocks`; helper `registerBlock(name, supplier)` registra bloco **e** `BlockItem` simples via `ModItems.ITEMS.registerSimpleBlockItem`. 56 blocos (`ancient_scrap_block` removido no `f557971`). `machineProps(light)` dá luz quando `POWERED`. Propriedades notáveis: `lunar_ice` e `corrupted_lunar_ice` usam a classe `LunarGlassBlock` (conectável, translúcida); `titanium_block` usa `ConnectedBlock`; as três chapas de casco usam `HullPlatingBlock` (extends `ConnectedBlock`); `helium3_ore` é emissivo (luz 11); `geothermal_siphon` acende (7) com `LIT`.
+- **ModItems** — `DeferredRegister.Items`; constantes de capacidade de tanque (6.000/12.000/24.000/48.000). 50 itens (`titanium_ingot` e `circuit_board_t1` removidos; `circuit_tier_1..5` adicionados como `CircuitItem`, com FQCN inline). Tanque eterno usa capacidade do T4 e `infinite=true`. Bateria `drone_battery` 10.000 FE. EVA T1 com material `basic_eva` e durabilidade `Type.getDurability(16)`. 5 módulos (`SuitModuleItem` com chave de tooltip; raridade UNCOMMON, scanner RARE). 7 spawn eggs (`DeferredSpawnEggItem`).
 - **ModEntities** — 8 tipos (tamanhos e categorias em `SISTEMAS_E_NUMEROS.md` §4).
 - **ModBlockEntities** — 12 tipos; usa nomes de classe totalmente qualificados em metade deles (inconsistente).
 - **ModMenuTypes** — 4 menus via `IMenuTypeExtension.create(...::fromNetwork)`.
@@ -89,7 +90,7 @@ com.samtche.lastonthemoon
 - **ModParticles** — `spore_smoke`, `corrupted_geyser_steam`, `selenite_spore` (`SimpleParticleType`).
 - **ModFeatures** — `ice_stalagmite`, `lunar_tree`, `lunar_crater`, `crimson_corruption` (todas `NoneFeatureConfiguration`).
 - **ModStructures** — structure type `lunar_outpost` e piece type `lunar_outpost_piece`.
-- **ModArmorMaterials** — `basic_eva` (defesa 2/5/4/2, corpo 4, encantabilidade 10, reparo com ferro ou titânio, camada `lastonthemoon:basic_eva`).
+- **ModArmorMaterials** — `basic_eva` (defesa 2/5/4/2, corpo 4, encantabilidade 10, reparo com ferro ou liga Ti-Fe (antes: ferro ou `titanium_ingot`), camada `lastonthemoon:basic_eva`).
 - **ModCreativeTabs** — aba `lastonthemoon_tab` com lista manual de tudo (inclui tanques cheios via `createFullStack()`).
 
 ### 4.2 block/
@@ -100,7 +101,7 @@ com.samtche.lastonthemoon
 - **LunarPanelBlock** / **GeothermalSiphonBlock** — `BaseEntityBlock` próprios (não usam a base de máquinas), formas voxel custom, clique mostra status em inglês hardcoded, ticker via `createTickerHelper`. O sifão fica `LIT` quando há `geothermal_vent` embaixo.
 - **SpaceshipAirlockDoorBlock** — porta 1×2 (`HALF`, `FACING`, `OPEN`, `POWERED`); render `ENTITYBLOCK_ANIMATED` (GeckoLib); fechada = colisão de bloco cheio (por isso veda o selador); aberta = duas folhas laterais de 2 px. Abre por clique ou redstone (`neighborChanged`). Cria BE nas duas metades; o renderer só desenha a de baixo. Não existe "sensor de proximidade" apesar do javadoc/README.
 - **EmergencyLockerBlock** — armário 1×2 (`HALF`, `FACING`, `OPEN`); BE só na metade de baixo; abre menu de 108 slots; animação de porta via `OPEN`.
-- **FabricationBenchBlock** — abre `FabricationBenchMenu` (sem BE).
+- **FabricationBenchBlock** (`HorizontalDirectionalBlock`, desde `d9652cc`) — `FACING` definido pela direção do jogador ao colocar; codec próprio; abre `FabricationBenchMenu` (sem BE). Modelo gerado com uma segunda camada emissiva (`*_glow`) no topo e na frente.
 - **ConnectedBlock** / **LunarGlassBlock** / **HullPlatingBlock** — 6 booleanas (`NORTH..DOWN`) = "vizinho é o mesmo bloco". Para vidro/gelo/titânio o blockstate multipart desenha moldura nas faces não conectadas. Para as chapas de casco as booleanas não são usadas pelo modelo (o CTM é feito pelo `HullPlatingBakedModel`), mas multiplicam os estados (64 por bloco).
 - **CorruptedRegolithBlock** — random tick: vira `lunar_regolith` se coberto por bloco opaco; com 1/3 de chance tenta 4 alvos em 3×5×3 e converte `lunar_regolith` exposto. Espalhamento sem limite global.
 - **CrimsonPlantBlock** (`BushBlock`) — flora corrompida; `mayPlaceOn` lista fixa de solos; partículas; contato com espinhos (`contactDamage`) dá 1 de dano tipo cacto exceto com botas EVA. Bug: adiciona partícula no lado servidor (`CrimsonPlantBlock.java:96`, sem efeito).
@@ -118,15 +119,16 @@ com.samtche.lastonthemoon
 - **DroneBatteryItem** — `stacksTo(1)`; `energy_charge`; **padrão = cheia** quando o componente não existe; `consumeEnergy`. Não expõe capability de energia → nenhum carregador consegue recarregar.
 - **BasicEvaChestplateItem** — peitoral com 4 slots guardados em `DataComponents.CONTAINER` (0 O₂, 1 bateria, 2–3 módulos). Shift+clique direito abre o menu; tecla C (payload) abre se equipado. Helpers estáticos `getContents/saveContents/getSlotStack/setSlotStack/hasModule` (cada chamada copia a lista inteira).
 - **SuitModuleItem** — item com tooltip; efeitos implementados em `PlayerOxygenHandler`/`LunaJadePlugin`.
-- **Helium3CrystalItem/Helium3DustItem** — só tooltip e brilho.
+- **Helium3CrystalItem/Helium3DustItem** — só tooltip e brilho (cristal: chaves `.desc` e `.usage`).
+- **CircuitItem** (`fe339ac`) — guarda o `tier` (1–5); tooltip "Tech Tier I…V" com `Component.literal` (não traduzido) colorido por tier + `tooltip.lastonthemoon.circuit_tier_N`.
 
 ### 4.5 menu/
 - **MachineKind** — enum com nº de slots, flags de barras, título **PT hardcoded** e "badge" (`MachineKind.java:7`). A ordem do enum é enviada pela rede (ordinal) → reordenar quebra menus.
 - **MachineMenu** — slots por tipo (posições fixas), 36 slots do jogador, `quickMoveStack` genérico (move para qualquer slot da máquina, inclusive saídas), `stillValid` só por distância (`MachineMenu.java:166`), não verifica se o bloco ainda existe.
-- **EvaSuitMenu** — copia o conteúdo do peitoral para um `SimpleContainer` ao abrir e grava de volta em todo `setChanged` e ao fechar (`:50`, `:107`) → sobrescreve o consumo feito pelo servidor enquanto o menu está aberto (exploit, ver diagnóstico B-03). Slots filtrados por classe de item, máx. 1.
+- **EvaSuitMenu** — copia o conteúdo do peitoral para um `SimpleContainer` ao abrir e grava de volta em todo `setChanged` e ao fechar (`:50`, `:107`) → sobrescreve o consumo feito pelo servidor enquanto o menu está aberto (exploit, ver diagnóstico B-03). Slots filtrados por classe de item, máx. 1; o slot de O₂ aceita só `oxygen_tank_basic` (desde `ed5624a`).
 - **EmergencyLockerMenu** — 108 slots (12×9) + 36; `fromNetwork` lança exceção se a BE não existir no cliente (`:30`).
 - **FabricationBenchMenu** — menu sem slots; a tela manda `CraftBlueprintPayload`.
-- **FabricationBlueprints** — 12 "blueprints" hardcoded (`:79`): consomem itens do inventário (por `Item`, ignorando componentes) e entregam o resultado; categorias com rótulos PT hardcoded.
+- **FabricationBlueprints** — 12 "blueprints" hardcoded (`:79`; `titanium_block` agora custa 8 ligas e `circuit_board_t1` virou `circuit_tier_1`): consomem itens do inventário (por `Item`, ignorando componentes) e entregam o resultado; categorias com rótulos PT hardcoded.
 
 ### 4.6 recipe/
 - **AlloySmeltingRecipe** (record) — `input_a`, `input_b` (ordem indiferente), `result`, `byproduct` opcional, `energy_per_tick` (40), `process_time` (160). `matches` retorna `false` no cliente (`:33`), o que atrapalha visualizadores de receita. Única receita JSON: `data/lastonthemoon/recipe/alloy_smelting_silicon.json` (escrita à mão, fora do datagen).
@@ -143,6 +145,7 @@ com.samtche.lastonthemoon
 - **ModCapabilities** — FE + ItemHandler em todos os lados para as 8 máquinas; FE no painel e no sifão; ItemHandler no armário.
 - **ModCommands** — `/lastonthemoon load_vessel` e `/lastonthemoon export_vessel` (permissão 2; mensagens PT hardcoded).
 - **ModEntityEvents** — atributos e `SpawnPlacements` (REPLACE) de 7 mobs.
+- **ModFuelEvents** (`8ac906e`) — `FurnaceFuelBurnTimeEvent`: `helium3_crystal` queima 32.000 ticks. Usa `bus = Bus.GAME` (depreciado).
 
 ### 4.9 world/ e worldgen/
 - **LunarEnvironmentHelper** — `isMoon(level)` (efeitos == `lastonthemoon:lunar_sky`) e `isPressurized(level,pos)` (fora da Lua sempre true). Outros 4 lugares repetem a checagem de "está na Lua" em vez de usar este helper.
@@ -156,20 +159,21 @@ com.samtche.lastonthemoon
 - **LunaJadePlugin** (`@WailaPlugin`) — `addBeforeRenderCallback` que **esconde o Jade inteiro** se o jogador não tiver capacete EVA + módulo scanner no peitoral (`:35`), em qualquer dimensão. Componente de tooltip para `SimpleMachineBlock` lendo campos da BE **no cliente** (que nunca são sincronizados) com textos PT hardcoded. Tema `assets/lastonthemoon/jade_themes/eva_visor.json`.
 
 ### 4.11 client/
-- **ClientEvents** — registra efeitos de dimensão, renderers, layers, extensões de armadura (modelo 3D do EVA; mostra o tanque nas costas se houver), telas, partículas, 4 keybinds, camada de HUD acima da hotbar, cancela vida/fome vanilla quando a HUD EVA está ativa, wrappers CTM em `ModelEvent.ModifyBakingResult` para as 3 chapas, e **substitui qualquer `TitleScreen` por `LastTitleScreen`** (`:294`).
+- **ClientEvents** — registra efeitos de dimensão, renderers, layers, extensões de armadura (modelo 3D do EVA; mostra o tanque nas costas se houver), telas, partículas, 4 keybinds, camada de HUD acima da hotbar, cancela vida/fome vanilla quando a HUD EVA está ativa, wrappers CTM em `ModelEvent.ModifyBakingResult` para as 3 chapas, **substitui qualquer `TitleScreen` por `LastTitleScreen`** (`:294`) e, desde `d45fdaf`, todo `PauseScreen` com menu completo por `LastPauseScreen`.
 - **EvaVisorHudOverlay** (991 linhas) — HUD do visor (só 1ª pessoa com capacete EVA): painel de suporte de vida (O₂ total pulmão+tanques, energia, estado), bússola com "sinal" (entidade mais próxima entre tartaruga/cisto/drone/crawler em 48 blocos, buscada **a cada frame**), telemetria (gravidade, altitude, ambiente, radiação/corrupção), termômetro de corrupção, vitais (vida/fome) e diagnósticos. Sem capacete na Lua mostra só alerta de O₂ baixo. Desenho 100% procedural com `Tesselator`/`BufferUploader.drawWithShader` por primitiva (centenas de draw calls por frame). Varre blocos 13×7×13 (passo 2) a cada 10 ticks para corrupção. Textos com `pt ? "..." : "..."` (sistema de idioma próprio).
 - **ModClientConfig** — `eva_hud.hudScale` (0,55–1,20, padrão 0,85) e `eva_hud.hudLanguage` (`AUTO`/`PT_BR`/`EN_US`).
 - **LunarSkyEffects** — céu preto, 1.600 estrelas em VertexBuffer, sol pequeno, Terra fixa perto do horizonte com halo aditivo; sem nuvens e sem neblina.
 - **VacuumAcousticsHandler** — na Lua fora de sala, embrulha sons (exceto MASTER, MUSIC, VOICE, PLAYERS) com volume ×0,18 e pitch ×0,72.
 - **gui/LastTitleScreen**, **gui/LunarButton** — tela de título própria (fundo 1920×1080, logo, 5 botões PT hardcoded, rodapé), `shouldCloseOnEsc=false`.
+- **gui/LastPauseScreen** (`d45fdaf`) — menu de pausa com a estética da tela de título: logo e `LunarButton`s com textos PT fixos (voltar, conquistas, estatísticas, opções, mods, LAN, sair).
 - **screen/** — `MachineScreen` (desenho procedural com `SciFiGuiShapes`, status PT), `FabricationBenchScreen` (lista/categorias, botão "FABRICAR"), `EvaSuitScreen`, `EmergencyLockerScreen` (textura 256×280), `SciFiGuiShapes` (cópia das rotinas de polígono da HUD).
 - **model/** — `BasicEvaArmorModel` (2 layers), `HullPlatingBakedModel` (CTM de 47 tiles por face via `ModelData`, sprites `block/<nome>/ctm_0..46`), GeoModels (`LunarGeoModel` genérico para 4 mobs; esconde o osso `crystals` da tartaruga), `EmergencyLockerModel`, `SpaceshipAirlockDoorModel`, modelos vanilla de `SeleneMoth`, `SeleniteWeaver`, `SporeLure`. **Mortos:** `LunarCrawlerModel`, `ResonanceCystModel`, `CorruptedDrillDroneModel` (~640 linhas, não registrados).
 - **renderer/** — GeoEntityRenderers com camada emissiva (`LunarEmissiveGeoLayer`, textura `<id>_glow.png`, `entityTranslucentEmissive`), MobRenderers com `EyesLayer` emissiva, GeoBlockRenderers da porta (luz da frente, glowmask) e do armário, `EvaHelmetVisorLayer` (vidro do visor translúcido no jogador).
 - **particle/** — 3 partículas animadas, fullbright.
 
 ### 4.12 datagen/
-- **DataGenerators** — `DatapackBuiltinEntriesProvider(ModWorldGen.BUILDER)`, tag de world preset (`#minecraft:normal` → preset aparece em "Tipo de mundo"), loot (blocos + entidades), receitas, tags de bloco (ferramentas, `logs`, `leaves`), blockstates/modelos, modelos de item, lang `en_us` e `pt_br` (um único provider com `if (locale)`).
-- Não existem providers de: item tags, entity type tags, biome tags, damage types, advancements (além dos de desbloqueio de receita), sons, data maps.
+- **DataGenerators** — `DatapackBuiltinEntriesProvider(ModWorldGen.BUILDER)`, tag de world preset (`#minecraft:normal` → preset aparece em "Tipo de mundo"), loot (blocos + entidades), receitas, tags de bloco (ferramentas, `logs`, `leaves`), blockstates/modelos, modelos de item, lang `en_us` e `pt_br` (um único provider com `if (locale)`), tags de item (`ModItemTagProvider`, `487a150`: só `lastonthemoon:equipment_modules`).
+- Não existem providers de: entity type tags, biome tags, damage types, advancements (além dos de desbloqueio de receita), sons, data maps.
 
 ## 5. Recursos
 
@@ -179,18 +183,19 @@ com.samtche.lastonthemoon
 - `assets/lastonthemoon/particles`: 3 definições.
 - `assets/lastonthemoon/jade_themes/eva_visor.json`.
 - `assets/lastonthemoon/textures`: 389 de bloco (138 de 16×16, 245 de 64×64 — a maioria tiles CTM —, 6 de 128×128), 42 de item (16/32/64), 14 de entidade, 33 de partícula, 7 de GUI, 4 de armadura, 1 de ambiente (Terra 256×256). **Lixo não referenciado (~15 MB):** `textures/gui/bg.jpeg` (2,3 MB), `textures/gui/seletores.png` (7,6 MB, 2048²), `textures/models/armor/Gemini_Generated_Image_q1qquhq1qquhq1qq.png` (4,8 MB, nome com maiúsculas = caminho inválido para ResourceLocation). `textures/gui/title/title_bg.png` tem 3,2 MB (duplicado em `wiki/`).
-- `data/c/tags/item`: `dusts`, `gems`, `ingots`, `raw_materials` (tags genéricas, sem subtags de material).
+- `data/c/tags/item`: `dusts`, `gems`, `ingots`, `raw_materials` (tags genéricas, sem subtags de material; `ingots` = carbono, liga Ti-Fe, silício).
+- `data/lastonthemoon/tags/item/circuits.json` (escrita à mão, `fe339ac`): os 5 circuitos.
 - `data/lastonthemoon/loot_table/entities`: moth, weaver, lure (escritos à mão; os outros 4 mobs são gerados).
 - `data/lastonthemoon/neoforge/biome_modifier`: spawns de moth (18, 2–4), weaver (12, 1–2) e lure (10, 1–2) na `lunar_hidden_forest`.
 - `data/lastonthemoon/recipe/alloy_smelting_silicon.json`.
 
 ### 5.2 Gerados (`src/generated/resources`, saída do `runData`; não editar à mão)
-- 57 blockstates, 104 modelos de bloco, 104 modelos de item, lang `en_us`/`pt_br` (135 chaves cada, conjuntos idênticos).
-- 57 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
-- 69 receitas (45 `lastonthemoon:` + 24 `minecraft:` — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
+- No `d45fdaf`: 56 blockstates, 103 modelos de bloco, 106 modelos de item, lang `en_us`/`pt_br` (143 chaves cada, conjuntos idênticos).
+- 56 loot tables de bloco, 4 de entidade (crawler, cyst, drone, tortoise).
+- 72 receitas (50 `lastonthemoon:` + 22 `minecraft:`; no `fbca41a` eram 45 + 24 — estas últimas são receitas com ID no namespace `minecraft`, geradas por `oreSmelting`/`save(output)` sem namespace) + advancements de desbloqueio.
 - Worldgen: 4 biomas, 11 configured + 11 placed features, noise settings, estrutura + structure set, world preset, dimension type.
-- Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`.
-- Atenção: receitas com namespace `minecraft:` criadas por um mod podem colidir/sobrescrever receitas vanilla ou de outros mods com o mesmo caminho. Conferir os 24 arquivos em `src/generated/resources/data/minecraft/recipe/` e mover para o namespace do mod (com cuidado: mudar o ID de receita afeta só livros de receita/advancements, não mundos).
+- Tags `minecraft`: `mineable/*`, `needs_iron_tool`, `needs_stone_tool`, `logs`, `leaves`, `worldgen/world_preset/normal`. Tag `lastonthemoon:equipment_modules`.
+- Atenção: receitas com namespace `minecraft:` criadas por um mod podem colidir/sobrescrever receitas vanilla ou de outros mods com o mesmo caminho. Conferir os 22 arquivos em `src/generated/resources/data/minecraft/recipe/` e mover para o namespace do mod (com cuidado: mudar o ID de receita afeta só livros de receita/advancements, não mundos).
 
 ### 5.3 Chaves de tradução
 - Todas as chaves de bloco/item existem em `en_us` e `pt_br`. Falta `entity.lastonthemoon.spore_projectile`. Falta a chave de config do plugin Jade.

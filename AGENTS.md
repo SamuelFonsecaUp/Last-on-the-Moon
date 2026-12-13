@@ -5,7 +5,7 @@ Mod **Last on the Moon** (`lastonthemoon`) para Minecraft 1.21.1 / NeoForge 21.1
 ## Onde está o conhecimento
 - `docs/conhecimento/README.md` — comece aqui (resumo, regras de ouro, índice).
 - `docs/conhecimento/SISTEMAS_E_NUMEROS.md` — comportamento atual com todos os números, IDs e chaves NBT (contrato que não pode quebrar).
-- `docs/conhecimento/DIAGNOSTICO.md` — bugs e problemas conhecidos (`B-01`…`B-50`) com arquivo:linha.
+- `docs/conhecimento/DIAGNOSTICO.md` — bugs e problemas conhecidos (`B-01`…`B-55`) com arquivo:linha.
 - `docs/conhecimento/ARQUITETURA_E_CODIGO.md` — build, estrutura e referência classe por classe.
 - `docs/agentes/GUIA_REESTRUTURACAO.md` — plano e regras da reestruturação profissional em andamento.
 

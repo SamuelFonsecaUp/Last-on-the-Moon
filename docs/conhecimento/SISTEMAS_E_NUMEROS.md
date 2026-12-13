@@ -1,4 +1,6 @@
-# Sistemas de jogo e números (baseline do comportamento atual — `fbca41a`)
+# Sistemas de jogo e números (baseline do comportamento atual — `d45fdaf`)
+
+> Histórico: auditado no `fbca41a`; atualizado para o `d45fdaf` (mudanças do dono do repositório em 13/12/2026, listadas em `DIAGNOSTICO.md` §8). Onde o comportamento mudou entre os dois, o texto diz "antes:".
 
 > Este arquivo é a **especificação do comportamento atual**. Qualquer refatoração deve reproduzir estes números, a menos que a mudança esteja registrada como correção de bug no CHANGELOG ou tenha sido aprovada pelo usuário.
 > "Tick" = 1/20 s. "Na Lua" = dimension type com efeitos `lastonthemoon:lunar_sky`.
@@ -45,13 +47,14 @@ O bioma "floresta escondida" existe **também na superfície** (o clima não usa
 | `crimson_corruption` | 22 plantas, 14 veias, 45% cluster, 28% pilar (3–6), 22% gêiser, 14% costela | 2×, heightmap (só bioma corrompido) |
 
 ### 1.6 Estrutura `lunar_outpost`
-Ruína 9×7×9 (basalto polido, tijolos, chapas reforçadas, vidro, titânio, sucata), entrada ao sul, teto parcial, mastro de titânio, baú com loot vanilla `chests/simple_dungeon`. Structure set: spread 10 / separation 4 / linear / salt 142857. Biomas: os 4 lunares. Terrain adjustment `beard_thin`.
+Ruína 9×7×9 (basalto polido, tijolos, chapas reforçadas, vidro, titânio, `scrap_block` — antes: `ancient_scrap_block`), entrada ao sul, teto parcial, mastro de titânio, baú com loot vanilla `chests/simple_dungeon`. Structure set: spread 10 / separation 4 / linear / salt 142857. Biomas: os 4 lunares. Terrain adjustment `beard_thin`.
 
 ### 1.7 Nave S.V. Brasílis (spawn)
 - No primeiro carregamento do Overworld lunar (`LevelEvent.Load`): busca em anéis (passo 48, raio até 3.200) um ponto em `lunar_surface` com altura 56–78 e desnível ≤ 5 entre cantos (±20, ±10), longe ≥ 1.000 blocos de `lunar_corrupted_wastes` (amostragem a cada 128). Sem candidato longe da corrupção, usa o primeiro plano encontrado; sem nada, (0, 64, 0).
 - Constrói a nave (ou coloca `config/lastonthemoon/crashed_vessel.nbt` se existir); spawn em `origem + (−2, 1, 10)` (rampa) com ângulo 180; grava em `LunarSpawnSavedData`. Se o NBT de config não existir, **exporta** a nave para lá (46×19×27 a partir de `origem − (23, 4, 13)`).
 - Primeiro login de cada jogador: teleporta para o spawn salvo e define respawn ali.
 - Baú inicial em `origem + (−4, 1, 2)`: capacete, peitoral, calças e botas EVA, `oxygen_tank_basic` cheio, `drone_battery` cheia, 12 bifes cozidos, 16 tochas.
+- Piso da cratera: 28% das posições perto do centro viram 50% `scrap_block` / 50% deepslate polido (antes: 25% `scrap_block`, 25% `ancient_scrap_block`, 50% deepslate).
 - A nave usa blocos vanilla (deepslate polido, quartzo, bloco de redstone, magma, cobre, sensores de luz, lâmpadas, alto-forno, ferro, grades, para-raios, **fogueira acesa**) e, se o FramedBlocks estiver instalado, `framedblocks:framed_slope/slab/stairs` com camuflagem.
 
 ## 2. Sobrevivência do jogador (servidor, `PlayerOxygenHandler`, a cada tick)
@@ -67,7 +70,8 @@ Criativo/espectador: ignoram O₂, hipotermia e corrupção (mas a interferênci
 | Interferência sônica ativa | **+1/tick** |
 | Poeira eletrostática ≥ 400 | **+1** a cada 10 ticks |
 | Módulo rebreather | **−1** a cada 5 ticks (≈ −20%) |
-| Ordem de consumo | tanque no slot de O₂ do peitoral → tanques no inventário (ordem dos slots) → pulmão |
+| Ordem de consumo | tanque no slot de O₂ do peitoral → pulmão. Tanques soltos no inventário **não** são usados (antes do `ed5624a` eram, depois do peitoral) |
+| Tanques aceitos no slot de O₂ do peitoral | só `oxygen_tank_basic` (filtro do `EvaSuitMenu`, desde `ed5624a`). Um tanque de outro tier que já estivesse no slot continua sendo drenado |
 | Se tanques cobriram todo o consumo do tick | pulmão **+2 a cada 2 ticks** |
 | Pulmão = 0 | **2 de dano** (tipo `drown`) a cada 20 ticks |
 | Samambaia de O₂ num raio 9×5×9 (checado a cada 10 ticks, fora de sala) | pulmão **+12** |
@@ -111,7 +115,7 @@ Na Lua: modificador `lastonthemoon:lunar_gravity` em `GRAVITY` = **−0,65 ADD_M
 | :--- | :--- | :--- |
 | `rebreather_module` | −20% O₂; +50 de tolerância à corrupção | — |
 | `visor_lamp_module` | Visão Noturna (240 ticks, sem partículas) | 1 FE a cada 10 ticks |
-| `seismic_ping_module` | a cada 100 ticks conta gelo, sucata antiga e 4 minérios num cubo 17×9×17 e mostra mensagem + som | 10 FE por ping |
+| `seismic_ping_module` | a cada 100 ticks conta gelo, `scrap_block` (antes: `ancient_scrap_block`) e 4 minérios num cubo 17×9×17 e mostra mensagem + som | 10 FE por ping |
 | `grav_damper_module` | dano de queda ×0,4 | 5 FE por queda |
 | `grav_damper_module` | knockback ×0,5 | grátis |
 | `scanner_module` | libera o HUD do Jade (que fica escondido sem ele) | — |
@@ -145,7 +149,7 @@ Todas expõem `IEnergyStorage` e (as 8 máquinas + armário) `IItemHandler` em *
 | `lunar_panel` | 32.000 | 0 / 256 | — | Sem céu: 0. Dia: max(24, 64·cos(ângulo do sol)); noite: 16. Na Lua o tempo é fixo em 18000 → **sempre 16 FE/tick**. Empurra para todos os lados exceto cima. |
 | `geothermal_siphon` | 48.000 | 0 / 256 | — | **100 FE/tick** com `geothermal_vent` logo abaixo; empurra para todos os lados exceto baixo. |
 | `emergency_locker` | — | — | 108 | Armazenamento; capability de item em todos os lados. |
-| `fabrication_bench` | — | — | — | 12 blueprints (§6). |
+| `fabrication_bench` | — | — | — | 12 blueprints (§6). Bloco com `FACING` horizontal (desde `d9652cc`; mundos antigos carregam com `north`), modelo com camada emissiva. |
 
 Interação: Shift + clique direito com item insere nos slots (qualquer slot); Shift + clique de mão vazia retira do último slot ocupado e mostra status; clique normal abre a GUI. Painel e sifão: clique mostra energia/geração.
 `POWERED` (luz e textura "ligada") = energia armazenada > 0, atualizado todo tick com `setBlock(...,3)` quando muda.
@@ -173,13 +177,15 @@ Spawns naturais: os 4 biomas têm crawler (peso 3), cisto (1), drone (3) como MO
 | `oxygen_tank_eternal` | infinito (mostra 48.000), brilho |
 | `drone_battery` | 10.000 FE (`energy_charge`), **nasce cheia**, sem forma de recarregar |
 | `basic_eva_*` | armadura `basic_eva`; o capacete ativa a HUD; o peitoral é a mochila de 4 slots |
-| `helium3_crystal` / `helium3_dust` | brilho + tooltip, raridade RARE |
+| `helium3_crystal` / `helium3_dust` | brilho + tooltip, raridade RARE. O cristal tem 2 linhas de tooltip (`tooltip.lastonthemoon.helium3_crystal.desc` e `.usage`) e queima **32.000 ticks** como combustível de fornalha (`ModFuelEvents`, `FurnaceFuelBurnTimeEvent`) |
+| `circuit_tier_1` … `circuit_tier_5` (`CircuitItem`) | tooltip "Tech Tier I…V" (literal, não traduzido) + `tooltip.lastonthemoon.circuit_tier_N`; raridade COMMON, COMMON, UNCOMMON, RARE, EPIC; tag `lastonthemoon:circuits` |
+| módulos do traje | raridade UNCOMMON (scanner: RARE); tag `lastonthemoon:equipment_modules` |
 
 ## 6. Receitas e bancada
 
-- **Fornalha/alto-forno:** ilmenita (crua ou minério) → `titanium_ingot`; ilmenita crua **também** → `titanium_iron_alloy_ingot` (conflito: mesma entrada, dois resultados); quartzo → `lunar_quartz_crystal`; carbono → `refined_carbon_ingot`; gelo/fragmento → `distilled_water_cell` (só fornalha); minério de ferro lunar → `iron_ingot`; minério de He-3 → `helium3_crystal`; `scrap_block` → liga titânio-ferro; pedregulho lunar → basalto; tijolos → tijolos rachados.
+- **Fornalha/alto-forno:** ilmenita (crua ou minério) → `titanium_iron_alloy_ingot` (antes: também → `titanium_ingot`, conflito B-14, resolvido no `3d68366`); `helium3_dust` → `helium3_crystal` (200/100 ticks); quartzo → `lunar_quartz_crystal`; carbono → `refined_carbon_ingot`; gelo/fragmento → `distilled_water_cell` (só fornalha); minério de ferro lunar → `iron_ingot`; minério de He-3 → `helium3_crystal`; `scrap_block` → liga titânio-ferro; pedregulho lunar → basalto; tijolos → tijolos rachados.
 - **Cortador de pedra:** basalto → polido, tijolos, pedregulho; polido → tijolos.
-- **Bancada de trabalho:** blocos de armazenamento (titânio 9↔1, sucata 9↔1), regolito↔poeira (4), construção, máquinas, EVA, tanques T1→T4 e eterno (cada tier usa o anterior), módulos, filamento lunar, wafer, placa de circuito. 24 receitas de forno/cortador estão salvas no namespace `minecraft:` por engano do datagen.
+- **Bancada de trabalho:** blocos de armazenamento (`titanium_block` = 9 liga Ti-Fe ↔ 1, sucata 9↔1), regolito↔poeira (4), construção, máquinas, EVA, tanques T1→T4 e eterno (cada tier usa o anterior), módulos, filamento lunar, wafer. Tudo que usava `titanium_ingot` usa agora `titanium_iron_alloy_ingot`. Circuitos: T1 = 2 sucata + 1 silício + 2 redstone + 1 ferro; T2 = T1 + 4 pepita de ouro + 2 wafer + 2 cristal de quartzo; T3 = T2 + 6 liga Ti-Fe + 2 lingote de ouro; T4 = T3 + 4 `lunar_quartz_dust` + 2 `helium3_crystal` + 2 liga Ti-Fe; T5 = T4 + 4 `helium3_dust` + 2 crimson shard + 2 lingote de carbono. A receita de `ancient_scrap_block` foi removida junto com o bloco. 22 receitas de forno/cortador (24 no `fbca41a`) estão salvas no namespace `minecraft:` por engano do datagen.
 - **Fundidora:** 1 receita (§3).
 - **Bancada de fabricação (`FabricationBlueprints`, hardcoded):**
 
@@ -193,23 +199,25 @@ Spawns naturais: os 4 biomas têm crawler (peso 3), cisto (1), drone (3) como MO
 | bulkhead_ribbed_pillar | 4× | 2 revestimento reforçado + 2 sucata |
 | lunar_light_panel | 4× | 2 cristal de quartzo + 1 lingote de silício + 1 sucata |
 | lunar_glass | 4× | 2 cristal de quartzo + 2 lingote de silício |
-| titanium_block | 1× | 4 lingote de titânio + 4 liga Ti-Fe |
-| circuit_board_t1 | 1× | 1 silício + 2 sucata + 1 crimson shard |
+| titanium_block | 1× | 8 liga Ti-Fe (antes: 4 lingote de titânio + 4 liga) |
+| circuit_tier_1 | 1× | 1 silício + 2 sucata + 1 crimson shard |
 | cosmic_wafer | 1× | 2 silício + 1 cristal de quartzo + 1 sucata |
-| drone_battery | 1× | 1 placa de circuito + 2 lingote de carbono + 1 crimson shard |
+| drone_battery | 1× | 1 `circuit_tier_1` + 2 lingote de carbono + 1 crimson shard |
 
 Criativo fabrica sem custo. Remove itens do inventário por tipo de item (ignora componentes).
 
 ## 7. Cliente (valores relevantes)
 - Teclas: `C` abrir mochila EVA, `]`/`[` escala da HUD (±0,05, limite 0,55–1,20), `K` alterna idioma da HUD (AUTO → PT_BR → EN_US). Categoria `key.categories.lastonthemoon`.
-- HUD só em 1ª pessoa com `basic_eva_helmet`; esconde vida e fome vanilla. Sem capacete na Lua e fora de sala: alerta piscante quando pulmão ≤ 1.200.
+- Menu de pausa vanilla substituído por `LastPauseScreen` (desde `d45fdaf`, botões com texto PT fixo) sempre que o menu de pausa completo abriria.
+- HUD só em 1ª pessoa com `basic_eva_helmet`; esconde vida e fome vanilla. O O₂ mostrado = pulmão + tanque do peitoral (antes somava também os tanques do inventário). Sem capacete na Lua e fora de sala: alerta piscante quando pulmão ≤ 1.200.
 - Céu: 1.600 estrelas (semente 10842), sol tamanho 4, Terra tamanho 14,5 em rotação fixa (Y 18°, X −82°).
 - CTM: 47 variantes por face para `hull_plating_white`, `hull_plating_dark`, `reinforced_hull_cladding` (texturas `block/<nome>/ctm_0..46`).
 
 ## 8. Inventário completo de IDs (contrato com mundos salvos)
 
-- **Blocos (57, todos com BlockItem):** lunar_regolith, lunar_basalt, lunar_ice, corrupted_lunar_regolith, corrupted_lunar_basalt, corrupted_lunar_ice, lunar_quartz_ore, lunar_carbon_ore, lunar_ilmenite_ore, lunar_iron_ore, helium3_ore, lunar_cobblestone, polished_lunar_basalt, lunar_basalt_bricks, cracked_lunar_basalt_bricks, ancient_scrap_block, titanium_block, hull_plating_white, hull_plating_dark, reinforced_hull_cladding, hazard_stripe_block, industrial_grating, bulkhead_ribbed_pillar, lunar_light_panel, fabrication_bench, lunar_panel, geothermal_siphon, spaceship_airlock_door, emergency_locker, scrap_block, lunar_glass, lunar_log, lunar_leaves, lunar_moss, oxygen_fern, selenite_soil, geothermal_vent, oxygen_sealer, alloy_smelter, electrolyzer, electrostatic_separator, hydroponic_planter, cosmic_collector, hydrogen_generator, crimson_rtg_generator, corrupted_regolith, crimson_biomass_block, infested_anorthosite, spore_tendril, crimson_spore_pod, pulsing_spore_cap, crimson_vein_mesh, crimson_crystalline_spikes, crystalline_crimson_cluster, corrupted_hive_pillar, spore_geyser, corrupted_fossilized_rib.
-- **Itens (47):** oxygen_tank_basic, oxygen_tank_tier2, oxygen_tank_tier3, oxygen_tank_tier4, oxygen_tank_eternal, lunar_filament, luminescent_selenite_dust, raw_lunar_quartz, lunar_quartz_crystal, lunar_quartz_dust, raw_lunar_carbon, refined_carbon_ingot, titanium_iron_alloy_ingot, silicon_ingot, slag, lunar_ice_shard, distilled_water_cell, cosmic_wafer, circuit_board_t1, hydrogen_cell, helium_3_cell, raw_silicon, lunar_dust, raw_ilmenite, titanium_ingot, helium3_crystal, helium3_dust, scrap_metal, crimson_shard, damaged_thruster, drone_battery, basic_eva_helmet, basic_eva_chestplate, basic_eva_leggings, basic_eva_boots, rebreather_module, visor_lamp_module, grav_damper_module, seismic_ping_module, scanner_module, lunar_crawler_spawn_egg, resonance_cyst_spawn_egg, corrupted_drill_drone_spawn_egg, anorthosite_tortoise_spawn_egg, selene_moth_spawn_egg, selenite_weaver_spawn_egg, spore_lure_spawn_egg.
+- **Removidos no upstream sem alias (B-51):** bloco+item `ancient_scrap_block` (`f557971`), item `titanium_ingot` (`3d68366`), item `circuit_board_t1` (`dc36684`, substituído por `circuit_tier_1`). Mundos criados no `fbca41a` perdem esses itens/blocos ao abrir no `d45fdaf`.
+- **Blocos (56, todos com BlockItem):** lunar_regolith, lunar_basalt, lunar_ice, corrupted_lunar_regolith, corrupted_lunar_basalt, corrupted_lunar_ice, lunar_quartz_ore, lunar_carbon_ore, lunar_ilmenite_ore, lunar_iron_ore, helium3_ore, lunar_cobblestone, polished_lunar_basalt, lunar_basalt_bricks, cracked_lunar_basalt_bricks, titanium_block, hull_plating_white, hull_plating_dark, reinforced_hull_cladding, hazard_stripe_block, industrial_grating, bulkhead_ribbed_pillar, lunar_light_panel, fabrication_bench, lunar_panel, geothermal_siphon, spaceship_airlock_door, emergency_locker, scrap_block, lunar_glass, lunar_log, lunar_leaves, lunar_moss, oxygen_fern, selenite_soil, geothermal_vent, oxygen_sealer, alloy_smelter, electrolyzer, electrostatic_separator, hydroponic_planter, cosmic_collector, hydrogen_generator, crimson_rtg_generator, corrupted_regolith, crimson_biomass_block, infested_anorthosite, spore_tendril, crimson_spore_pod, pulsing_spore_cap, crimson_vein_mesh, crimson_crystalline_spikes, crystalline_crimson_cluster, corrupted_hive_pillar, spore_geyser, corrupted_fossilized_rib.
+- **Itens (50):** oxygen_tank_basic, oxygen_tank_tier2, oxygen_tank_tier3, oxygen_tank_tier4, oxygen_tank_eternal, lunar_filament, luminescent_selenite_dust, raw_lunar_quartz, lunar_quartz_crystal, lunar_quartz_dust, raw_lunar_carbon, refined_carbon_ingot, titanium_iron_alloy_ingot, silicon_ingot, slag, lunar_ice_shard, distilled_water_cell, cosmic_wafer, circuit_tier_1, circuit_tier_2, circuit_tier_3, circuit_tier_4, circuit_tier_5, hydrogen_cell, helium_3_cell, raw_silicon, lunar_dust, raw_ilmenite, helium3_crystal, helium3_dust, scrap_metal, crimson_shard, damaged_thruster, drone_battery, basic_eva_helmet, basic_eva_chestplate, basic_eva_leggings, basic_eva_boots, rebreather_module, visor_lamp_module, grav_damper_module, seismic_ping_module, scanner_module, lunar_crawler_spawn_egg, resonance_cyst_spawn_egg, corrupted_drill_drone_spawn_egg, anorthosite_tortoise_spawn_egg, selene_moth_spawn_egg, selenite_weaver_spawn_egg, spore_lure_spawn_egg.
   - Atenção a nomes parecidos e diferentes: `helium3_crystal`/`helium3_dust`/`helium3_ore` vs. `helium_3_cell`; `corrupted_regolith` (superfície, se espalha) vs. `corrupted_lunar_regolith` (não gera no mundo).
 - **Entidades (8):** lunar_crawler, resonance_cyst, corrupted_drill_drone, anorthosite_tortoise, selene_moth, selenite_weaver, spore_lure, spore_projectile.
 - **Block entities (12):** oxygen_sealer, alloy_smelter, electrolyzer, electrostatic_separator, hydroponic_planter, cosmic_collector, hydrogen_generator, crimson_rtg_generator, lunar_panel, geothermal_siphon, spaceship_airlock_door, emergency_locker.
@@ -221,7 +229,7 @@ Criativo fabrica sem custo. Remove itens do inventário por tipo de item (ignora
 - **Features (4):** ice_stalagmite, lunar_tree, lunar_crater, crimson_corruption.
 - **Estrutura:** structure type `lunar_outpost`, piece `lunar_outpost_piece`; estrutura e structure set `lunar_outpost`.
 - **Worldgen:** biomas lunar_surface, lunar_ice_fields, lunar_corrupted_wastes, lunar_hidden_forest; dimension type lunar_dimension_type; noise lunar_noise_settings; preset lunar_world; efeitos de dimensão lunar_sky; configured/placed features ore_lunar_quartz, ore_lunar_carbon, ore_lunar_ilmenite, ore_lunar_iron, ore_helium3, pocket_lunar_ice, pocket_corrupted_ice, ice_stalagmite (placed: ice_stalagmite_surface), lunar_tree, lunar_crater, crimson_corruption.
-- **Outros:** armor material `basic_eva`; creative tab `lastonthemoon_tab`; payloads `open_suit_menu`, `craft_blueprint` (versão "1"); modificadores de atributo `lunar_gravity`, `lunar_safe_fall`; camada de HUD `eva_visor_hud`; tag (referenciada, inexistente) `lastonthemoon:interference_shield_armor`; comandos `/lastonthemoon load_vessel|export_vessel`; config cliente `eva_hud.hudScale`, `eva_hud.hudLanguage`.
+- **Outros:** armor material `basic_eva`; creative tab `lastonthemoon_tab`; payloads `open_suit_menu`, `craft_blueprint` (versão "1"); modificadores de atributo `lunar_gravity`, `lunar_safe_fall`; camada de HUD `eva_visor_hud`; tags de item `lastonthemoon:equipment_modules` (datagen) e `lastonthemoon:circuits` (escrita à mão); tag (referenciada, inexistente) `lastonthemoon:interference_shield_armor`; comandos `/lastonthemoon load_vessel|export_vessel`; config cliente `eva_hud.hudScale`, `eva_hud.hudLanguage`.
 
 ## 9. Formato de salvamento (NBT)
 | Dono | Chaves |

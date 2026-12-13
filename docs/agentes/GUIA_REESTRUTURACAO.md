@@ -1,6 +1,6 @@
 # PROMPT-GUIA — Reestruturação profissional do mod **Last on the Moon**
 
-> **Como usar (para o humano):** com o repositório clonado e o agente rodando dentro dele, cole este documento inteiro como primeira mensagem (ou diga ao agente: "leia e siga `docs/agentes/GUIA_REESTRUTURACAO.md`"). Ele foi escrito a partir de uma auditoria completa do commit `fbca41a` (13/12/2026). Responda cedo às decisões da Seção 9; até lá, o agente usa o padrão conservador indicado em cada uma.
+> **Como usar (para o humano):** com o repositório clonado e o agente rodando dentro dele, cole este documento inteiro como primeira mensagem (ou diga ao agente: "leia e siga `docs/agentes/GUIA_REESTRUTURACAO.md`"). Ele foi escrito a partir de uma auditoria completa do commit `fbca41a` (13/12/2026) e atualizado para o `d45fdaf` (24 commits do dono do repositório no mesmo dia; resumo em `docs/conhecimento/DIAGNOSTICO.md` §8). Responda cedo às decisões da Seção 9; até lá, o agente usa o padrão conservador indicado em cada uma.
 
 ---
 
@@ -10,7 +10,7 @@ Você não tem contexto, mas ele já foi levantado. Leia **antes de escrever qua
 
 1. `docs/conhecimento/README.md` — resumo e regras de ouro.
 2. `docs/conhecimento/SISTEMAS_E_NUMEROS.md` — como tudo funciona hoje, com todos os números. **É a especificação do comportamento que você não pode quebrar.**
-3. `docs/conhecimento/DIAGNOSTICO.md` — todos os problemas (`B-01`…`B-50`) com arquivo:linha, impacto e direção de correção.
+3. `docs/conhecimento/DIAGNOSTICO.md` — todos os problemas (`B-01`…`B-55`) com arquivo:linha, impacto e direção de correção.
 4. `docs/conhecimento/ARQUITETURA_E_CODIGO.md` — referência classe por classe, build, recursos.
 5. Depois leia o código-fonte inteiro mesmo assim. A auditoria foi feita **sem compilar nem executar**; confirme cada afirmação e registre divergências em `docs/conhecimento/DIAGNOSTICO.md` (seção nova "Revisões").
 
@@ -41,7 +41,7 @@ Você **não** está escrevendo um mod novo. Você está refatorando com seguran
 
 ### 2.1 Zero regressão — definição operacional
 É regressão se, depois da sua mudança:
-- um mundo criado no commit `fbca41a` não carregar, ou perder blocos, itens, entidades, energia, O₂, conteúdo de máquinas/armário/traje, dados da nave ou dados do jogador;
+- um mundo criado no commit `d45fdaf` (baseline atual) ou no `fbca41a` (depois das aliases de B-51) não carregar, ou perder blocos, itens, entidades, energia, O₂, conteúdo de máquinas/armário/traje, dados da nave ou dados do jogador;
 - algum ID registrado sumir, mudar de nome ou de tipo (lista em `SISTEMAS_E_NUMEROS.md` §8);
 - uma receita, drop, loot ou geração que funcionava deixar de funcionar ou produzir outra coisa sem decisão explícita;
 - algum número de `SISTEMAS_E_NUMEROS.md` mudar sem estar no CHANGELOG como correção de bug ou aprovado pelo usuário;
@@ -61,6 +61,7 @@ Exemplo real da armadilha: corrigir o eletrolisador que joga O₂ fora (B-06) fa
 
 ### 2.3 Git e GitHub — obrigatório (o colaborador precisa acompanhar tudo)
 - Remoto `origin` = `https://github.com/SamuelFonsecaUp/Last-on-the-Moon`. Antes de cada tarefa: `git fetch` e `git pull --rebase` na sua branch. Nunca sobrescreva trabalho de outra pessoa.
+- O dono do repositório trabalha direto na `main` com um agente próprio que segue `.agent/rules/git-sync.md` (push direto na `main`, títulos em português). Espere a `main` andar várias vezes por dia: rebase a branch da fase com frequência. O conflito de convenções (idioma dos commits, branch + PR) é a decisão D20.
 - **Nunca** `push --force` na `main` nem reescreva histórico publicado.
 - Fluxo padrão (a menos que o usuário defina outro):
   - uma branch por fase: `overhaul/fase-00-fundacao`, `overhaul/fase-01-bugs-criticos`, …;
@@ -100,9 +101,9 @@ Foram escritos para o agente anterior (Antigravity): mandam executar só a etapa
 ## 3. Resumo do projeto (detalhes na base de conhecimento)
 - Mod de sobrevivência na Lua: oxigênio (pulmão + tanques + traje EVA com mochila de 4 slots), pressurização por flood-fill (Selador de O₂), energia FE, 8 máquinas + painel solar + sifão geotérmico, bancada de "blueprints", armário de 108 slots, porta airlock, Corrupção Carmesim, 7 mobs, HUD de visor própria, céu lunar, acústica de vácuo, CTM próprio.
 - **A Lua é um world preset que substitui o Overworld**, não uma dimensão. "Na Lua" = efeitos de dimensão `lastonthemoon:lunar_sky`.
-- 135 classes, ~17.500 linhas, 57 blocos, 47 itens, 8 entidades, 12 block entities, 4 menus, 1 recipe type, 6 attachments de jogador, 2 data components.
-- Zero testes, zero config de servidor, zero tags próprias, sem JEI, CI quebrado, textos PT/EN hardcoded.
-- Bugs mais graves: 15 itens impossíveis de obter (B-02), exploit de O₂ infinito (B-03), estufa que nunca liga (B-04), estado global estático de salas (B-05), integrações hostis a modpack (B-08, B-10, B-12).
+- No `d45fdaf`: 143 arquivos Java, ~17.900 linhas, 56 blocos, 50 itens, 8 entidades, 12 block entities, 4 menus, 1 recipe type, 6 attachments de jogador, 2 data components.
+- Zero testes, zero config de servidor, quase nenhuma tag própria (só `equipment_modules` e `circuits`), sem JEI, CI quebrado, textos PT/EN hardcoded.
+- Bugs mais graves: 17 itens impossíveis de obter (B-02), 3 IDs removidos sem alias no upstream (B-51), exploit de O₂ infinito (B-03), estufa que nunca liga (B-04), estado global estático de salas (B-05), integrações hostis a modpack (B-08, B-10, B-12).
 
 ---
 
@@ -187,18 +188,19 @@ Cada fase = uma branch + um PR. Não comece a próxima com CI vermelho. No fim d
 ### Fase 0 — Fundação e rede de segurança (sem mudar o jogo)
 1. Commitar a base de conhecimento e este guia, se ainda não estiverem no repositório.
 2. Confirmar que compila: `./gradlew build`. Se não compilar, corrigir o mínimo e registrar.
-3. Confirmar as "Verificações pendentes" (`DIAGNOSTICO.md` §6): `@EventBusSubscriber` sem `bus`, `AttachmentType#sync`, `runServer` dedicado, smoke test no `runClient`. Padronizar barramentos explicitamente.
+3. Confirmar as "Verificações pendentes" (`DIAGNOSTICO.md` §6): `@EventBusSubscriber` sem `bus`, `AttachmentType#sync`, `runServer` dedicado, smoke test no `runClient`. **Não** acrescente `bus = ...`: no NeoForge 21.1.268 esse atributo está depreciado para remoção (o barramento vem do tipo do evento); o certo é retirar os dois usos que existem (revisão de B-40).
 4. CI (B-01): bit de execução no `gradlew`, `.gitattributes`, workflow com `build` + `runData` + `git diff --exit-code src/generated` + GameTests + upload do jar como artifact.
 5. Baseline:
    - relatório automático de IDs registrados (provider de datagen ou teste) em `docs/baseline/registry-ids.json`, checado no CI;
    - mundo de teste criado **com o código atual**: sala selada, todas as máquinas com itens/energia/progresso, armário cheio, traje com tanque/bateria/módulos, tartaruga sem cristais, jogador com O₂/corrupção/hipotermia não padrão; roteiro de verificação em `docs/baseline/save-check.md`;
-   - `docs/conhecimento/SISTEMAS_E_NUMEROS.md` congelado como `docs/baseline/behavior-fbca41a.md`.
+   - `docs/conhecimento/SISTEMAS_E_NUMEROS.md` congelado como `docs/baseline/behavior-d45fdaf.md` (o `fbca41a` fica descrito pelos "antes:" do próprio arquivo).
 6. Infra de testes: JUnit 5 (suporte de unit test do ModDevGradle) para lógica pura; GameTests num source set/namespace que **não vai no jar**.
 7. Higiene: `.editorconfig`, `CHANGELOG.md`, `CONTRIBUTING.md` (fluxo da Seção 2.3), `docs/STATUS.md`, atualização de `.agent/rules/workflow.md`/`ROADMAP.md` (Seção 2.7), mods de teste do `runClient` atrás de uma flag Gradle (ligada por padrão, para não mudar o fluxo de quem já usa).
 
 **Pronto quando:** CI verde no GitHub; diff só em build/CI/docs/testes; jogo idêntico.
 
 ### Fase 1 — Correções P0 (com teste para cada uma)
+- B-51: aliases para os 3 IDs removidos no upstream (`circuit_board_t1` → `circuit_tier_1`, `titanium_ingot` → `titanium_iron_alloy_ingot`, `ancient_scrap_block` → `scrap_block`), com teste.
 - B-02: fontes para os itens inalcançáveis conforme D8; teste de alcançabilidade no CI (substitua `docs/conhecimento/scripts/reachability.py` por teste que leia os registros reais).
 - B-03: menu do traje sem reverter consumo.
 - B-04: hidropônico detecta a sala pelos vizinhos.
@@ -235,7 +237,7 @@ Cada fase = uma branch + um PR. Não comece a próxima com CI vermelho. No fim d
 
 ### Fase 6 — Cliente
 - HUD (B-23, B-11 parte 2), telas com uma biblioteca de widgets única (sem a duplicação `SciFiGuiShapes`), tela do armário que caiba em escala 4 (B-45).
-- Tela de título configurável preservando botões vanilla (B-12, D3).
+- Tela de título e menu de pausa configuráveis preservando botões vanilla e de outros mods (B-12, B-52, D3).
 - Testes com Sodium, Iris + shader, Distant Horizons, Sound Physics Remastered; CTM com Sodium.
 
 ### Fase 7 — Mundo
@@ -309,7 +311,7 @@ Base de conhecimento atualizada: <arquivos>
 | :--- | :--- | :--- |
 | D1 | Licença (hoje All Rights Reserved, que dificulta modpacks). É do dono do repositório (SamuelFonsecaUp). | Não mexer. |
 | D2 | Lua continua só como world preset, ou ganha também uma dimensão `lastonthemoon:moon` com forma de viagem (melhor para modpacks)? | Manter só o preset; deixar `isMoon` extensível por tag. |
-| D3 | Tela de título própria: ligada por padrão ou não? | Config criada, padrão ligado (como hoje), com botões vanilla preservados. |
+| D3 | Tela de título e menu de pausa próprios (B-12, B-52): ligados por padrão ou não? | Config criada, padrão ligado (como hoje), com botões vanilla e de outros mods preservados. |
 | D4 | Esconder o Jade sem o módulo scanner: manter, só na Lua, ou desligar? | Config criada, padrão = comportamento atual. |
 | D5 | Painel lunar sempre 16 FE/t (noite fixa): manter e corrigir docs, ou ciclo lunar próprio? | Manter 16; corrigir docs. |
 | D6 | Eletrolisador sem sala: ventilar o excedente (como hoje) ou parar quando enche? | Válvula "ventilar excedente", ligada por padrão. |
@@ -325,6 +327,8 @@ Base de conhecimento atualizada: <arquivos>
 | D16 | Publicar em Modrinth/CurseForge? | Só GitHub Releases. |
 | D17 | Padronizar resolução das texturas (16/32/64/128 misturadas). | Não mexer na arte. |
 | D18 | Versão: continuar em 1.0.0 ou voltar para 0.x até estabilizar? | Próxima release 1.1.0 (SemVer a partir do estado atual). |
+| D19 | Tanques T2–T4 e eterno sem uso desde o `ed5624a` (B-53): o traje T1 passa a aceitar todos os tiers, eles ficam para um traje T2 futuro, ou outra regra? | Não mexer (respeitar a decisão do dono); registrar como pendência. |
+| D20 | Convenção de git: o guia pede branch + PR e Conventional Commits em inglês; a regra do dono (`.agent/rules/git-sync.md`) pede push direto na `main` e títulos em português. | Branch + PR por fase (protege a `main` enquanto o dono também commita nela) e Conventional Commits em inglês, como em `AGENTS.md`, até o usuário decidir. |
 
 ---
 

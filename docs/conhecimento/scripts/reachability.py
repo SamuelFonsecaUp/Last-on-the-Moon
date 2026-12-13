@@ -10,7 +10,7 @@ Calcula quais itens/blocos do mod podem ser obtidos num mundo com o preset lunar
   - fechamento por receitas (crafting, fornalha, alto-forno, cortador, alloy_smelting).
 
 Premissas (revisar quando o design mudar): não há terra, água, lava, mobs vanilla nem Nether
-acessível na Lua. As listas NATURAL_BLOCKS, MACHINES e BLUEPRINTS refletem o commit fbca41a e
+acessível na Lua. As listas NATURAL_BLOCKS, MACHINES e BLUEPRINTS refletem o commit d45fdaf e
 PRECISAM ser atualizadas quando o código mudar (ou o script deve ser substituído por um teste
 automatizado que leia os registros reais).
 """
@@ -32,7 +32,7 @@ NATURAL_BLOCKS = (
     "crimson_biomass_block infested_anorthosite spore_tendril crimson_spore_pod pulsing_spore_cap "
     "crimson_vein_mesh crimson_crystalline_spikes crystalline_crimson_cluster corrupted_hive_pillar spore_geyser "
     "corrupted_fossilized_rib lunar_log lunar_leaves lunar_moss oxygen_fern polished_lunar_basalt "
-    "lunar_basalt_bricks cracked_lunar_basalt_bricks reinforced_hull_cladding titanium_block ancient_scrap_block "
+    "lunar_basalt_bricks cracked_lunar_basalt_bricks reinforced_hull_cladding titanium_block "
     "lunar_glass hull_plating_white hull_plating_dark hazard_stripe_block industrial_grating "
     "bulkhead_ribbed_pillar lunar_light_panel fabrication_bench scrap_block"
 ).split()
@@ -43,7 +43,7 @@ STARTER = [M + x for x in ("basic_eva_helmet basic_eva_chestplate basic_eva_legg
 VANILLA = ("cooked_beef torch polished_deepslate quartz_stairs quartz_slab redstone_block magma_block copper_block "
            "daylight_detector redstone_lamp blast_furnace iron_block iron_bars polished_deepslate_slab campfire "
            "lightning_rod chest iron_ingot gold_ingot bread wheat bucket redstone coal string gunpowder bone "
-           "rotten_flesh raw_iron copper_ingot quartz glass").split()
+           "rotten_flesh raw_iron copper_ingot quartz glass gold_nugget").split()  # gold_nugget: receita vanilla a partir de gold_ingot
 MACHINES = [  # (entradas, saídas) hardcoded em Java
     (["lunar_ice"], ["hydrogen_cell"]), (["lunar_ice_shard"], ["hydrogen_cell"]),
     (["distilled_water_cell"], ["hydrogen_cell"]), (["raw_ilmenite"], ["titanium_iron_alloy_ingot"]),
@@ -58,10 +58,10 @@ BLUEPRINTS = [
     (["reinforced_hull_cladding", "scrap_metal"], ["bulkhead_ribbed_pillar"]),
     (["lunar_quartz_crystal", "silicon_ingot", "scrap_metal"], ["lunar_light_panel"]),
     (["lunar_quartz_crystal", "silicon_ingot"], ["lunar_glass"]),
-    (["titanium_ingot", "titanium_iron_alloy_ingot"], ["titanium_block"]),
-    (["silicon_ingot", "scrap_metal", "crimson_shard"], ["circuit_board_t1"]),
+    (["titanium_iron_alloy_ingot"], ["titanium_block"]),
+    (["silicon_ingot", "scrap_metal", "crimson_shard"], ["circuit_tier_1"]),
     (["silicon_ingot", "lunar_quartz_crystal", "scrap_metal"], ["cosmic_wafer"]),
-    (["circuit_board_t1", "refined_carbon_ingot", "crimson_shard"], ["drone_battery"]),
+    (["circuit_tier_1", "refined_carbon_ingot", "crimson_shard"], ["drone_battery"]),
 ]
 
 

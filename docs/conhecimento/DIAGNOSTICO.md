@@ -1,4 +1,6 @@
-# Diagnóstico completo (snapshot `fbca41a`)
+# Diagnóstico completo (snapshot `fbca41a`, atualizado para `d45fdaf`)
+
+> As linhas `Arquivo.java:N` são do `fbca41a`, salvo indicação. As mudanças do upstream até o `d45fdaf` estão resumidas na §8 "Revisões".
 
 Severidade:
 - **P0** — quebra progressão, permite exploit, inutiliza sistema inteiro ou quebra a infraestrutura.
@@ -17,12 +19,12 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **Impacto:** todo push/PR falha com "Permission denied"; não existe verificação automática.
 - **Correção:** `git update-index --chmod=+x gradlew`; `.gitattributes` com `gradlew text eol=lf` e `*.bat text eol=crlf`; ampliar o workflow (ver guia, Fase 0).
 
-### B-02 — Progressão bloqueada: 15 itens impossíveis de obter em sobrevivência
+### B-02 — Progressão bloqueada: 17 itens impossíveis de obter em sobrevivência (`d45fdaf`; eram 15 no `fbca41a`)
 - **Evidência:** análise de alcançabilidade (`scripts/reachability.py`) sobre todas as receitas, loot tables, saídas de máquina, blueprints, baú inicial, blocos da nave/outpost e loot vanilla `simple_dungeon`, considerando que no preset lunar não há terra, água, lava, mobs vanilla nem Nether acessível.
 
 | Item | Por que não dá para obter |
 | :--- | :--- |
-| `raw_silicon` | nenhuma receita, loot ou máquina produz. É ingrediente de 9 receitas. |
+| `raw_silicon` | nenhuma receita, loot ou máquina produz. É ingrediente de 8 receitas (9 no `fbca41a`). |
 | `oxygen_tank_tier2` | receita exige `raw_silicon` |
 | `oxygen_tank_tier3`, `oxygen_tank_tier4`, `oxygen_tank_eternal` | cada um exige o tier anterior |
 | `rebreather_module`, `visor_lamp_module`, `grav_damper_module`, `seismic_ping_module` | receitas exigem `raw_silicon` |
@@ -30,10 +32,12 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | `geothermal_vent` | não gera no mundo e não tem receita → o `geothermal_siphon` (craftável) é inútil |
 | `selenite_soil` | não gera e não tem receita |
 | `corrupted_lunar_regolith` | não gera (as regras de superfície usam `corrupted_regolith`) e não tem receita |
-| `lunar_quartz_dust`, `helium3_dust` | sem fonte e sem uso |
+| `lunar_quartz_dust`, `helium3_dust` | sem fonte. Desde o `fe339ac`/`8ac906e` têm uso (circuitos T4/T5; `helium3_dust` → `helium3_crystal` na fornalha) |
+| `circuit_tier_4`, `circuit_tier_5` | exigem `lunar_quartz_dust` / `helium3_dust` (novos no `fe339ac`) |
 
-  Além disso: `basic_eva_helmet` e `oxygen_tank_basic` só existem **uma vez** (baú inicial). As receitas deles exigem `raw_silicon`; se o capacete quebrar por durabilidade, o jogador perde a HUD para sempre. A receita de `lunar_glass` na bancada de trabalho também exige `raw_silicon` (a bancada de fabricação tem caminho alternativo). `luminescent_selenite_dust` (drop de 3 mobs), `damaged_thruster` (drop do drone) e `slag` (subproduto) não têm uso em nenhuma receita.
-- **Direção:** adicionar fontes, nunca remover itens. Sugestão alinhada ao design original do ROADMAP (Etapa 5: "1 Regolito → 60% Poeira, 30% Silício Bruto, 10% Fragmento de Gelo"): separador gera `raw_silicon` por chance; gerar `geothermal_vent` e `selenite_soil` nas cavernas da floresta escondida (README os descreve lá); receita alternativa do hidropônico sem terra; decidir função/fonte dos pós. **Decisão do usuário (D8 no guia).** Depois, um teste automatizado de alcançabilidade no CI.
+  Além disso: `basic_eva_helmet` e `oxygen_tank_basic` só existem **uma vez** (baú inicial). As receitas deles exigem `raw_silicon`; se o capacete quebrar por durabilidade, o jogador perde a HUD para sempre. Desde o `ed5624a` o slot de O₂ do traje só aceita `oxygen_tank_basic`, então perder esse único tanque deixa o jogador só com o pulmão. A receita de `lunar_glass` na bancada de trabalho também exige `raw_silicon` (a bancada de fabricação tem caminho alternativo). `luminescent_selenite_dust` (drop de 3 mobs), `damaged_thruster` (drop do drone) e `slag` (subproduto) não têm uso em nenhuma receita.
+  Fontes frágeis (alcançáveis, mas finitas ou aleatórias): `minecraft:redstone` (circuito T1 na bancada de trabalho; só do bloco de redstone da nave e do loot do outpost), `minecraft:gold_ingot`/`gold_nugget` (circuitos T2/T3; só do loot `simple_dungeon` do outpost). A bancada de fabricação exige `circuit_tier_1`, então o primeiro circuito precisa vir da receita com redstone; depois a blueprint (silício + sucata + crimson shard) dispensa a redstone.
+- **Direção:** adicionar fontes, nunca remover itens. Sugestão alinhada ao design original do ROADMAP (Etapa 5: "1 Regolito → 60% Poeira, 30% Silício Bruto, 10% Fragmento de Gelo"): separador gera `raw_silicon` por chance; gerar `geothermal_vent` e `selenite_soil` nas cavernas da floresta escondida (README os descreve lá); receita alternativa do hidropônico sem terra; fontes para `lunar_quartz_dust` e `helium3_dust` (ex.: subproduto do separador/moagem); fonte renovável de redstone/ouro ou trocar por material lunar. **Decisão do usuário (D8 no guia).** Depois, um teste automatizado de alcançabilidade no CI.
 
 ### B-03 — Exploit: O₂ e energia infinitos pelo menu do traje
 - **Evidência:** `EvaSuitMenu` copia o conteúdo do peitoral para um `SimpleContainer` ao abrir e grava essa cópia de volta em todo `setChanged()` e em `removed()` (`EvaSuitMenu.java:50`, `:107`). Enquanto o menu está aberto, o servidor continua drenando o tanque/bateria **no peitoral real** (`PlayerOxygenHandler`).
@@ -105,7 +109,8 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **Impacto:** fortalezas, bastions, cidades do End e conteúdo de outros mods nessas dimensões não geram.
 - **Direção:** usar as definições vanilla do Nether e do End no preset. Afeta só mundos novos (os existentes guardam as dimensões no `level.dat`) — sem regressão para saves.
 
-### B-14 — Conflito de receitas da ilmenita crua
+### B-14 — Conflito de receitas da ilmenita crua — **resolvido no upstream (`3d68366`)**
+- **Estado no `d45fdaf`:** `titanium_ingot` foi removido; ilmenita crua e minério de ilmenita dão só `titanium_iron_alloy_ingot`. Resta a remoção do ID sem alias (B-51).
 - **Evidência:** `ModRecipeProvider.java:32` e `:47` (e equivalentes de alto-forno) dão `raw_ilmenite` → `titanium_ingot` **e** `raw_ilmenite` → `titanium_iron_alloy_ingot`.
 - **Impacto:** a fornalha escolhe uma delas de forma não controlada; a outra fica inacessível pela fornalha.
 - **Direção:** decidir qual vale (a liga também sai do separador e da sucata) e documentar.
@@ -158,18 +163,18 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **B-26 — Listas hardcoded em vez de tags/data maps.** Blocos de corrupção (3 listas diferentes em `PlayerOxygenHandler`, `CorruptionHazardEvents`, `CrimsonCorruptionFeature`), solos de plantas, minérios do ping, combustíveis, entradas do eletrolisador/separador/hidropônico, bônus de armadura contra corrupção. "Está na Lua" repetido em 5 lugares (`LunarEnvironmentHelper.java:16`, `PlayerOxygenHandler.java:64`, `LunarGravityHandler.java:46`, `VacuumAcousticsHandler.java:38`, `LunarSpawnEvents`). Mobs corrompidos detectados por `getClass().getSimpleName()` (`PlayerOxygenHandler.java:374`).
 - **B-27 — Sem config COMMON/SERVER.** Todo número de balanceamento é constante, várias duplicadas (`MAX_LUNG_OXYGEN = 6000` em `PlayerOxygenHandler.java:38`, `SeleneMothEntity`, default do attachment e `6000` literal na HUD).
 - **B-28 — Estrutura de código.** Ticker único com `switch` por tipo em `SimpleMachineBlock` (sem checar `BlockEntityType`); `SimpleMachineBlock.CODEC` errado (`:47`); `pushEnergyToNeighbors` copiado 3 vezes (`AbstractMachineBlockEntity.java:101`, `LunarPanelBlockEntity.java:69`, `GeothermalSiphonBlockEntity.java:49`); nomes de classe totalmente qualificados no meio do código; nomes legados (`LunaDesolate`, `LOST_ON_THE_MOON_TAB`); comentários misturando PT/EN; ordinal de enum trafegando na rede (`MachineKind`).
-- **B-29 — Receitas sem tags e em namespace errado.** Nenhum ingrediente usa tag (zero compat com titânio/ferro/silício de outros mods); tags `c:` só genéricas (`c:ingots`, sem `c:ingots/titanium`; nada de `c:ores/*`, `c:storage_blocks/*`, `c:raw_materials/*`); `helium3_crystal` e `raw_lunar_quartz` classificados como `c:gems`. 24 receitas de forno/cortador gravadas em `data/minecraft/recipe/` (namespace `minecraft`).
+- **B-29 — Receitas sem tags e em namespace errado.** Nenhum ingrediente usa tag (zero compat com titânio/ferro/silício de outros mods); tags `c:` só genéricas (`c:ingots`, sem `c:ingots/titanium`; nada de `c:ores/*`, `c:storage_blocks/*`, `c:raw_materials/*`); `helium3_crystal` e `raw_lunar_quartz` classificados como `c:gems`. 22 receitas de forno/cortador (24 no `fbca41a`) gravadas em `data/minecraft/recipe/` (namespace `minecraft`).
 - **B-30 — Receitas da fundidora.** `getRecipeFor` a cada tick sem cache (`AlloySmelterBlockEntity.java:78`); `AlloySmeltingRecipe.matches` retorna `false` no cliente (`:33`), atrapalhando JEI/EMI.
 - **B-31 — `POWERED` pode piscar todo tick** em máquinas que consomem a mesma taxa que recebem (energia vai a 0 no fim do tick) → `setBlock` + recálculo de luz por tick (`SimpleMachineBlock.java:208`). **A confirmar com profiler.** Direção: estado "ativo" com histerese.
 - **B-32 — Peso morto.** Modelos vanilla não usados (`LunarCrawlerModel`, `ResonanceCystModel`, `CorruptedDrillDroneModel`, ~640 linhas). ~15 MB de texturas não referenciadas (`textures/gui/bg.jpeg`, `textures/gui/seletores.png`, `textures/models/armor/Gemini_Generated_Image_q1qquhq1qquhq1qq.png` — este com maiúsculas, caminho inválido para ResourceLocation). `title_bg.png` 3,2 MB. Direção: mover arte-fonte para uma pasta fora de `resources` (ex.: `art/`), otimizar PNGs.
 - **B-33 — Tipos de dano vanilla.** Asfixia no vácuo usa `drown`, hipotermia `freeze`, corrupção `magic`/`wither`, espinhos `cactus` → mensagens de morte erradas ("se afogou"). Direção: damage types próprios com as **mesmas tags** dos originais (ex.: `bypasses_armor`) para não mudar o dano efetivo; atualizar as imunidades da tartaruga.
 - **B-34 — Sem sons próprios.** Mobs e máquinas usam sons vanilla (aranha, tartaruga, abelha, beacon). Sem `sounds.json`, sem legendas.
 - **B-35 — `EmergencyLockerMenu.fromNetwork` lança exceção** se a BE não existir no cliente (`:30`) → crash em dessync. Direção: fallback com handler vazio.
-- **B-36 — Drone ignora o tanque do traje.** `drainOxygenBurst` (`CorruptedDrillDroneEntity.java:240`) só olha o inventário, não o slot de O₂ do peitoral (que é o principal).
+- **B-36 — Drone ignora o tanque do traje.** `drainOxygenBurst` (`CorruptedDrillDroneEntity.java:240`) só olha o inventário, não o slot de O₂ do peitoral (que é o principal). Desde o `ed5624a` os tanques do inventário nem servem para respirar, então o ataque de O₂ do drone praticamente não tem efeito.
 - **B-37 — Config de cliente registrada pela classe comum.** `LunaDesolate.java:33` referencia `client.ModClientConfig`, que importa `net.minecraft.client.Minecraft`. Provavelmente não quebra o servidor dedicado, mas precisa de teste; o certo é registrar em um entrypoint só do cliente.
 - **B-38 — Sem testes e runtime de dev pesado.** Nenhum teste; o `runClient` carrega Sodium, Iris, Distant Horizons etc., dificultando isolar bugs. Direção: flag Gradle para os companions.
 - **B-39 — Datagen de idioma num único provider com `if (locale)`.** Difícil de manter/estender para outros idiomas.
-- **B-40 — `@EventBusSubscriber` sem `bus`** em classes com eventos de mod bus. Ver §6.
+- **B-40 — `@EventBusSubscriber` sem `bus`** em classes com eventos de mod bus. Ver §6. **Revisão (build do `d45fdaf`):** não é bug. No NeoForge 21.1.268 `EventBusSubscriber.bus()` está `@Deprecated(forRemoval = true)` (aviso do compilador em `LunarPhysicsEvents.java:45` e `ModFuelEvents.java:12`); o barramento é escolhido pelo tipo do evento (`IModBusEvent` → mod bus). A direção certa é **remover** o `bus = ...` explícito, não acrescentar.
 
 ## 4. P3
 - **B-41** — Partícula criada no servidor (`CrimsonPlantBlock.java:96`), sem efeito.
@@ -183,6 +188,13 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 - **B-49** — O bioma "floresta escondida" aparece também na superfície (clima sem profundidade), apesar da intenção subterrânea.
 - **B-50** — O README fala em limite de 512 blocos do selador; o código usa 1.500 (`OxygenSealerBlockEntity.java:30`).
 
+## 4.1 Problemas introduzidos no upstream entre `fbca41a` e `d45fdaf`
+- **B-51 (P1) — IDs removidos sem alias.** `ancient_scrap_block` (bloco + item, `f557971`), `titanium_ingot` (`3d68366`) e `circuit_board_t1` (`dc36684`) saíram do registro sem `addAlias`. Mundos criados antes perdem esses itens (inventários, baús, máquinas) e o bloco vira ar. **Direção:** `ITEMS.addAlias(circuit_board_t1 → circuit_tier_1)`, `ITEMS.addAlias(titanium_ingot → titanium_iron_alloy_ingot)`, `BLOCKS.addAlias(ancient_scrap_block → scrap_block)` + alias do item do bloco; teste que carrega os IDs antigos. Custo zero para mundos novos.
+- **B-52 (P1) — Menu de pausa substituído à força.** `ClientEvents.onScreenOpen` troca todo `PauseScreen` completo por `LastPauseScreen` (`d45fdaf`). Mesmo problema da tela de título (B-12): some com botões que outros mods acrescentam ao menu de pausa (FancyMenu, mods que abrem configs ou relatórios a partir dali), e os textos são PT fixos (`Component.literal("VOLTAR AO JOGO")` etc.). **Direção:** config de cliente (padrão = comportamento atual, como D3), preservar botões adicionados por outros mods (ou decorar o `PauseScreen` vanilla via `ScreenEvent.Init.Post` em vez de trocar a tela), chaves de tradução.
+- **B-53 (P1, design) — Tanques T2, T3, T4 e eterno sem função.** Com o slot do traje aceitando só `oxygen_tank_basic` e o inventário fora do consumo (`ed5624a`), os outros 4 tanques não servem para respirar (só o eletrolisador ainda os recarrega). Provavelmente intencional ("Tier 1 suit accepts Tier 1 Oxygen Tank only", à espera de um traje T2), mas hoje são itens sem uso e o tanque eterno do criativo também não funciona no traje. **Direção:** decisão do usuário (D19 no guia).
+- **B-54 (P2) — Texto fixo novo.** `CircuitItem` escreve `Component.literal("Tech Tier " + roman)`; `LastPauseScreen` e `FabricationBenchScreen` ("ESTAÇÃO DE FABRICAÇÃO // EVA FAB") com PT fixo. Parte de B-11.
+- **B-55 (P3) — Combustível por evento em vez de data map.** `ModFuelEvents` define 32.000 ticks para `helium3_crystal` via `FurnaceFuelBurnTimeEvent`. Funciona, mas pack makers não conseguem mudar; o NeoForge 21.1 tem o data map `neoforge:furnace_fuels`. Parte de B-26.
+
 ## 5. Documentação × código (o código vale)
 | README/ROADMAP diz | Código tem |
 | :--- | :--- |
@@ -190,6 +202,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | `ilmenite_ingot`, `titanium_alloy_ingot` | não existem (há `titanium_ingot` e `titanium_iron_alloy_ingot`) |
 | `lunar_helium3_ore` | `helium3_ore` |
 | `spore_vent` | não existe |
+| README (desde `c5a262a`/`047c52e`): boss "grande robô" e estrutura de transmissão que revela o sinal para a Terra | não existem no `d45fdaf` |
 | Painel 24–64 FE/t de dia | sempre 16 FE/t na Lua (B-15) |
 | Selador até 512 blocos | 1.500 |
 | Porta com sensor de proximidade | só clique e redstone |
@@ -198,9 +211,9 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | ROADMAP: `LUNAR_SILICON_ORE`, `REINFORCED_HULL_PLATING`, `life_support_cell`, `stranded_astronaut`, `containment_emitter`, `purifier_torch`, `reinforced_eva_suit` | não existem |
 
 ## 6. Verificações pendentes (não foi possível executar o projeto)
-1. **O projeto compila?** Não confirmado. Primeira tarefa: `./gradlew build`.
-2. **`@EventBusSubscriber` sem `bus`** (`ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators`, `ClientEvents`): confirmar que o NeoForge 21.1.268 detecta o barramento pelo tipo do evento. Sinais de que funciona: entidades spawnam sem crash (atributos registrados), máquinas aceitam cabos (capabilities), tecla C abre a mochila (payload).
-3. **`AttachmentType.Builder#sync`**: confirmar existência no 21.1.268 e a política de envio (por `setData` ou agrupada).
+1. **O projeto compila?** ✔ **Sim** (`d45fdaf`, `./gradlew build` com JDK 25 no host e toolchain 21; 4 avisos de `bus()` depreciado). `./gradlew runData` também passa, **sem diff** em `src/generated`.
+2. **`@EventBusSubscriber` sem `bus`** (`ModCapabilities`, `ModEntityEvents`, `ModNetwork`, `DataGenerators`, `ClientEvents`): ✔ parcialmente confirmado — no 21.1.268 o atributo `bus` está depreciado para remoção, o que indica detecção automática pelo tipo do evento; o `runData` (que depende do `GatherDataEvent` de `DataGenerators`, sem `bus`) funcionou. Falta confirmar em jogo: Sinais de que funciona: entidades spawnam sem crash (atributos registrados), máquinas aceitam cabos (capabilities), tecla C abre a mochila (payload).
+3. **`AttachmentType.Builder#sync`**: ✔ existe (compila). Falta confirmar a política de envio (por `setData` ou agrupada).
 4. **Servidor dedicado sobe** (`runServer`) sem `NoClassDefFoundError` de classes de cliente (B-37).
 5. **B-31** (piscar de `POWERED`) e custo real da HUD (B-23): medir com o profiler Spark.
 6. **CTM com Sodium/Embeddium**: confirmar que o `HullPlatingBakedModel` (via `ModelData`) renderiza conectado.
@@ -214,6 +227,7 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | Spawns de outros mods na Lua | todos cancelados, inclusive ovos/invocações (B-08) |
 | Jade | escondido globalmente (B-10) |
 | Tela de título | substituída (B-12) |
+| Menu de pausa | substituído (B-52) |
 | JEI/EMI/REI | sem plugin: máquinas, blueprints e mecânicas invisíveis |
 | Tags `c:` | genéricas, sem subtags de material; receitas sem tags (B-29) |
 | Capabilities | FE e itens OK (Pipez/Mekanism/AE2/Create conseguem conectar), mas sem regras de slot (B-19); sem fluidos (O₂/H₂ não são fluidos) |
@@ -223,3 +237,26 @@ Cada item: **evidência** (onde), **impacto**, **direção de correção** e, qu
 | Biomas | lunares não estão em `#minecraft:is_overworld` (bom: mods de minério não poluem a Lua), mas não há tags próprias (`lastonthemoon:is_lunar`) para pack makers |
 | Configs | só cliente; nada para pack makers ajustarem |
 | Licença | All Rights Reserved (B-47) |
+
+## 8. Revisões
+
+### 8.1 Upstream `fbca41a` → `d45fdaf` (24 commits do dono do repositório, 13/12/2026)
+| Commit | Mudança | Efeito nesta base |
+| :--- | :--- | :--- |
+| `007d36c`, `5817474` | `.agent/rules/git-sync.md`: commitar e dar push direto na `main`, títulos de commit e textos do GitHub em português | conflita com o fluxo do guia (branch + PR, Conventional Commits em inglês) → decisão pendente em `docs/STATUS.md` |
+| `c5a262a`, `047c52e` | lore do README reescrita (cientista brasileiro sem nome, boss robô, sinal para a Terra) | §5; `ARQUITETURA_E_CODIGO.md` §1.3 |
+| `fe339ac`, `dc36684` | circuitos `circuit_tier_1..5` (`CircuitItem`, receitas, tag `lastonthemoon:circuits`); `circuit_board_t1` removido | B-02, B-51, B-54 |
+| `f557971` | `ancient_scrap_block` removido (nave, outpost e ping sísmico passam a usar `scrap_block`) | B-51 |
+| `8ac906e` | `helium3_crystal`: textura, 2 tooltips, combustível de fornalha 32.000 ticks (`ModFuelEvents`), `helium3_dust` → cristal na fornalha | B-55 |
+| `d9652cc` | bancada de fabricação com `FACING`, modelo emissivo, nome "Estação de Fabricação" | `SISTEMAS_E_NUMEROS.md` §3 |
+| `487a150` | raridade dos módulos, tag `lastonthemoon:equipment_modules` (`ModItemTagProvider`) | `SISTEMAS_E_NUMEROS.md` §5 |
+| `ed5624a` | slot de O₂ do traje só aceita `oxygen_tank_basic`; tanques do inventário deixam de ser consumidos; HUD soma só pulmão + traje | B-36, B-53; `SISTEMAS_E_NUMEROS.md` §2.1 |
+| `3d68366` | `titanium_ingot` removido; tudo usa `titanium_iron_alloy_ingot`; bloco de titânio = 9 ligas | B-14 resolvido, B-51 |
+| `3bf4d04` | HUD: termômetro com `fillGradient`, `disableCull` nas primitivas | — |
+| `d45fdaf` | `LastPauseScreen` substitui o menu de pausa | B-52 |
+| demais | texturas novas (sem mudança de ID) | — |
+
+### 8.2 Verificações feitas na Fase 0
+- `./gradlew build` e `./gradlew runData` passam no `d45fdaf`; `runData` não gera diff (o `src/generated` commitado está em dia).
+- Reachability refeita com as listas atualizadas para o `d45fdaf`: 17 itens inalcançáveis (B-02).
+- B-40 revisado (não é bug; `bus` depreciado).

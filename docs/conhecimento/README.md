@@ -6,12 +6,13 @@
 | Campo | Valor |
 | :--- | :--- |
 | Snapshot auditado | commit `fbca41a` (branch `main`), 13/12/2026 |
+| Atualizado para | commit `d45fdaf` (24 commits do SamuelFonsecaUp em 13/12/2026: circuitos T1–T5, remoção de 3 IDs, O₂ só pelo slot do traje, menu de pausa próprio, texturas novas). Ver `DIAGNOSTICO.md` §8 "Revisões". |
 | Repositório | `https://github.com/SamuelFonsecaUp/Last-on-the-Moon` (dono: SamuelFonsecaUp) |
 | Stack | Minecraft 1.21.1 · NeoForge 21.1.268 · Java 21 · ModDevGradle 2.0.150 · Gradle 9.2.1 · Parchment 2024.11.17 · GeckoLib 4.9.6 |
 | Mod ID | `lastonthemoon` · pacote `com.samtche.lastonthemoon` · classe principal `LunaDesolate` |
-| Tamanho | 135 classes Java, ~17.500 linhas; ~1.300 arquivos no total |
+| Tamanho | 143 arquivos Java (139 no `fbca41a`), ~17.900 linhas; ~1.300 arquivos no total |
 | Método da auditoria | leitura integral de todo o código Java, recursos escritos à mão e gerados, build scripts, docs e CI; scripts de checagem (lang, IDs, alcançabilidade de itens) |
-| Não verificado em execução | o projeto **não foi compilado nem executado** durante a auditoria (o Gradle 9.2.1 ainda estava sendo baixado pelo IntelliJ). Tudo aqui vem de leitura de código. Ver `DIAGNOSTICO.md` §6 "Verificações pendentes". |
+| Verificado em execução | `./gradlew build` e `./gradlew runData` passam no `d45fdaf` (runData sem diff em `src/generated`). Jogo ainda não executado: ver `DIAGNOSTICO.md` §6 "Verificações pendentes". |
 
 ## Arquivos desta base
 
@@ -27,13 +28,14 @@
 
 - **O que é:** mod de sobrevivência "hard sci-fi" na Lua. O jogador cai com a nave S.V. Brasílis, precisa de oxigênio (pulmão + tanques + traje EVA), pressurizar salas (Selador de O₂ com flood-fill), gerar energia FE, processar recursos lunares e enfrentar a Corrupção Carmesim.
 - **A Lua NÃO é uma dimensão própria.** É um *world preset* (`lastonthemoon:lunar_world`) que substitui o Overworld. "Estar na Lua" = o dimension type do nível usa os efeitos `lastonthemoon:lunar_sky`.
-- **Estado real:** protótipo funcional, gerado às pressas com IA. Muito conteúdo (57 blocos, 47 itens, 8 entidades, 12 block entities), mas com bugs graves: **15 itens impossíveis de obter em sobrevivência** (o `raw_silicon` não tem fonte), exploit de O₂ infinito no menu do traje, estufa hidropônica que nunca liga, estado global estático de salas pressurizadas, CI quebrado, textos hardcoded PT/EN, integrações hostis a modpacks (esconde o Jade, substitui a tela de título, cancela spawns de outros mods).
+- **Estado real:** protótipo funcional, gerado às pressas com IA. Muito conteúdo (56 blocos, 50 itens, 8 entidades, 12 block entities no `d45fdaf`), mas com bugs graves: **17 itens impossíveis de obter em sobrevivência** (o `raw_silicon` não tem fonte), exploit de O₂ infinito no menu do traje, estufa hidropônica que nunca liga, estado global estático de salas pressurizadas, CI quebrado, textos hardcoded PT/EN, integrações hostis a modpacks (esconde o Jade, substitui a tela de título e o menu de pausa, cancela spawns de outros mods).
 - **Sem testes, sem config de servidor, sem tags próprias, sem JEI.** Quase tudo é hardcoded em Java.
 
 ## Regras de ouro para quem for mexer
 
-1. IDs de registro e chaves NBT são contrato com os mundos salvos. Nunca renomeie/remova sem alias e migração (lista completa em `SISTEMAS_E_NUMEROS.md` §8 e §9).
+1. IDs de registro e chaves NBT são contrato com os mundos salvos. Nunca renomeie/remova sem alias e migração (lista completa em `SISTEMAS_E_NUMEROS.md` §8 e §9). Três IDs já foram removidos sem alias no upstream (`DIAGNOSTICO.md` B-51).
 2. Os números de `SISTEMAS_E_NUMEROS.md` são o comportamento atual. Mudou um número? É mudança de balanceamento: precisa de decisão do usuário ou de estar registrada como correção de bug.
 3. O README.md e o ROADMAP.md da raiz **estão desatualizados** em vários pontos (IDs que não existem, números errados). O código é a fonte da verdade. Ver `DIAGNOSTICO.md` §5.
 4. `.agent/rules/workflow.md` é uma regra do agente anterior (Antigravity): manda só executar a etapa `[EM ANDAMENTO]` do ROADMAP e parar até a palavra "APROVADO". O guia de reestruturação substitui esse fluxo para o trabalho de overhaul; atualize esse arquivo na Fase 0 com aprovação do usuário.
+   `.agent/rules/git-sync.md` (do dono do repositório, 13/12/2026) manda commitar direto na `main` com títulos em português. Isso conflita com o fluxo do guia (branch + PR, Conventional Commits em inglês); o conflito está registrado em `docs/STATUS.md` como decisão pendente.
 5. Mantenha esta base atualizada: quem mudar comportamento, atualize o arquivo correspondente aqui no mesmo PR.
