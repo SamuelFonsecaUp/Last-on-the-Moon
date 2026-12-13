@@ -5,6 +5,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Teste `SurvivalReachabilityTest` (roda no `build` e no CI): calcula o que dá para obter em sobrevivência na Lua, modelando bancadas, fornalhas, máquinas com energia e o nível de ferramenta de cada bloco. Substitui o script `docs/conhecimento/scripts/reachability.py`. Revelou o B-58.
 - Testes JUnit no runtime de testes do ModDevGradle: `RegistryBaselineTest` (nenhum ID registrado pode sumir; baseline em `docs/baseline/registry-ids.json`) e `LanguageCompletenessTest` (`en_us` = `pt_br`, todo bloco/item/entidade com nome).
 - GameTests em `src/gametest` (não vão para o jar), rodados no CI: selador sela sala fechada e detecta vazamento, eletrolisador converte gelo em hidrogênio, máquinas rodam no servidor dedicado.
 - Propriedade Gradle `companion_mods` (padrão `true`) para rodar o jogo de desenvolvimento sem Sodium, Iris, JEI etc.

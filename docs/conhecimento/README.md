@@ -21,7 +21,7 @@
 | [`ARQUITETURA_E_CODIGO.md`](ARQUITETURA_E_CODIGO.md) | Build, estrutura de pastas, ciclo de vida, referência classe por classe (o que faz, com quem fala, armadilhas), recursos/datagen. |
 | [`SISTEMAS_E_NUMEROS.md`](SISTEMAS_E_NUMEROS.md) | Como cada sistema de jogo funciona hoje, com todos os números (baseline para "zero regressão"), inventário completo de IDs, entidades, máquinas, receitas, worldgen, NBT. |
 | [`DIAGNOSTICO.md`](DIAGNOSTICO.md) | Todos os problemas encontrados (P0–P3) com `arquivo:linha`, impacto e direção de correção; análise de progressão (itens impossíveis de obter); compatibilidade com modpacks; divergências docs×código; verificações pendentes. |
-| [`scripts/reachability.py`](scripts/reachability.py) | Script que calcula quais itens são obtíveis em sobrevivência a partir de receitas, loot e fontes conhecidas. Rode de novo após mudar receitas/loot. |
+| `src/test/.../progression/SurvivalReachabilityTest.java` | Teste (JUnit, roda no CI) que calcula quais itens são obtíveis em sobrevivência a partir do baú inicial, worldgen, mobs, receitas (com a bancada que cada tipo exige), loot com o nível de ferramenta, máquinas e blueprints. Substituiu o antigo `scripts/reachability.py`. |
 | [`../agentes/GUIA_REESTRUTURACAO.md`](../agentes/GUIA_REESTRUTURACAO.md) | Prompt-guia para o agente que vai reestruturar o mod (regras, arquitetura alvo, plano por fases). |
 
 ## Resumo em 30 segundos
