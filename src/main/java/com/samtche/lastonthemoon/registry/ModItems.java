@@ -178,6 +178,19 @@ public final class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.SELENITE_WEAVER, 0x1E293B, 0x22D3EE, new Item.Properties())
     );
 
+    public static final DeferredItem<Item> THERMAL_BERRY = ITEMS.register(
+            "thermal_berry",
+            () -> new Item(new Item.Properties()
+                    .rarity(Rarity.UNCOMMON)
+                    .food(new net.minecraft.world.food.FoodProperties.Builder()
+                            .nutrition(2)
+                            .saturationModifier(0.4F)
+                            .alwaysEdible()
+                            .effect(() -> new net.minecraft.world.effect.MobEffectInstance(
+                                    net.minecraft.world.effect.MobEffects.REGENERATION, 160, 0), 1.0F)
+                            .build()))
+    );
+
     public static final DeferredItem<DeferredSpawnEggItem> SPORE_LURE_SPAWN_EGG = ITEMS.register(
             "spore_lure_spawn_egg",
             () -> new DeferredSpawnEggItem(ModEntities.SPORE_LURE, 0x2A4A45, 0x00E5FF, new Item.Properties())

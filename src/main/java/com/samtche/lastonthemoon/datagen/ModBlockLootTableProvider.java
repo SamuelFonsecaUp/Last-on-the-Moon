@@ -75,7 +75,19 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SPORE_LANTERN_MUSHROOM.get());
         dropSelf(ModBlocks.GLOWING_SELENITE_VINES.get());
         dropOther(ModBlocks.GLOWING_SELENITE_VINES_PLANT.get(), ModBlocks.GLOWING_SELENITE_VINES.get());
-        dropSelf(ModBlocks.THERMAL_BERRY_BUSH.get());
+        var fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        add(ModBlocks.THERMAL_BERRY_BUSH.get(), block -> createSelfDropDispatchTable(
+                block,
+                this.hasSilkTouch().or(net.minecraft.world.level.storage.loot.predicates.MatchTool.toolMatches(
+                        net.minecraft.advancements.critereon.ItemPredicate.Builder.item()
+                                .of(net.neoforged.neoforge.common.Tags.Items.TOOLS_SHEAR))),
+                applyExplosionDecay(
+                        block,
+                        LootItem.lootTableItem(ModItems.THERMAL_BERRY.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 3.0F)))
+                                .apply(ApplyBonusCount.addUniformBonusCount(fortune))
+                )
+        ));
         dropSelf(ModBlocks.SELENITE_SOIL.get());
         dropSelf(ModBlocks.GEOTHERMAL_VENT.get());
 

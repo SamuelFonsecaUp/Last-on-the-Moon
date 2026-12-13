@@ -158,7 +158,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("layer0", modLoc("item/glowing_selenite_vines"));
 
         ModelFile thermalBerryBushModel = models().getExistingFile(modLoc("block/thermal_berry_bush"));
-        simpleBlockWithItem(ModBlocks.THERMAL_BERRY_BUSH.get(), thermalBerryBushModel);
+        getVariantBuilder(ModBlocks.THERMAL_BERRY_BUSH.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(thermalBerryBushModel).build());
+        simpleBlockItem(ModBlocks.THERMAL_BERRY_BUSH.get(), thermalBerryBushModel);
 
         ModelFile airlockParticleModel = models().getBuilder("block/spaceship_airlock_door")
                 .texture("particle", modLoc("block/spaceship_airlock_door"));

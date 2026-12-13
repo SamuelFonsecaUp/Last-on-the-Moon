@@ -59,6 +59,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.GRAV_DAMPER_MODULE.get());
         basicItem(ModItems.SEISMIC_PING_MODULE.get());
         basicItem(ModItems.SCANNER_MODULE.get());
+        basicItem(ModItems.THERMAL_BERRY.get());
         withExistingParent(ModItems.LUNAR_CRAWLER_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.RESONANCE_CYST_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.CORRUPTED_DRILL_DRONE_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));

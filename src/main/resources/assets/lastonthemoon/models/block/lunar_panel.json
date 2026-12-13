@@ -1,201 +1,197 @@
 {
-  "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "particle": "lastonthemoon:block/lunar_panel",
-    "tex": "lastonthemoon:block/lunar_panel",
-    "glow": "lastonthemoon:block/lunar_panel_e"
-  },
-  "elements": [
-    {
-      "name": "base_trim",
-      "from": [0, 0, 0],
-      "to": [16, 2, 16],
-      "faces": {
-        "north": { "uv": [8, 12, 16, 16], "texture": "#tex", "cullface": "north" },
-        "east":  { "uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "east" },
-        "south": { "uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "south" },
-        "west":  { "uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "west" },
-        "up":    { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "down":  { "uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "down" }
-      }
-    },
-    {
-      "name": "base_trim_led_glow",
-      "from": [0, 0, 0],
-      "to": [16, 2, 16],
-      "shade": false,
-      "neoforge_data": { "block_light": 15, "sky_light": 15 },
-      "faces": {
-        "north": { "uv": [8, 12, 16, 16], "texture": "#glow", "cullface": "north" }
-      }
-    },
-    {
-      "name": "base_plate",
-      "from": [0.5, 2, 0.5],
-      "to": [15.5, 4.5, 15.5],
-      "faces": {
-        "north": { "uv": [0, 6, 8, 8], "texture": "#tex" },
-        "east":  { "uv": [0, 6, 8, 8], "texture": "#tex" },
-        "south": { "uv": [0, 6, 8, 8], "texture": "#tex" },
-        "west":  { "uv": [0, 6, 8, 8], "texture": "#tex" },
-        "up":    { "uv": [0, 0, 8, 8], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "central_unit",
-      "from": [4, 4.5, 4],
-      "to": [12, 8.5, 12],
-      "faces": {
-        "north": { "uv": [0, 0, 8, 8], "texture": "#tex" },
-        "east":  { "uv": [8, 8, 16, 12], "texture": "#tex" },
-        "south": { "uv": [0, 0, 8, 8], "texture": "#tex" },
-        "west":  { "uv": [8, 8, 16, 12], "texture": "#tex" },
-        "up":    { "uv": [0, 8, 8, 12], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "conduit_front",
-      "from": [7.25, 4.5, 3.6],
-      "to": [8.75, 9.2, 4.4],
-      "faces": {
-        "north": { "uv": [0, 12, 8, 16], "texture": "#tex" },
-        "east":  { "uv": [0, 12, 8, 16], "texture": "#tex" },
-        "west":  { "uv": [0, 12, 8, 16], "texture": "#tex" },
-        "up":    { "uv": [0, 12, 8, 16], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "conduit_front_glow",
-      "from": [7.25, 4.5, 3.6],
-      "to": [8.75, 9.2, 4.4],
-      "shade": false,
-      "neoforge_data": { "block_light": 15, "sky_light": 15 },
-      "faces": {
-        "north": { "uv": [0, 12, 8, 16], "texture": "#glow" },
-        "east":  { "uv": [0, 12, 8, 16], "texture": "#glow" },
-        "west":  { "uv": [0, 12, 8, 16], "texture": "#glow" },
-        "up":    { "uv": [0, 12, 8, 16], "texture": "#glow" }
-      }
-    },
-    {
-      "name": "strut_fl",
-      "from": [1.5, 4.5, 2.5],
-      "to": [3, 12.2, 4],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [2.25, 4.5, 3.25] },
-      "faces": {
-        "north": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "east":  { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "south": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "west":  { "uv": [0, 8, 8, 12], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "strut_fr",
-      "from": [13, 4.5, 2.5],
-      "to": [14.5, 12.2, 4],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [13.75, 4.5, 3.25] },
-      "faces": {
-        "north": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "east":  { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "south": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "west":  { "uv": [0, 8, 8, 12], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "strut_bl",
-      "from": [1.5, 4.5, 12],
-      "to": [3, 14.5, 13.5],
-      "rotation": { "angle": 22.5, "axis": "x", "origin": [2.25, 4.5, 12.75] },
-      "faces": {
-        "north": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "east":  { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "south": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "west":  { "uv": [0, 8, 8, 12], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "strut_br",
-      "from": [13, 4.5, 12],
-      "to": [14.5, 14.5, 13.5],
-      "rotation": { "angle": 22.5, "axis": "x", "origin": [13.75, 4.5, 12.75] },
-      "faces": {
-        "north": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "east":  { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "south": { "uv": [0, 8, 8, 12], "texture": "#tex" },
-        "west":  { "uv": [0, 8, 8, 12], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "solar_frame",
-      "from": [0, 10.5, 0.5],
-      "to": [16, 12, 15.5],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 11.25, 8] },
-      "faces": {
-        "north": { "uv": [0, 0, 8, 2], "texture": "#tex" },
-        "east":  { "uv": [0, 0, 8, 2], "texture": "#tex" },
-        "south": { "uv": [0, 0, 8, 2], "texture": "#tex" },
-        "west":  { "uv": [0, 0, 8, 2], "texture": "#tex" },
-        "up":    { "uv": [0, 0, 8, 8], "texture": "#tex" },
-        "down":  { "uv": [0, 8, 8, 12], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "solar_cells",
-      "from": [1, 11.6, 1.5],
-      "to": [15, 12.2, 14.5],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 11.25, 8] },
-      "faces": {
-        "up":    { "uv": [8, 0, 16, 8], "texture": "#tex" },
-        "north": { "uv": [8, 0, 16, 1], "texture": "#tex" },
-        "south": { "uv": [8, 0, 16, 1], "texture": "#tex" },
-        "east":  { "uv": [8, 0, 16, 1], "texture": "#tex" },
-        "west":  { "uv": [8, 0, 16, 1], "texture": "#tex" }
-      }
-    },
-    {
-      "name": "corner_led_nw",
-      "from": [0.2, 12, 0.7],
-      "to": [1.4, 12.4, 1.9],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 11.25, 8] },
-      "shade": false,
-      "neoforge_data": { "block_light": 15, "sky_light": 15 },
-      "faces": {
-        "up": { "uv": [0, 12, 8, 16], "texture": "#glow" }
-      }
-    },
-    {
-      "name": "corner_led_ne",
-      "from": [14.6, 12, 0.7],
-      "to": [15.8, 12.4, 1.9],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 11.25, 8] },
-      "shade": false,
-      "neoforge_data": { "block_light": 15, "sky_light": 15 },
-      "faces": {
-        "up": { "uv": [0, 12, 8, 16], "texture": "#glow" }
-      }
-    },
-    {
-      "name": "corner_led_sw",
-      "from": [0.2, 12, 14.1],
-      "to": [1.4, 12.4, 15.3],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 11.25, 8] },
-      "shade": false,
-      "neoforge_data": { "block_light": 15, "sky_light": 15 },
-      "faces": {
-        "up": { "uv": [0, 12, 8, 16], "texture": "#glow" }
-      }
-    },
-    {
-      "name": "corner_led_se",
-      "from": [14.6, 12, 14.1],
-      "to": [15.8, 12.4, 15.3],
-      "rotation": { "angle": -22.5, "axis": "x", "origin": [8, 11.25, 8] },
-      "shade": false,
-      "neoforge_data": { "block_light": 15, "sky_light": 15 },
-      "faces": {
-        "up": { "uv": [0, 12, 8, 16], "texture": "#glow" }
-      }
-    }
-  ]
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/block",
+	"render_type": "minecraft:cutout",
+	"textures": {
+		"particle": "lastonthemoon:block/lunar_panel",
+		"tex": "lastonthemoon:block/lunar_panel",
+		"glow": "lastonthemoon:block/lunar_panel_e"
+	},
+	"elements": [
+		{
+			"name": "base_trim",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"faces": {
+				"north": {"uv": [8, 12, 16, 16], "texture": "#tex", "cullface": "north"},
+				"east": {"uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "east"},
+				"south": {"uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "south"},
+				"west": {"uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "west"},
+				"up": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"down": {"uv": [0, 8, 8, 12], "texture": "#tex", "cullface": "down"}
+			}
+		},
+		{
+			"name": "base_trim_led_glow",
+			"from": [0, 0, 0],
+			"to": [16, 2, 16],
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {"uv": [8, 12, 16, 16], "texture": "#glow", "cullface": "north"}
+			}
+		},
+		{
+			"name": "base_plate",
+			"from": [0.5, 2, 0.5],
+			"to": [15.5, 4.5, 15.5],
+			"faces": {
+				"north": {"uv": [0, 6, 8, 8], "texture": "#tex"},
+				"east": {"uv": [0, 6, 8, 8], "texture": "#tex"},
+				"south": {"uv": [0, 6, 8, 8], "texture": "#tex"},
+				"west": {"uv": [0, 6, 8, 8], "texture": "#tex"},
+				"up": {"uv": [0, 0, 8, 8], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "central_unit",
+			"from": [4, 4.5, 4],
+			"to": [12, 8.5, 12],
+			"faces": {
+				"north": {"uv": [0, 0, 8, 8], "texture": "#tex"},
+				"east": {"uv": [8, 8, 16, 12], "texture": "#tex"},
+				"south": {"uv": [0, 0, 8, 8], "texture": "#tex"},
+				"west": {"uv": [8, 8, 16, 12], "texture": "#tex"},
+				"up": {"uv": [0, 8, 8, 12], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "conduit_front",
+			"from": [7.25, 4.5, 3.6],
+			"to": [8.75, 9.2, 4.4],
+			"faces": {
+				"north": {"uv": [0, 12, 8, 16], "texture": "#tex"},
+				"east": {"uv": [0, 12, 8, 16], "texture": "#tex"},
+				"west": {"uv": [0, 12, 8, 16], "texture": "#tex"},
+				"up": {"uv": [0, 12, 8, 16], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "conduit_front_glow",
+			"from": [7.25, 4.5, 3.6],
+			"to": [8.75, 9.2, 4.4],
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {"uv": [0, 12, 8, 16], "texture": "#glow"},
+				"east": {"uv": [0, 12, 8, 16], "texture": "#glow"},
+				"west": {"uv": [0, 12, 8, 16], "texture": "#glow"},
+				"up": {"uv": [0, 12, 8, 16], "texture": "#glow"}
+			}
+		},
+		{
+			"name": "strut_fl",
+			"from": [1.5, 1.5, 4.5],
+			"to": [3, 9.2, 6],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [2.25, 1.5, 5.25]},
+			"faces": {
+				"north": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"east": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"south": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"west": {"uv": [0, 8, 8, 12], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "strut_fr",
+			"from": [13, 1.5, 4.5],
+			"to": [14.5, 9.2, 6],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [13.75, 1.5, 5.25]},
+			"faces": {
+				"north": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"east": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"south": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"west": {"uv": [0, 8, 8, 12], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "strut_bl",
+			"from": [1.5, 3.5, 10],
+			"to": [3, 14.5, 11.5],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [2.25, 4.5, 10.75]},
+			"faces": {
+				"north": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"east": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"south": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"west": {"uv": [0, 8, 8, 12], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "strut_br",
+			"from": [13, 3.5, 10],
+			"to": [14.5, 14.5, 11.5],
+			"rotation": {"angle": 22.5, "axis": "x", "origin": [13.75, 4.5, 10.75]},
+			"faces": {
+				"north": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"east": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"south": {"uv": [0, 8, 8, 12], "texture": "#tex"},
+				"west": {"uv": [0, 8, 8, 12], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "solar_frame",
+			"from": [0, 10.5, 0.5],
+			"to": [16, 12, 15.5],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 11.25, 8]},
+			"faces": {
+				"north": {"uv": [0, 0, 8, 2], "texture": "#tex"},
+				"east": {"uv": [0, 0, 8, 2], "texture": "#tex"},
+				"south": {"uv": [0, 0, 8, 2], "texture": "#tex"},
+				"west": {"uv": [0, 0, 8, 2], "texture": "#tex"},
+				"up": {"uv": [0, 0, 8, 8], "texture": "#tex"},
+				"down": {"uv": [0, 8, 8, 12], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "solar_cells",
+			"from": [1, 11.6, 1.5],
+			"to": [15, 12.2, 14.5],
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 11.25, 8]},
+			"faces": {
+				"north": {"uv": [8, 0, 16, 1], "texture": "#tex"},
+				"east": {"uv": [8, 0, 16, 1], "texture": "#tex"},
+				"south": {"uv": [8, 0, 16, 1], "texture": "#tex"},
+				"west": {"uv": [8, 0, 16, 1], "texture": "#tex"},
+				"up": {"uv": [8, 0, 16, 8], "texture": "#tex"}
+			}
+		},
+		{
+			"name": "corner_led_nw",
+			"from": [0.2, 12, 0.7],
+			"to": [1.4, 12.4, 1.9],
+			"shade_direction_override": "up",
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 11.25, 8]},
+			"faces": {
+				"up": {"uv": [0, 12, 8, 16], "texture": "#glow"}
+			}
+		},
+		{
+			"name": "corner_led_ne",
+			"from": [14.6, 12, 0.7],
+			"to": [15.8, 12.4, 1.9],
+			"shade_direction_override": "up",
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 11.25, 8]},
+			"faces": {
+				"up": {"uv": [0, 12, 8, 16], "texture": "#glow"}
+			}
+		},
+		{
+			"name": "corner_led_sw",
+			"from": [0.2, 12, 14.1],
+			"to": [1.4, 12.4, 15.3],
+			"shade_direction_override": "up",
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 11.25, 8]},
+			"faces": {
+				"up": {"uv": [0, 12, 8, 16], "texture": "#glow"}
+			}
+		},
+		{
+			"name": "corner_led_se",
+			"from": [14.6, 12, 14.1],
+			"to": [15.8, 12.4, 15.3],
+			"shade_direction_override": "up",
+			"rotation": {"angle": -22.5, "axis": "x", "origin": [8, 11.25, 8]},
+			"faces": {
+				"up": {"uv": [0, 12, 8, 16], "texture": "#glow"}
+			}
+		}
+	]
 }
