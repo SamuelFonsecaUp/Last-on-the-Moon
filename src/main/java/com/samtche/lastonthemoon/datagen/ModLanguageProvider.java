@@ -117,7 +117,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.LUNAR_ICE_SHARD, "Estilhaço de Gelo Lunar");
             addItem(ModItems.DISTILLED_WATER_CELL, "Célula de Água Destilada");
             addItem(ModItems.COSMIC_WAFER, "Célula de Captação Cósmica");
-            addItem(ModItems.CIRCUIT_BOARD_T1, "Placa de Circuito Tier 1");
             addItem(ModItems.CIRCUIT_TIER_1, "Placa de Circuito Nível 1");
             addItem(ModItems.CIRCUIT_TIER_2, "Placa de Circuito Nível 2");
             addItem(ModItems.CIRCUIT_TIER_3, "Placa de Circuito Nível 3");
@@ -261,7 +260,6 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.LUNAR_ICE_SHARD, "Lunar Ice Shard");
             addItem(ModItems.DISTILLED_WATER_CELL, "Distilled Water Cell");
             addItem(ModItems.COSMIC_WAFER, "Cosmic Collector Wafer");
-            addItem(ModItems.CIRCUIT_BOARD_T1, "Circuit Board Tier 1");
             addItem(ModItems.CIRCUIT_TIER_1, "Tier 1 Circuit Board");
             addItem(ModItems.CIRCUIT_TIER_2, "Tier 2 Circuit Board");
             addItem(ModItems.CIRCUIT_TIER_3, "Tier 3 Circuit Board");

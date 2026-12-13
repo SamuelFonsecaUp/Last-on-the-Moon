@@ -279,15 +279,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_silicon_ingot", has(ModItems.SILICON_INGOT.get()))
                 .save(output);
 
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_BOARD_T1.get())
-                .pattern("MSM")
-                .pattern(" C ")
-                .define('S', ModItems.SILICON_INGOT.get())
-                .define('M', ModItems.SCRAP_METAL.get())
-                .define('C', ModItems.CRIMSON_SHARD.get())
-                .unlockedBy("has_silicon_ingot", has(ModItems.SILICON_INGOT.get()))
-                .save(output);
-
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.CIRCUIT_TIER_1.get())
                 .pattern("MSM")
                 .pattern("RIR")
@@ -359,11 +350,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("IGI")
                 .pattern("TBT")
                 .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('I', ModItems.OXYGEN_TANK_BASIC.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
                 .define('B', Items.IRON_BLOCK)
-                .unlockedBy("has_circuit_board_t1", has(ModItems.CIRCUIT_BOARD_T1.get()))
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.ELECTROLYZER.get())
@@ -371,10 +362,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("W W")
                 .pattern("TBT")
                 .define('T', ModItems.TITANIUM_INGOT.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('W', Items.COPPER_INGOT)
                 .define('B', ModBlocks.REINFORCED_HULL_CLADDING.get())
-                .unlockedBy("has_circuit_board_t1", has(ModItems.CIRCUIT_BOARD_T1.get()))
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.ELECTROSTATIC_SEPARATOR.get())
@@ -382,7 +373,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("RHR")
                 .pattern("ABA")
                 .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('R', Items.REDSTONE_BLOCK)
                 .define('H', ModBlocks.REINFORCED_HULL_CLADDING.get())
                 .define('B', Items.COPPER_BLOCK)
@@ -396,8 +387,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('G', ModBlocks.LUNAR_GLASS.get())
                 .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
                 .define('D', Items.DIRT)
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
-                .unlockedBy("has_circuit_board_t1", has(ModItems.CIRCUIT_BOARD_T1.get()))
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.COSMIC_COLLECTOR.get())
@@ -406,7 +397,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern(" T ")
                 .define('W', ModItems.COSMIC_WAFER.get())
                 .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('T', ModBlocks.REINFORCED_HULL_CLADDING.get())
                 .unlockedBy("has_cosmic_wafer", has(ModItems.COSMIC_WAFER.get()))
                 .save(output);
@@ -416,11 +407,11 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("BFB")
                 .pattern("AHA")
                 .define('A', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('B', Items.COPPER_INGOT)
                 .define('F', Items.BLAST_FURNACE)
                 .define('H', ModBlocks.REINFORCED_HULL_CLADDING.get())
-                .unlockedBy("has_circuit_board_t1", has(ModItems.CIRCUIT_BOARD_T1.get()))
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
                 .save(output);
 
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.CRIMSON_RTG_GENERATOR.get())
@@ -428,7 +419,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("RSR")
                 .pattern("THT")
                 .define('T', ModBlocks.TITANIUM_BLOCK.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('R', ModItems.CRIMSON_SHARD.get())
                 .define('S', ModItems.SILICON_INGOT.get())
                 .define('H', ModBlocks.REINFORCED_HULL_CLADDING.get())
@@ -440,7 +431,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("MTM")
                 .pattern("BMB")
                 .define('S', ModItems.SILICON_INGOT.get())
-                .define('C', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('C', ModItems.CIRCUIT_TIER_1.get())
                 .define('M', ModItems.SCRAP_METAL.get())
                 .define('T', Items.CRAFTING_TABLE)
                 .define('B', ModBlocks.LUNAR_BASALT.get())
@@ -550,9 +541,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 .pattern("TCT")
                 .define('S', ModItems.SILICON_INGOT.get())
                 .define('G', ModBlocks.LUNAR_GLASS.get())
-                .define('T', ModItems.CIRCUIT_BOARD_T1.get())
+                .define('T', ModItems.CIRCUIT_TIER_1.get())
                 .define('C', ModItems.SCRAP_METAL.get())
-                .unlockedBy("has_circuit_board_t1", has(ModItems.CIRCUIT_BOARD_T1.get()))
+                .unlockedBy("has_circuit_tier_1", has(ModItems.CIRCUIT_TIER_1.get()))
                 .save(output);
 
         // --- Stonecutting ---

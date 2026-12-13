@@ -34,7 +34,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.LUNAR_ICE_SHARD.get());
         basicItem(ModItems.DISTILLED_WATER_CELL.get());
         basicItem(ModItems.COSMIC_WAFER.get());
-        basicItem(ModItems.CIRCUIT_BOARD_T1.get());
         basicItem(ModItems.CIRCUIT_TIER_1.get());
         basicItem(ModItems.CIRCUIT_TIER_2.get());
         basicItem(ModItems.CIRCUIT_TIER_3.get());

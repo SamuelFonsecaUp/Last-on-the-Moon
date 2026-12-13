@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_circuit_board_t1": {
+    "has_circuit_tier_1": {
       "conditions": {
         "items": [
           {
-            "items": "lastonthemoon:circuit_board_t1"
+            "items": "lastonthemoon:circuit_tier_1"
           }
         ]
       },
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_circuit_board_t1"
+      "has_circuit_tier_1"
     ]
   ],
   "rewards": {

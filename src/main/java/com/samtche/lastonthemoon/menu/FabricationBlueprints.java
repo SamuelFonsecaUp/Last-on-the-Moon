@@ -134,8 +134,8 @@ public final class FabricationBlueprints {
                             new IngredientCost(ModItems.TITANIUM_IRON_ALLOY_INGOT, 4)
                     )),
             // Equipment blueprints (extensible for future Tier 2 suits & gadgets)
-            new Blueprint("circuit_board_t1", Category.EQUIPMENT,
-                    ModItems.CIRCUIT_BOARD_T1, 1,
+            new Blueprint("circuit_tier_1", Category.EQUIPMENT,
+                    ModItems.CIRCUIT_TIER_1, 1,
                     List.of(
                             new IngredientCost(ModItems.SILICON_INGOT, 1),
                             new IngredientCost(ModItems.SCRAP_METAL, 2),
@@ -151,7 +151,7 @@ public final class FabricationBlueprints {
             new Blueprint("drone_battery", Category.EQUIPMENT,
                     ModItems.DRONE_BATTERY, 1,
                     List.of(
-                            new IngredientCost(ModItems.CIRCUIT_BOARD_T1, 1),
+                            new IngredientCost(ModItems.CIRCUIT_TIER_1, 1),
                             new IngredientCost(ModItems.REFINED_CARBON_INGOT, 2),
                             new IngredientCost(ModItems.CRIMSON_SHARD, 1)
                     ))

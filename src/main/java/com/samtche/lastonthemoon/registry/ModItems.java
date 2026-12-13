@@ -62,7 +62,6 @@ public final class ModItems {
     public static final DeferredItem<Item> LUNAR_ICE_SHARD = ITEMS.registerSimpleItem("lunar_ice_shard");
     public static final DeferredItem<Item> DISTILLED_WATER_CELL = ITEMS.registerSimpleItem("distilled_water_cell");
     public static final DeferredItem<Item> COSMIC_WAFER = ITEMS.registerSimpleItem("cosmic_wafer");
-    public static final DeferredItem<Item> CIRCUIT_BOARD_T1 = ITEMS.registerSimpleItem("circuit_board_t1");
     public static final DeferredItem<com.samtche.lastonthemoon.item.CircuitItem> CIRCUIT_TIER_1 = ITEMS.register(
             "circuit_tier_1",
             () -> new com.samtche.lastonthemoon.item.CircuitItem(1, new Item.Properties().rarity(Rarity.COMMON))
