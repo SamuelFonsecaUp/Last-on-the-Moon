@@ -1,7 +1,21 @@
-# 🌑 Last on the Moon (`lastonthemoon`)
+<div align="center">
+  <img src="src/main/resources/assets/lastonthemoon/textures/gui/title/lastonthemoon_logo.png" alt="Last on the Moon Logo" width="460" />
 
-> **Minecraft 1.21.1 · NeoForge · Java 21**  
-> Mod de sobrevivência espacial *hardcore sci-fi* focado em exploração lunar, pressurização atmosférica, energia (`FE` + Pipez), cavernas bioluminescentes e contenção da Corrupção Carmesim.
+  <h3>Sobrevivência Espacial Hardcore Sci-Fi para Minecraft 1.21.1</h3>
+
+  <p>
+    <img src="https://img.shields.io/badge/Minecraft-1.21.1-38BDF8?style=for-the-badge&logo=minecraft&logoColor=white" alt="Minecraft 1.21.1" />
+    <img src="https://img.shields.io/badge/Loader-NeoForge%2021.1+-EF4444?style=for-the-badge" alt="NeoForge" />
+    <img src="https://img.shields.io/badge/Java-21-F59E0B?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java 21" />
+    <img src="https://img.shields.io/badge/Energy-FE%20%2B%20Pipez-10B981?style=for-the-badge" alt="NeoForge Energy" />
+  </p>
+
+  <p>
+    Exploração lunar, pressurização atmosférica, energia elétrica (<code>FE</code>), cavernas bioluminescentes e contenção da <strong>Corrupção Carmesim</strong>.
+  </p>
+
+  <img src="src/main/resources/assets/lastonthemoon/textures/gui/title/title_bg.png" alt="Last on the Moon Key Art" width="760" />
+</div>
 
 ---
 
@@ -10,10 +24,10 @@
 1. [📖 A História do Mod (Lore)](#-a-história-do-mod-lore)
 2. [🎯 O Porquê & Nível de Sobrevivência](#-o-porquê--nível-de-sobrevivência)
 3. [🧭 Como Jogar (Guia de Progressão)](#-como-jogar-guia-de-progressão)
-4. [⚡ Energia, Máquinas & Automação (Pipez)](#-energia-máquinas--automação-pipez)
-5. [🛡️ Traje EVA, Oxigênio & Sobrevivência](#️-traje-eva-oxigênio--sobrevivência)
-6. [🏗️ Construção Espacial, Sucata & Minérios](#️-construção-espacial-sucata--minérios)
-7. [🌿 Biomas, Flora & Criaturas Lunares](#-biomas-flora--criaturas-lunares)
+4. [⚡ Energia, Máquinas & Estação de Fabricação](#-energia-máquinas--estação-de-fabricação)
+5. [🛡️ Traje EVA, Cilindros & Módulos de Equipamento](#️-traje-eva-cilindros--módulos-de-equipamento)
+6. [💎 Minérios, Cristais, Lingotes & Circuitos](#-minérios-cristais-lingotes--circuitos)
+7. [🏗️ Construção Espacial & Biomas Lunares](#️-construção-espacial--biomas-lunares)
 8. [🌐 Wiki Estática & Instalação](#-wiki-estática--instalação)
 
 ---
@@ -35,15 +49,15 @@ Sobreviver é só o começo. Para entender o que está crescendo ali e por que a
 ## 🎯 O Porquê & Nível de Sobrevivência
 
 ### Por que o mod existe?
-**Last on the Moon** transforma a Lua em um ecossistema hostil e coerente: você não apenas "minera no escuro" — você precisa respeitar o vácuo, gerar seu próprio ar, gerenciar energia elétrica (`FE`) e equilibrar o risco de explorar áreas altamente corrompidas.
+**Last on the Moon** transforma a Lua em um ecossistema hostil e coerente: você não apenas minera no escuro, mas precisa respeitar o vácuo, gerar seu próprio ar, gerenciar energia elétrica (`FE`) e equilibrar o risco de explorar áreas altamente corrompidas.
 
 ### Nível de Sobrevivência: **Extremo (Hardcore Sci-Fi)**
 | Mecânica | Regra na Dimensão Lunar |
 | :--- | :--- |
-| **Vácuo & Oxigênio** | Sem área pressurizada (`oxygen_sealer`) ou Traje EVA com cilindro carregado, o oxigênio pulmonar cai até a asfixia. |
+| **Vácuo & Oxigênio** | Sem área pressurizada (`oxygen_sealer`) ou Traje EVA com cilindro Tier 1 equipado no slot da armadura, o oxigênio pulmonar cai até a asfixia. |
 | **Combustão & Água** | Fogo, tochas, fogueiras, velas e pederneira não funcionam no vácuo; água despejada fora de bases pressurizadas sublima/congela. |
 | **Restrições Vanilla** | Elytra e foguetes não funcionam no vácuo; camas e âncoras exigem ambiente pressurizado; mobs comuns do Overworld não nascem na Lua. |
-| **Corrupção Carmesim** | Exposição prolongada à *Crimson Corruption* eleva o termômetro de corrupção. Ultrapassar o limite da armadura escurece a visão em vermelho e drena vida lentamente. |
+| **Corrupção Carmesim** | Exposição prolongada à *Crimson Corruption* eleva o termômetro de corrupção na HUD. Ultrapassar o limite da armadura escurece a visão em vermelho e drena vida lentamente. |
 | **Céu Realista** | Noite espacial contínua com a Terra visível no horizonte com fina camada atmosférica. |
 
 ---
@@ -66,74 +80,104 @@ Sobreviver é só o começo. Para entender o que está crescendo ali e por que a
 
 ---
 
-## ⚡ Energia, Máquinas & Automação (Pipez)
+## ⚡ Energia, Máquinas & Estação de Fabricação
 
 Todas as máquinas e geradores usam **NeoForge Energy (`FE`)** com suporte nativo ao mod **Pipez** (use **Shift + Botão Direito** com a *Pipez Wrench* na ponta do cabo encostada no gerador para ativar o modo *Extract*).
 
-### Geradores de Energia
-| Bloco | ID | Geração | Capacidade | Como Funciona |
-| :--- | :--- | :--- | :--- | :--- |
-| **Painel Lunar** | `lunar_panel` | `24–64 FE/t` (dia) / `16 FE/t` (noite) | `32.000 FE` | Gera energia sob céu aberto (`canSeeSky`) e envia pelos lados/base. |
-| **Sifão Geotérmico Lunar** | `geothermal_siphon` | `100 FE/t` contínuos | `48.000 FE` | Colocado diretamente sobre um `geothermal_vent` em cavernas; gera 24h por dia. |
-| **Coletor Cósmico** | `cosmic_collector` | Contínuo | Interno | Captura radiação cósmica na superfície lunar. |
-| **Gerador de Hidrogênio** | `hydrogen_generator` | Alta saída | Interno | Converte células/hidrogênio da eletrólise em energia elétrica. |
-| **Reator RTG de Carmesim** | `crimson_rtg_generator` | Alta saída contínua | Interno | Converte decaimento de isótopos da *Crimson Corruption* em energia constante. |
+| Ícone | Bloco | ID | Função / Geração |
+| :---: | :--- | :--- | :--- |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/fabrication_bench_front.png" width="40" height="40" /> | **Estação de Fabricação** | `fabrication_bench` | Bancada aeroespacial com grade holográfica para blocos da nave e equipamentos. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/oxygen_sealer_front.png" width="40" height="40" /> | **Selador de Oxigênio** | `oxygen_sealer` | Pressuriza salas fechadas via Flood-Fill 3D (`FE` + O₂). |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/electrolyzer_front.png" width="40" height="40" /> | **Eletrolisador Lunar** | `electrolyzer` | Consome `60 FE/t` para quebrar gelo/água lunar em Oxigênio + Hidrogênio. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/electrostatic_separator_front.png" width="40" height="40" /> | **Separador Eletrostático** | `electrostatic_separator` | Separa pó e regolito lunar em materiais refinados e células raras. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/alloy_smelter_front_on.png" width="40" height="40" /> | **Fundidor de Ligas Lunares** | `alloy_smelter` | Funde ligas aeroespaciais de alta resistência (`titanium_iron_alloy_ingot`, `silicon_ingot`). |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/hydrogen_generator_front_on.png" width="40" height="40" /> | **Gerador de Hidrogênio** | `hydrogen_generator` | Converte hidrogênio da eletrólise em energia elétrica (`FE`). |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/crimson_rtg_front_on.png" width="40" height="40" /> | **Reator RTG de Carmesim** | `crimson_rtg_generator` | Converte isótopos da *Crimson Corruption* em energia constante no vácuo. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/block/cosmic_collector_top.png" width="40" height="40" /> | **Coletor Cósmico** | `cosmic_collector` | Capta radiação cósmica na superfície lunar. |
 
-### Máquinas & Bancadas
-| Bloco | ID | Função |
-| :--- | :--- | :--- |
-| **Selador de Oxigênio** | `oxygen_sealer` | Pressuriza salas fechadas via Flood-Fill 3D (`FE` + O₂). |
-| **Eletrolisador Lunar** | `electrolyzer` | Consome `60 FE/t` para quebrar gelo/água lunar em Oxigênio + Hidrogênio. |
-| **Separador Eletrostático** | `electrostatic_separator` | Separa pó/regolito lunar em materiais refinados e minerais. |
-| **Fundidor de Ligas Lunares** | `alloy_smelter` | Funde ligas aeroespaciais (`titanium_iron_alloy_ingot`, etc.). |
-| **Plantador Hidropônico** | `hydroponic_planter` | Cultivo controlado em ambiente lunar. |
-| **Bancada de Fabricação (Blueprints)** | `fabrication_bench` | Bancada com receitas por *Blueprints* para blocos industriais e componentes da nave. |
+> Outros geradores e máquinas: **Painel Lunar (`lunar_panel`)**, **Sifão Geotérmico (`geothermal_siphon`)**, **Plantador Hidropônico (`hydroponic_planter`)**, **Armário de Emergência (`emergency_locker`, 108 slots)** e **Porta Automática da Nave (`spaceship_airlock_door`)**.
 
 ---
 
-## 🛡️ Traje EVA, Oxigênio & Sobrevivência
+## 🛡️ Traje EVA, Cilindros & Módulos de Equipamento
 
-- **HUD do Visor EVA:** Exibe oxigênio restante, energia do traje, pressão atmosférica, termômetro animado de corrupção e radar de sinais (configurável em **PT-BR** ou **EN-US**, tecla `K` para idioma, `[` e `]` para escala, `C` para abrir o menu do traje).
-- **Cilindros de Oxigênio (5 Tiers):**
-  - `oxygen_tank_basic` (Básico) → `oxygen_tank_tier2` → `oxygen_tank_tier3` → `oxygen_tank_tier4` → `oxygen_tank_eternal` (Eterno).
-- **Armazenamento & Airlock:**
-  - **`emergency_locker`** (*Armário de Emergência*): multibloco `1×2×1` com porta articulada animada e HUD customizada de **108 slots** (`12×9`, equivalente a 2 baús duplos).
-  - **`spaceship_airlock_door`** (*Porta Automática da Nave*): multibloco `1×2×1` deslizante bipartida ativada por clique direito ou botão/redstone; veda hermeticamente o oxigênio quando fechada.
+- **HUD do Visor EVA:** Exibe oxigênio restante, energia do traje, pressão atmosférica, termômetro animado de corrupção e radar de sinais (tecla `K` para idioma **PT-BR/EN-US**, `[` e `]` para escala, `C` para abrir o menu do traje).
+- **Regra do Cilindro:** O tanque de oxigênio só ativa quando equipado dentro do slot dedicado do peitoral EVA (o traje Tier 1 aceita apenas o tanque básico).
+
+### Traje EVA & Cilindros de Oxigênio (5 Tiers)
+<p align="center">
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/basic_eva_helmet.png" width="40" title="Capacete EVA Tier 1" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/basic_eva_chestplate.png" width="40" title="Peitoral Modular EVA Tier 1" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/basic_eva_leggings.png" width="40" title="Calças EVA Tier 1" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/basic_eva_boots.png" width="40" title="Botas EVA Tier 1" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/oxygen_tank_basic.png" width="44" title="Tanque Básico" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/oxygen_tank_tier2.png" width="44" title="Tanque Tier 2" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/oxygen_tank_tier3.png" width="44" title="Tanque Tier 3" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/oxygen_tank_tier4.png" width="44" title="Tanque Tier 4" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/oxygen_tank_eternal.png" width="44" title="Tanque Eterno (Tier 5)" />
+</p>
+
+### Módulos de Equipamento
+| Ícone | Módulo | ID | Efeito no Traje |
+| :---: | :--- | :--- | :--- |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/rebreather_module.png" width="40" height="40" /> | **Módulo de Reciclagem Respiratória** | `rebreather_module` | Reduz em 20% o consumo base de oxigênio. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/visor_lamp_module.png" width="40" height="40" /> | **Módulo Lanterna de Visor Tático** | `visor_lamp_module` | Ativa Visão Noturna alimentada pela bateria do traje. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/grav_damper_module.png" width="40" height="40" /> | **Módulo Estabilizador de Impacto** | `grav_damper_module` | Reduz dano de queda em 60% e recuo em 50%. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/seismic_ping_module.png" width="40" height="40" /> | **Módulo Sensor Sísmico** | `seismic_ping_module` | Detecta depósitos de gelo e minérios próximos. |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/scanner_module.png" width="40" height="40" /> | **Módulo Scanner Tático** | `scanner_module` | Integra a varredura de blocos (Jade) no visor EVA. |
 
 ---
 
-## 🏗️ Construção Espacial, Sucata & Minérios
+## 💎 Minérios, Cristais, Lingotes & Circuitos
 
-### Blocos de Construção & Texturas Conectadas
-- **`hull_plating_white`** (*Chapa Aeroespacial Branca*), **`hull_plating_dark`** (*Chapa de Casco Escura*) e **`reinforced_hull_cladding`** (*Revestimento de Casco Reforçado*): sistema nativo de **texturas conectadas (47 estados CTM)** por face, fundindo emendas internas em paredes, pisos e tetos contínuos.
-- **`scrap_block`** (*Bloco de Sucata*): compactação `9x scrap_metal ↔ 1x scrap_block`, reciclável na fornalha/alto-forno para `titanium_iron_alloy_ingot`, gerado nos destroços da cratera de impacto.
-- **`lunar_glass`** (vidro conectado translúcido), **`lunar_light_panel`** (painel LED ciano), **`bulkhead_ribbed_pillar`** (pilar estrutural), **`industrial_grating`** (grade metálica) e **`hazard_stripe_block`** (faixa de alerta).
+| Ícone | Item | ID | Ícone | Item | ID |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/raw_ilmenite.png" width="36" height="36" /> | **Ilmenita Bruta** | `raw_ilmenite` | <img src="src/main/resources/assets/lastonthemoon/textures/item/titanium_iron_alloy_ingot.png" width="36" height="36" /> | **Liga Ferro-Titânio** | `titanium_iron_alloy_ingot` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/raw_lunar_quartz.png" width="36" height="36" /> | **Quartzo Lunar Bruto** | `raw_lunar_quartz` | <img src="src/main/resources/assets/lastonthemoon/textures/item/lunar_quartz_crystal.png" width="36" height="36" /> | **Cristal de Quartzo Lunar** | `lunar_quartz_crystal` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/lunar_quartz_dust.png" width="36" height="36" /> | **Pó de Quartzo Lunar** | `lunar_quartz_dust` | <img src="src/main/resources/assets/lastonthemoon/textures/item/raw_lunar_carbon.png" width="36" height="36" /> | **Grafite Lunar Bruto** | `raw_lunar_carbon` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/refined_carbon_ingot.png" width="36" height="36" /> | **Barra de Carbono Refinado** | `refined_carbon_ingot` | <img src="src/main/resources/assets/lastonthemoon/textures/item/raw_silicon.png" width="36" height="36" /> | **Silício Bruto** | `raw_silicon` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/silicon_ingot.png" width="36" height="36" /> | **Lingote de Silício** | `silicon_ingot` | <img src="src/main/resources/assets/lastonthemoon/textures/item/helium3_crystal.png" width="36" height="36" /> | **Cristal de Hélio-3** | `helium3_crystal` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/helium3_dust.png" width="36" height="36" /> | **Pó de Hélio-3** | `helium3_dust` | <img src="src/main/resources/assets/lastonthemoon/textures/item/lunar_dust.png" width="36" height="36" /> | **Poeira Lunar** | `lunar_dust` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/scrap_metal.png" width="36" height="36" /> | **Sucata Metálica** | `scrap_metal` | <img src="src/main/resources/assets/lastonthemoon/textures/item/slag.png" width="36" height="36" /> | **Escória Mineral** | `slag` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/lunar_ice_shard.png" width="36" height="36" /> | **Estilhaço de Gelo Lunar** | `lunar_ice_shard` | <img src="src/main/resources/assets/lastonthemoon/textures/item/lunar_filament.png" width="36" height="36" /> | **Filamento Lunar** | `lunar_filament` |
+| <img src="src/main/resources/assets/lastonthemoon/textures/item/luminescent_selenite_dust.png" width="36" height="36" /> | **Pó de Selenita Luminescente** | `luminescent_selenite_dust` | <img src="src/main/resources/assets/lastonthemoon/textures/item/cosmic_wafer.png" width="36" height="36" /> | **Célula de Captação Cósmica** | `cosmic_wafer` |
+| <img src="docs/readme_crimson_shard.png" width="36" height="36" /> | **Cristal Vermelho Instável** | `crimson_shard` | | | |
 
-### Minérios & Materiais Refinados
-- **Minérios (gerados em crateras e crosta basáltica):** `lunar_quartz_ore`, `lunar_graphite_ore`, `lunar_ilmenite_ore`, `lunar_iron_ore`, `lunar_helium3_ore` (emissivo verde-néon).
-- **Brutos & Puros:** `lunar_quartz`, `raw_lunar_graphite`, `raw_ilmenite`, `helium3_crystal`.
-- **Refinados & Lingotes:** `lunar_quartz_dust`, `helium3_dust`, `graphite_ingot`, `ilmenite_ingot`, `refined_carbon_ingot`, `titanium_alloy_ingot`, `titanium_iron_alloy_ingot`, `silicon_ingot`, `scrap_metal`.
+### Placas de Circuito (Tier 1 a Tier 5)
+<p align="center">
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/circuit_tier_1.png" width="44" title="Circuit Tier 1" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/circuit_tier_2.png" width="44" title="Circuit Tier 2" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/circuit_tier_3.png" width="44" title="Circuit Tier 3" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/circuit_tier_4.png" width="44" title="Circuit Tier 4" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/item/circuit_tier_5.png" width="44" title="Circuit Tier 5" />
+</p>
 
 ---
 
-## 🌿 Biomas, Flora & Criaturas Lunares
+## 🏗️ Construção Espacial & Biomas Lunares
 
-- **Superfície Lunar & Campos de Gelo (*Lunar Surface* / *Lunar Ice Fields*):**
-  - Regolito lunar (`lunar_regolith`), basalto lunar (`lunar_basalt`), estalagmites de gelo (`lunar_ice`) e crateras ricas em minérios.
-- **Floresta Lunar Subterrânea (*Subterranean Lunar Forest*):**
-  - Tubos de lava iluminados por `lunar_moss`, `selenite_soil` e `geothermal_vent`.
-  - **`oxygen_fern`** (*Samambaia Oxigenadora*): solta bolhas de oxigênio e recarrega o fôlego dos jogadores próximos.
-  - **Criaturas:** **Mariposa-de-Selenita (`selene_moth`)** (passiva, solta esporos luminosos ao bater as asas), **Aranha-de-Selenita (`selenite_weaver`)** (hostil cristalina) e **Isca-de-Esporos (`spore_lure`)** (mímico fixo no solo que dispara esporos).
-- **Corrupção Carmesim (*Crimson Corruption*):**
-  - Terreno hostil com `corrupted_regolith`, `infested_anorthosite`, `corrupted_lunar_basalt`, `crimson_vein_mesh`, `pulsing_spore_cap`, `spore_tendril`, `crimson_spore_pod`, `corrupted_hive_pillar` e `spore_geyser` / `spore_vent`.
-  - **Criaturas:** **Tartaruga-de-Anortosito (`anorthosite_tortoise`)** (passiva que afugenta mobs corrompidos), **Lunar Crawler (`lunar_crawler`)**, **Cisto de Ressonância (`resonance_cyst`)** e **Drone Perfurador Corrompido (`corrupted_drill_drone`)**.
+### Blocos Industriais & Geologia Lunar
+<p align="center">
+  <img src="src/main/resources/assets/lastonthemoon/textures/block/hull_plating_white.png" width="44" title="Chapa Aeroespacial Branca" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/block/hull_plating_dark.png" width="44" title="Chapa de Casco Escura" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/block/reinforced_hull_cladding.png" width="44" title="Revestimento Reforçado" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/block/industrial_grating.png" width="44" title="Grade Metálica Industrial" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/block/lunar_regolith.png" width="44" title="Regolito Lunar" />
+  <img src="src/main/resources/assets/lastonthemoon/textures/block/lunar_basalt.png" width="44" title="Basalto Lunar" />
+</p>
+
+- **Texturas Conectadas Nativas (47 estados CTM):** `hull_plating_white`, `hull_plating_dark`, `reinforced_hull_cladding` e `lunar_glass` fundem emendas internas automaticamente em paredes, pisos e tetos contínuos.
+- **Superfície Lunar & Campos de Gelo:** Regolito lunar, basalto lunar, estalagmites de gelo (`lunar_ice`) e crateras ricas em minérios.
+- **Floresta Lunar Subterrânea (*Subterranean Lunar Forest*):** Tubos de lava iluminados por `lunar_moss` e `oxygen_fern`, habitados pela **Mariposa-de-Selenita (`selene_moth`)**, **Aranha-de-Selenita (`selenite_weaver`)** e **Isca-de-Esporos (`spore_lure`)**.
+- **Corrupção Carmesim (*Crimson Corruption*):** Terreno hostil com `corrupted_regolith`, `infested_anorthosite`, `corrupted_hive_pillar`, `spore_geyser`, **Tartaruga-de-Anortosito (`anorthosite_tortoise`)**, **Lunar Crawler (`lunar_crawler`)**, **Cisto de Ressonância (`resonance_cyst`)** e **Drone Perfurador Corrompido (`corrupted_drill_drone`)**.
 
 ---
 
 ## 🌐 Wiki Estática & Instalação
 
-- Uma wiki estática interativa em HTML/CSS/JS também está disponível na pasta [`wiki/`](./wiki/index.html).
+- Uma wiki estática interativa em HTML/CSS/JS está disponível em [`wiki/index.html`](./wiki/index.html).
 - **Requisitos:** Minecraft `1.21.1` · NeoForge `21.1.268+` · Java `21` · GeckoLib `4.9.6+`.
 - **Comandos úteis (Admin/Builder):**
-  - `/lastonthemoon load_vessel` — posiciona a schematic editável da nave (`crashed_vessel.nbt`).
-  - `/lastonthemoon export_vessel` — exporta a nave editada para `config/lastonthemoon/crashed_vessel.nbt`.
+  - `/lastonthemoon load_vessel` : posiciona a schematic editável da nave (`crashed_vessel.nbt`).
+  - `/lastonthemoon export_vessel` : exporta a nave editada para `config/lastonthemoon/crashed_vessel.nbt`.
