@@ -165,15 +165,11 @@ public final class PlayerOxygenHandler {
 
         if (drain > 0) {
             int remainingDrain = drain;
-            // 1. Drain from chestplate's dedicated oxygen_slot first
+            // 1. Drain from chestplate's dedicated oxygen_slot only (loose inventory tanks do not activate)
             if (wearingSuit) {
                 remainingDrain = drainFromSuitSlot(chest, remainingDrain);
             }
-            // 2. Drain from inventory tanks
-            if (remainingDrain > 0) {
-                remainingDrain = drainFromInventory(player, remainingDrain);
-            }
-            // 3. Drain from player's lung reserve
+            // 2. Drain from player's lung reserve
             if (remainingDrain > 0) {
                 int lung = player.getData(ModAttachments.PLAYER_OXYGEN);
                 int newLung = Math.max(0, lung - remainingDrain);
@@ -204,22 +200,6 @@ public final class PlayerOxygenHandler {
         tank.setOxygen(tankStack, current - used);
         BasicEvaChestplateItem.setSlotStack(chest, BasicEvaChestplateItem.SLOT_OXYGEN, tankStack);
         return amount - used;
-    }
-
-    private static int drainFromInventory(Player player, int amount) {
-        int remaining = amount;
-        for (int i = 0; i < player.getInventory().getContainerSize() && remaining > 0; i++) {
-            ItemStack stack = player.getInventory().getItem(i);
-            if (stack.getItem() instanceof OxygenTankItem tank) {
-                int current = tank.getOxygen(stack);
-                if (current > 0) {
-                    int used = Math.min(current, remaining);
-                    tank.setOxygen(stack, current - used);
-                    remaining -= used;
-                }
-            }
-        }
-        return remaining;
     }
 
     private static void handlePoweredModules(Player player, ItemStack chest) {

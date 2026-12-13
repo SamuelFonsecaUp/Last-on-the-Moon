@@ -2,8 +2,8 @@ package com.samtche.lastonthemoon.menu;
 
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.DroneBatteryItem;
-import com.samtche.lastonthemoon.item.OxygenTankItem;
 import com.samtche.lastonthemoon.item.SuitModuleItem;
+import com.samtche.lastonthemoon.registry.ModItems;
 import com.samtche.lastonthemoon.registry.ModMenuTypes;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.FriendlyByteBuf;
@@ -54,9 +54,9 @@ public class EvaSuitMenu extends AbstractContainerMenu {
             this.suitContainer.setItem(i, initial.get(i));
         }
 
-        // Suit backpack slots (4 slots centered in top panel)
+        // Suit backpack slots (4 slots centered in top panel; Tier 1 suit accepts Tier 1 Oxygen Tank only)
         addSlot(new FilteredSlot(suitContainer, BasicEvaChestplateItem.SLOT_OXYGEN, 44, 28,
-                s -> s.getItem() instanceof OxygenTankItem));
+                s -> s.is(ModItems.OXYGEN_TANK_BASIC.get())));
         addSlot(new FilteredSlot(suitContainer, BasicEvaChestplateItem.SLOT_ENERGY, 71, 28,
                 s -> s.getItem() instanceof DroneBatteryItem));
         addSlot(new FilteredSlot(suitContainer, BasicEvaChestplateItem.SLOT_MODULE_1, 98, 28,

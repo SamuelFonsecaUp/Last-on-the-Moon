@@ -250,17 +250,6 @@ public final class EvaVisorHudOverlay {
                 maxEnergy = bat.getMaxEnergy();
             }
         }
-        // Also scan player inventory/hotbar for any OxygenTankItem (all 5 tiers)
-        for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-            ItemStack invStack = player.getInventory().getItem(i);
-            if (!invStack.isEmpty() && invStack.getItem() instanceof OxygenTankItem tank) {
-                tankO2 += tank.getOxygen(invStack);
-                tankMax += tank.getMaxOxygen();
-                if (tank.isInfinite()) {
-                    infiniteTank = true;
-                }
-            }
-        }
 
         int totalO2 = lungO2 + tankO2;
         int totalMax = 6000 + tankMax;
