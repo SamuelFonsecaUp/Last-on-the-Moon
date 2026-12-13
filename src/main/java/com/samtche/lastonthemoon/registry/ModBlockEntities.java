@@ -69,6 +69,9 @@ public final class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.samtche.lastonthemoon.block.entity.EmergencyLockerBlockEntity>> EMERGENCY_LOCKER =
             BLOCK_ENTITIES.register("emergency_locker", () -> BlockEntityType.Builder
                     .of(com.samtche.lastonthemoon.block.entity.EmergencyLockerBlockEntity::new, ModBlocks.EMERGENCY_LOCKER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.samtche.lastonthemoon.block.entity.IcicleBlockEntity>> ICICLE_BE =
+            BLOCK_ENTITIES.register("icicle", () -> BlockEntityType.Builder
+                    .of(com.samtche.lastonthemoon.block.entity.IcicleBlockEntity::new, ModBlocks.ICICLE.get()).build(null));
 
     private ModBlockEntities() {
     }

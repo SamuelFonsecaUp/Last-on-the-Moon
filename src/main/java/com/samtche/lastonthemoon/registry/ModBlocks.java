@@ -424,6 +424,16 @@ public final class ModBlocks {
                     .lightLevel(state -> 10)
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
     );
+    public static final DeferredBlock<Block> ICICLE = registerBlock(
+            "icicle",
+            () -> new com.samtche.lastonthemoon.block.IcicleBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.ICE)
+                    .strength(0.6F)
+                    .noOcclusion()
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 4)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY))
+    );
     public static final DeferredBlock<Block> SELENITE_SOIL = registerBlock(
             "selenite_soil",
             () -> new Block(BlockBehaviour.Properties.of()

@@ -162,6 +162,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .forAllStates(state -> ConfiguredModel.builder().modelFile(thermalBerryBushModel).build());
         simpleBlockItem(ModBlocks.THERMAL_BERRY_BUSH.get(), thermalBerryBushModel);
 
+        ModelFile icicleTipModel = models().getExistingFile(modLoc("block/icicle_tip"));
+        ModelFile icicleBaseModel = models().getExistingFile(modLoc("block/icicle_base"));
+        getVariantBuilder(ModBlocks.ICICLE.get())
+                .forAllStates(state -> ConfiguredModel.builder()
+                        .modelFile(state.getValue(com.samtche.lastonthemoon.block.IcicleBlock.TIP) ? icicleTipModel : icicleBaseModel)
+                        .build());
+        simpleBlockItem(ModBlocks.ICICLE.get(), icicleTipModel);
+
         ModelFile airlockParticleModel = models().getBuilder("block/spaceship_airlock_door")
                 .texture("particle", modLoc("block/spaceship_airlock_door"));
         getVariantBuilder(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())

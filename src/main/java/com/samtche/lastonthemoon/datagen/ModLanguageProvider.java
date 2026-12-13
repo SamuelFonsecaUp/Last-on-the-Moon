@@ -95,6 +95,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.GLOWING_SELENITE_VINES, "Cipós de Selenita");
             addBlock(ModBlocks.GLOWING_SELENITE_VINES_PLANT, "Cipós de Selenita");
             addBlock(ModBlocks.THERMAL_BERRY_BUSH, "Arbusto de Bagas Térmicas");
+            addBlock(ModBlocks.ICICLE, "Sincelo de Gelo");
             addItem(ModItems.THERMAL_BERRY, "Baga Térmica");
             addBlock(ModBlocks.CRIMSON_SPORE_POD, "Bulbo de Esporos Carmesim");
             addBlock(ModBlocks.PULSING_SPORE_CAP, "Cogumelo de Esporos Pulsante");
@@ -243,6 +244,7 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.GLOWING_SELENITE_VINES, "Glowing Selenite Vines");
             addBlock(ModBlocks.GLOWING_SELENITE_VINES_PLANT, "Glowing Selenite Vines");
             addBlock(ModBlocks.THERMAL_BERRY_BUSH, "Thermal Berry Bush");
+            addBlock(ModBlocks.ICICLE, "Icicle");
             addItem(ModItems.THERMAL_BERRY, "Thermal Berry");
             addBlock(ModBlocks.CRIMSON_SPORE_POD, "Crimson Spore Pod");
             addBlock(ModBlocks.PULSING_SPORE_CAP, "Pulsing Spore Cap");

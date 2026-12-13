@@ -1,0 +1,85 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastonthemoon:block/icicle",
+    "ice": "lastonthemoon:block/icicle",
+    "glow": "lastonthemoon:block/icicle_glow"
+  },
+  "elements": [
+    {
+      "name": "ceiling_plate",
+      "from": [2, 13, 2],
+      "to": [14, 16, 14],
+      "faces": {
+        "north": {"uv": [2, 0, 14, 3], "texture": "#ice"},
+        "east":  {"uv": [2, 0, 14, 3], "texture": "#ice"},
+        "south": {"uv": [2, 0, 14, 3], "texture": "#ice"},
+        "west":  {"uv": [2, 0, 14, 3], "texture": "#ice"},
+        "up":    {"uv": [2, 2, 14, 14], "texture": "#ice", "cullface": "up"},
+        "down":  {"uv": [2, 2, 14, 14], "texture": "#ice"}
+      }
+    },
+    {
+      "name": "micro_stalactite_1",
+      "from": [2, 8, 2.5],
+      "to": [3.5, 13, 4],
+      "faces": {
+        "north": {"uv": [2, 3, 4, 8], "texture": "#ice"},
+        "east":  {"uv": [2, 3, 4, 8], "texture": "#ice"},
+        "south": {"uv": [2, 3, 4, 8], "texture": "#ice"},
+        "west":  {"uv": [2, 3, 4, 8], "texture": "#ice"},
+        "down":  {"uv": [2, 3, 4, 5], "texture": "#ice"}
+      }
+    },
+    {
+      "name": "micro_stalactite_2",
+      "from": [12.5, 7, 11.5],
+      "to": [14, 13, 13],
+      "faces": {
+        "north": {"uv": [12, 3, 14, 9], "texture": "#ice"},
+        "east":  {"uv": [12, 3, 14, 9], "texture": "#ice"},
+        "south": {"uv": [12, 3, 14, 9], "texture": "#ice"},
+        "west":  {"uv": [12, 3, 14, 9], "texture": "#ice"},
+        "down":  {"uv": [12, 3, 14, 5], "texture": "#ice"}
+      }
+    },
+    {
+      "name": "upper_core",
+      "from": [3.5, 6, 3.5],
+      "to": [12.5, 13, 12.5],
+      "faces": {
+        "north": {"uv": [3, 3, 12, 10], "texture": "#ice"},
+        "east":  {"uv": [3, 3, 12, 10], "texture": "#ice"},
+        "south": {"uv": [3, 3, 12, 10], "texture": "#ice"},
+        "west":  {"uv": [3, 3, 12, 10], "texture": "#ice"},
+        "down":  {"uv": [3, 3, 12, 12], "texture": "#ice"}
+      }
+    },
+    {
+      "name": "lower_connector",
+      "from": [4, 0, 4],
+      "to": [12, 6, 12],
+      "faces": {
+        "north": {"uv": [4, 10, 12, 16], "texture": "#ice"},
+        "east":  {"uv": [4, 10, 12, 16], "texture": "#ice"},
+        "south": {"uv": [4, 10, 12, 16], "texture": "#ice"},
+        "west":  {"uv": [4, 10, 12, 16], "texture": "#ice"},
+        "down":  {"uv": [4, 4, 12, 12], "texture": "#ice", "cullface": "down"}
+      }
+    },
+    {
+      "name": "glow_shimmer",
+      "from": [3.5, 0, 3.5],
+      "to": [12.5, 16, 12.5],
+      "shade": false,
+      "neoforge_data": {"block_light": 12, "sky_light": 12},
+      "faces": {
+        "north": {"uv": [3, 0, 12, 16], "texture": "#glow"},
+        "east":  {"uv": [3, 0, 12, 16], "texture": "#glow"},
+        "south": {"uv": [3, 0, 12, 16], "texture": "#glow"},
+        "west":  {"uv": [3, 0, 12, 16], "texture": "#glow"}
+      }
+    }
+  ]
+}

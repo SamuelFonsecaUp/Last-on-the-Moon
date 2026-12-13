@@ -130,6 +130,32 @@ public class LunarTreeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        // Hang 1-2 block icicles from nearby cave ceilings above the subterranean forest
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                if (random.nextFloat() < 0.12F) {
+                    for (int dy = 4; dy <= 14; dy++) {
+                        BlockPos ceil = top.offset(dx, dy, dz);
+                        if (net.minecraft.world.level.block.Block.canSupportCenter(level, ceil, Direction.DOWN)
+                                && level.isEmptyBlock(ceil.below())
+                                && level.isEmptyBlock(ceil.below(2))) {
+                            boolean twoBlocks = random.nextFloat() < 0.45F && level.isEmptyBlock(ceil.below(3));
+                            if (twoBlocks) {
+                                level.setBlock(ceil.below(), ModBlocks.ICICLE.get().defaultBlockState()
+                                        .setValue(com.samtche.lastonthemoon.block.IcicleBlock.TIP, false), 2);
+                                level.setBlock(ceil.below(2), ModBlocks.ICICLE.get().defaultBlockState()
+                                        .setValue(com.samtche.lastonthemoon.block.IcicleBlock.TIP, true), 2);
+                            } else {
+                                level.setBlock(ceil.below(), ModBlocks.ICICLE.get().defaultBlockState()
+                                        .setValue(com.samtche.lastonthemoon.block.IcicleBlock.TIP, true), 2);
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
         return true;
     }
 }

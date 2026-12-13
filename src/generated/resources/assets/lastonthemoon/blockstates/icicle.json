@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "lastonthemoon:block/icicle_base"
+    },
+    "tip=true": {
+      "model": "lastonthemoon:block/icicle_tip"
+    }
+  }
+}
