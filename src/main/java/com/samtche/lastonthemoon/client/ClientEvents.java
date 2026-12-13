@@ -10,6 +10,7 @@ import com.samtche.lastonthemoon.client.renderer.CorruptedDrillDroneRenderer;
 import com.samtche.lastonthemoon.client.renderer.EvaHelmetVisorLayer;
 import com.samtche.lastonthemoon.client.renderer.LunarCrawlerRenderer;
 import com.samtche.lastonthemoon.client.renderer.ResonanceCystRenderer;
+import com.samtche.lastonthemoon.client.gui.LastPauseScreen;
 import com.samtche.lastonthemoon.client.gui.LastTitleScreen;
 import com.samtche.lastonthemoon.client.screen.EvaSuitScreen;
 import com.samtche.lastonthemoon.client.screen.MachineScreen;
@@ -22,6 +23,7 @@ import com.samtche.lastonthemoon.registry.ModParticles;
 import com.samtche.lastonthemoon.worldgen.ModWorldGen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
@@ -293,6 +295,8 @@ public final class ClientEvents {
     public static void onScreenOpen(ScreenEvent.Opening event) {
         if (event.getNewScreen() instanceof TitleScreen && !(event.getNewScreen() instanceof LastTitleScreen)) {
             event.setNewScreen(new LastTitleScreen());
+        } else if (event.getNewScreen() instanceof PauseScreen pause && pause.showsPauseMenu()) {
+            event.setNewScreen(new LastPauseScreen());
         }
     }
 }
