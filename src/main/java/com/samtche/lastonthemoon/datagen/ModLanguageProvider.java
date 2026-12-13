@@ -134,7 +134,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.RAW_ILMENITE, "Ilmenita Bruta");
             addItem(ModItems.TITANIUM_INGOT, "Barra de Titânio");
             addItem(ModItems.HELIUM3_CRYSTAL, "Cristal de Hélio-3");
-            add("tooltip.lastonthemoon.helium3_crystal", "Isótopo energético puro para fusão e reatores lunares");
+            add("tooltip.lastonthemoon.helium3_crystal.desc", "Combustível de Fusão Lunar de Alta Pureza");
+            add("tooltip.lastonthemoon.helium3_crystal.usage", "Utilizado em geradores de plasma, reatores nucleares e tecnologia quântica.");
             addItem(ModItems.HELIUM3_DUST, "Pó de Hélio-3");
             add("tooltip.lastonthemoon.helium3_dust", "Combustível refinado de alta densidade para fusão lunar");
             addItem(ModItems.SCRAP_METAL, "Sucata Metálica");
@@ -277,7 +278,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.RAW_ILMENITE, "Raw Ilmenite");
             addItem(ModItems.TITANIUM_INGOT, "Titanium Ingot");
             addItem(ModItems.HELIUM3_CRYSTAL, "Helium-3 Crystal");
-            add("tooltip.lastonthemoon.helium3_crystal", "Pure energetic isotope for lunar fusion and reactors");
+            add("tooltip.lastonthemoon.helium3_crystal.desc", "High-Purity Lunar Fusion Fuel");
+            add("tooltip.lastonthemoon.helium3_crystal.usage", "Used in plasma generators, nuclear reactors, and quantum tech.");
             addItem(ModItems.HELIUM3_DUST, "Helium-3 Dust");
             add("tooltip.lastonthemoon.helium3_dust", "High-density refined fuel for lunar fusion");
             addItem(ModItems.SCRAP_METAL, "Scrap Metal");

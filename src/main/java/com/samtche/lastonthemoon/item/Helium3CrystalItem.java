@@ -24,8 +24,10 @@ public class Helium3CrystalItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents,
                                 TooltipFlag tooltipFlag) {
-        tooltipComponents.add(Component.translatable("tooltip.lastonthemoon.helium3_crystal")
+        tooltipComponents.add(Component.translatable("tooltip.lastonthemoon.helium3_crystal.desc")
                 .withStyle(ChatFormatting.GREEN));
+        tooltipComponents.add(Component.translatable("tooltip.lastonthemoon.helium3_crystal.usage")
+                .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.ITALIC));
         super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
     }
 }

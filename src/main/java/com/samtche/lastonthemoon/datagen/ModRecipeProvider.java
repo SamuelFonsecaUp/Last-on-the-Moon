@@ -63,6 +63,26 @@ public class ModRecipeProvider extends RecipeProvider {
                 RecipeCategory.MISC, ModItems.HELIUM3_CRYSTAL.get(), 1.0F, 100, "helium3_crystal");
 
         SimpleCookingRecipeBuilder.smelting(
+                        Ingredient.of(ModItems.HELIUM3_DUST.get()),
+                        RecipeCategory.MISC,
+                        ModItems.HELIUM3_CRYSTAL.get(),
+                        1.0F,
+                        200
+                )
+                .unlockedBy("has_helium3_dust", has(ModItems.HELIUM3_DUST.get()))
+                .save(output, LunaDesolate.MODID + ":helium3_crystal_from_dust_smelting");
+
+        SimpleCookingRecipeBuilder.blasting(
+                        Ingredient.of(ModItems.HELIUM3_DUST.get()),
+                        RecipeCategory.MISC,
+                        ModItems.HELIUM3_CRYSTAL.get(),
+                        1.0F,
+                        100
+                )
+                .unlockedBy("has_helium3_dust", has(ModItems.HELIUM3_DUST.get()))
+                .save(output, LunaDesolate.MODID + ":helium3_crystal_from_dust_blasting");
+
+        SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(ModBlocks.LUNAR_COBBLESTONE.get()),
                         RecipeCategory.BUILDING_BLOCKS,
                         ModBlocks.LUNAR_BASALT.get(),
