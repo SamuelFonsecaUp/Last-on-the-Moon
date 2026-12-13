@@ -447,8 +447,12 @@ public final class EvaVisorHudOverlay {
         }
 
         int fillH = Math.max(4, Math.round((tubeH - 2) * level));
-        int fillTop = tubeY + tubeH - fillH;
-        fillRoundedRect(graphics, tubeX + 1.5F, fillTop, tubeW - 3.0F, fillH, 2.5F, fillColor);
+        int fillTop = tubeY + tubeH - 1 - fillH;
+        int fillBottom = tubeY + tubeH - 1;
+        int bottomColor = (level > 0.70F) ? 0xFFF97316 : 0xFF10B981;
+        graphics.fillGradient(tubeX + 2, fillTop, tubeX + tubeW - 2, fillBottom, fillColor, bottomColor);
+        // Bright inner core highlight on the rising column
+        graphics.fill(tubeX + 3, fillTop + 1, tubeX + 4, fillBottom - 1, 0x55FFFFFF);
 
         // Animated rising pulse wave inside the bar
         if (fillH > 6) {
@@ -834,6 +838,7 @@ public final class EvaVisorHudOverlay {
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+        RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
 
         Matrix4f matrix = graphics.pose().last().pose();
@@ -842,6 +847,7 @@ public final class EvaVisorHudOverlay {
             buffer.addVertex(matrix, xs[i], ys[i], 0.0F).setColor(r, g, b, a);
         }
         BufferUploader.drawWithShader(buffer.buildOrThrow());
+        RenderSystem.enableCull();
     }
 
     private static void strokePolygon(GuiGraphics graphics, float[] xs, float[] ys, float thickness, int color) {
@@ -873,6 +879,7 @@ public final class EvaVisorHudOverlay {
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+        RenderSystem.disableCull();
         RenderSystem.setShader(GameRenderer::getPositionColorShader);
 
         Matrix4f matrix = graphics.pose().last().pose();
@@ -885,6 +892,7 @@ public final class EvaVisorHudOverlay {
         buffer.addVertex(matrix, x2 - nx, y2 - ny, 0.0F).setColor(r, g, b, a);
         buffer.addVertex(matrix, x1 - nx, y1 - ny, 0.0F).setColor(r, g, b, a);
         BufferUploader.drawWithShader(buffer.buildOrThrow());
+        RenderSystem.enableCull();
     }
 
     @Nullable
