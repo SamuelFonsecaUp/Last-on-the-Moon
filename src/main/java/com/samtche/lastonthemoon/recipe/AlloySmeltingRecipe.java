@@ -30,9 +30,6 @@ public record AlloySmeltingRecipe(
 
     @Override
     public boolean matches(AlloyInput input, Level level) {
-        if (level.isClientSide()) {
-            return false;
-        }
         ItemStack a = input.getItem(0);
         ItemStack b = input.getItem(1);
         return (inputA.test(a) && inputB.test(b)) || (inputA.test(b) && inputB.test(a));

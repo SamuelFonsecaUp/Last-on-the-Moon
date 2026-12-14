@@ -27,6 +27,10 @@ public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity {
 
     private int progress = 0;
     private int maxProgress = 160;
+    private int litHoldTicks = 0;
+    private ItemStack cachedInputA = ItemStack.EMPTY;
+    private ItemStack cachedInputB = ItemStack.EMPTY;
+    private AlloySmeltingRecipe cachedRecipe = null;
 
     public AlloySmelterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ALLOY_SMELTER.get(), pos, state, 20_000, 400, 0, 4);
@@ -58,11 +62,31 @@ public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity {
         if (level.isClientSide()) {
             return;
         }
-        boolean isLit = tickSmelting(level, be);
+        boolean active = tickSmelting(level, be);
+        if (active) {
+            be.litHoldTicks = 4;
+        } else if (be.litHoldTicks > 0) {
+            be.litHoldTicks--;
+        }
+        boolean isLit = active || be.litHoldTicks > 0;
         if (state.hasProperty(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT)
                 && state.getValue(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT) != isLit) {
             level.setBlock(pos, state.setValue(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT, isLit), 3);
         }
+    }
+
+    private static AlloySmeltingRecipe resolveRecipe(Level level, AlloySmelterBlockEntity be, ItemStack a, ItemStack b) {
+        if (ItemStack.isSameItemSameComponents(a, be.cachedInputA)
+                && ItemStack.isSameItemSameComponents(b, be.cachedInputB)) {
+            return be.cachedRecipe;
+        }
+        AlloySmeltingRecipe.AlloyInput input = new AlloySmeltingRecipe.AlloyInput(a, b);
+        Optional<RecipeHolder<AlloySmeltingRecipe>> match = level.getRecipeManager()
+                .getRecipeFor(ModRecipes.ALLOY_SMELTING_TYPE.get(), input, level);
+        be.cachedInputA = a.copyWithCount(1);
+        be.cachedInputB = b.copyWithCount(1);
+        be.cachedRecipe = match.map(RecipeHolder::value).orElse(null);
+        return be.cachedRecipe;
     }
 
     private static boolean tickSmelting(Level level, AlloySmelterBlockEntity be) {
@@ -70,19 +94,17 @@ public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity {
         ItemStack b = be.itemHandler.getStackInSlot(SLOT_INPUT_B);
         if (a.isEmpty() || b.isEmpty()) {
             be.progress = 0;
+            be.cachedInputA = ItemStack.EMPTY;
+            be.cachedInputB = ItemStack.EMPTY;
+            be.cachedRecipe = null;
             return false;
         }
 
-        AlloySmeltingRecipe.AlloyInput input = new AlloySmeltingRecipe.AlloyInput(a, b);
-        Optional<RecipeHolder<AlloySmeltingRecipe>> match = level.getRecipeManager()
-                .getRecipeFor(ModRecipes.ALLOY_SMELTING_TYPE.get(), input, level);
-
-        if (match.isEmpty()) {
+        AlloySmeltingRecipe recipe = resolveRecipe(level, be, a, b);
+        if (recipe == null) {
             be.progress = 0;
             return false;
         }
-
-        AlloySmeltingRecipe recipe = match.get().value();
         be.maxProgress = recipe.processTime();
 
         if (!canInsert(be, SLOT_OUTPUT, recipe.result()) || !canInsert(be, SLOT_BYPRODUCT, recipe.byproduct())) {

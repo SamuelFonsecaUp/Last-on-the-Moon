@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | :--- | :--- |
-| Fase atual | **Fase 3 aplicada na `main`** (`AtmosphereManager`, `LifeSupportService` + JUnit, drone `B-36`, corrupção `B-20`). Próxima: **Fase 4 — Máquinas, energia e receitas**. |
+| Fase atual | **Fase 4 aplicada na `main`** (cache/histerese da fundidora `B-30`/`B-31`, `ventExcessByproducts` `B-18`, capability da bateria `B-16`). Próxima: **Fase 5 — Itens, traje e progressão**. |
 | Histórico | Fase 0 = PR #1 (`8c1c865`). Fase 1 = PR #2. O dono (SamuelFonsecaUp) continua commitando direto na `main`. |
 | Baseline de comportamento | Congelado em `docs/baseline/behavior-5961af2.md` (estado do upstream quando a Fase 0 entrou). O vivo é `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, já com as mudanças do upstream até o `05ef2ae` e as da Fase 1. |
 | Acesso | `gh` autenticado como `ppedrolacerda`, colaboradora com escrita no repositório desde 13/12/2026. |

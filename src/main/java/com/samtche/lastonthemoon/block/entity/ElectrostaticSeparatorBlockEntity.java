@@ -100,6 +100,12 @@ public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntit
                 || existingMain.getCount() >= existingMain.getMaxStackSize())) {
             return;
         }
+        if (!com.samtche.lastonthemoon.config.ModServerConfig.ventExcessByproducts() && separation.rare() != null) {
+            ItemStack rare = be.itemHandler.getStackInSlot(SLOT_OUT_RARE);
+            if (!rare.isEmpty() && (!rare.is(separation.rare().asItem()) || rare.getCount() >= rare.getMaxStackSize())) {
+                return;
+            }
+        }
 
         if (be.energyStorage.getEnergyStored() >= FE_PER_TICK) {
             be.energyStorage.extractInternal(FE_PER_TICK);

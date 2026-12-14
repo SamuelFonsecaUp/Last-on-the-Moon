@@ -89,6 +89,12 @@ public class ElectrolyzerBlockEntity extends AbstractMachineBlockEntity {
             be.progress = 0;
             return;
         }
+        if (!com.samtche.lastonthemoon.config.ModServerConfig.ventExcessByproducts()) {
+            ItemStack hOut = be.itemHandler.getStackInSlot(SLOT_HYDROGEN_OUT);
+            if (!hOut.isEmpty() && (!hOut.is(ModItems.HYDROGEN_CELL.get()) || hOut.getCount() >= hOut.getMaxStackSize())) {
+                return;
+            }
+        }
 
         if (be.energyStorage.getEnergyStored() >= FE_PER_TICK) {
             be.energyStorage.extractInternal(FE_PER_TICK);

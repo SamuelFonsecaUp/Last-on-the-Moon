@@ -2,12 +2,16 @@ package com.samtche.lastonthemoon.event;
 
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.block.entity.AbstractMachineBlockEntity;
+import com.samtche.lastonthemoon.item.DroneBatteryItem;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
+import com.samtche.lastonthemoon.registry.ModDataComponents;
+import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.energy.ComponentEnergyStorage;
 
 import java.util.List;
 
@@ -50,6 +54,14 @@ public final class ModCapabilities {
                 Capabilities.ItemHandler.BLOCK,
                 ModBlockEntities.EMERGENCY_LOCKER.get(),
                 (be, side) -> be.getItemHandler()
+        );
+        event.registerItem(
+                Capabilities.EnergyStorage.ITEM,
+                (stack, ctx) -> {
+                    int max = stack.getItem() instanceof DroneBatteryItem bat ? bat.getMaxEnergy() : 20_000;
+                    return new ComponentEnergyStorage(stack, ModDataComponents.ENERGY_CHARGE.get(), max);
+                },
+                ModItems.DRONE_BATTERY.get()
         );
     }
 }
