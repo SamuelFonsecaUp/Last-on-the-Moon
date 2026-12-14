@@ -271,7 +271,7 @@ public final class ModBlocks {
                     .sound(SoundType.METAL))
     );
 
-    public static final DeferredBlock<Block> FABRICATION_BENCH = registerBlock(
+    public static final DeferredBlock<Block> FABRICATION_BENCH = registerAnimatedBlock(
             "fabrication_bench",
             () -> new FabricationBenchBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
@@ -279,7 +279,12 @@ public final class ModBlocks {
                     .lightLevel(state -> 6)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)),
+            LunaDesolate.id("geo/fabrication_bench.geo.json"),
+            LunaDesolate.id("textures/block/fabrication_bench_model.png"),
+            LunaDesolate.id("textures/block/fabrication_bench_model_emissive.png"),
+            LunaDesolate.id("animations/fabrication_bench.animation.json"),
+            0.42F
     );
 
     public static final DeferredBlock<Block> UPGRADE_BENCH = registerBlock(
@@ -493,9 +498,14 @@ public final class ModBlocks {
                                     && state.getValue(SimpleMachineBlock.POWERED) ? 5 : 0))
                     .sound(SoundType.METAL))
     );
-    public static final DeferredBlock<Block> ELECTROLYZER = registerBlock(
+    public static final DeferredBlock<Block> ELECTROLYZER = registerAnimatedBlock(
             "electrolyzer",
-            () -> new com.samtche.lastonthemoon.block.ElectrolyzerBlock(machineProps(4).noOcclusion())
+            () -> new com.samtche.lastonthemoon.block.ElectrolyzerBlock(machineProps(4).noOcclusion()),
+            LunaDesolate.id("geo/block/electrolyzer.geo.json"),
+            LunaDesolate.id("textures/block/electrolyzer.png"),
+            LunaDesolate.id("textures/block/electrolyzer_glowmask.png"),
+            LunaDesolate.id("animations/block/electrolyzer.animation.json"),
+            1.0F
     );
     public static final DeferredBlock<Block> ELECTROSTATIC_SEPARATOR = registerBlock(
             "electrostatic_separator",
@@ -505,9 +515,14 @@ public final class ModBlocks {
             "hydroponic_planter",
             () -> new SimpleMachineBlock(machineProps(10), HydroponicPlanterBlockEntity::new)
     );
-    public static final DeferredBlock<Block> COSMIC_COLLECTOR = registerBlock(
+    public static final DeferredBlock<Block> COSMIC_COLLECTOR = registerAnimatedBlock(
             "cosmic_collector",
-            () -> new com.samtche.lastonthemoon.block.CosmicCollectorBlock(machineProps(3).noOcclusion())
+            () -> new com.samtche.lastonthemoon.block.CosmicCollectorBlock(machineProps(3).noOcclusion()),
+            LunaDesolate.id("geo/block/cosmic_collector.geo.json"),
+            LunaDesolate.id("textures/block/cosmic_collector.png"),
+            LunaDesolate.id("textures/block/cosmic_collector_glowmask.png"),
+            LunaDesolate.id("animations/block/cosmic_collector.animation.json"),
+            1.0F
     );
     public static final DeferredBlock<Block> HYDROGEN_GENERATOR = registerBlock(
             "hydrogen_generator",
@@ -657,6 +672,16 @@ public final class ModBlocks {
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> blockSupplier) {
         DeferredBlock<T> block = BLOCKS.register(name, blockSupplier);
         ModItems.ITEMS.registerSimpleBlockItem(name, block);
+        return block;
+    }
+
+    private static <T extends Block> DeferredBlock<T> registerAnimatedBlock(
+            String name, Supplier<T> blockSupplier,
+            ResourceLocation geo, ResourceLocation tex, ResourceLocation glow, ResourceLocation anim, float guiScale) {
+        DeferredBlock<T> block = BLOCKS.register(name, blockSupplier);
+        ModItems.ITEMS.register(name, () -> new com.samtche.lastonthemoon.item.AnimatedBlockItem(
+                block.get(), new net.minecraft.world.item.Item.Properties(),
+                geo, tex, glow, anim, guiScale));
         return block;
     }
 

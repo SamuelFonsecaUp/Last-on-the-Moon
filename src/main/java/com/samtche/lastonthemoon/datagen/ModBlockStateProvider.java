@@ -221,39 +221,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.GEOTHERMAL_SIPHON.get(), geothermalSiphonModel);
 
         registerCubeAllBlock(ModBlocks.LUNAR_LIGHT_PANEL);
-        ModelFile fabricationBenchItemModel = models().getBuilder("block/fabrication_bench_icon")
-                .parent(models().getExistingFile(mcLoc("block/block")))
-                .renderType("cutout")
-                .texture("particle", modLoc("block/fabrication_bench_front"))
-                .texture("up", modLoc("block/fabrication_bench_top"))
-                .texture("down", modLoc("block/fabrication_bench_bottom"))
-                .texture("north", modLoc("block/fabrication_bench_front"))
-                .texture("south", modLoc("block/fabrication_bench_back"))
-                .texture("west", modLoc("block/fabrication_bench_left"))
-                .texture("east", modLoc("block/fabrication_bench_right"))
-                .texture("up_glow", modLoc("block/fabrication_bench_top_glow"))
-                .texture("north_glow", modLoc("block/fabrication_bench_front_glow"))
-                .element()
-                .from(0, 0, 0).to(16, 16, 16)
-                .face(Direction.DOWN).texture("#down").cullface(Direction.DOWN).end()
-                .face(Direction.UP).texture("#up").cullface(Direction.UP).end()
-                .face(Direction.NORTH).texture("#north").cullface(Direction.NORTH).end()
-                .face(Direction.SOUTH).texture("#south").cullface(Direction.SOUTH).end()
-                .face(Direction.WEST).texture("#west").cullface(Direction.WEST).end()
-                .face(Direction.EAST).texture("#east").cullface(Direction.EAST).end()
-                .end()
-                .element()
-                .from(0, 0, 0).to(16, 16, 16)
-                .shade(false)
-                .emissivity(15, 15)
-                .face(Direction.UP).texture("#up_glow").cullface(Direction.UP).end()
-                .face(Direction.NORTH).texture("#north_glow").cullface(Direction.NORTH).end()
-                .end();
         ModelFile fabricationBenchParticleModel = models().getBuilder("block/fabrication_bench")
                 .texture("particle", modLoc("block/fabrication_bench_front"));
         getVariantBuilder(ModBlocks.FABRICATION_BENCH.get())
                 .forAllStates(state -> ConfiguredModel.builder().modelFile(fabricationBenchParticleModel).build());
-        simpleBlockItem(ModBlocks.FABRICATION_BENCH.get(), fabricationBenchItemModel);
+        itemModels().getBuilder("fabrication_bench")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/fabrication_bench_front"));
 
         registerConnectedBlock(ModBlocks.LUNAR_GLASS, "cutout", "cutout");
 
@@ -301,16 +275,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/electrolyzer_front"));
         getVariantBuilder(ModBlocks.ELECTROLYZER.get())
                 .forAllStates(state -> ConfiguredModel.builder().modelFile(electrolyzerParticle).build());
-        ModelFile electrolyzerItem = models().cube(
-                "electrolyzer_icon",
-                modLoc("block/electrolyzer_back"),
-                modLoc("block/electrolyzer_back"),
-                modLoc("block/electrolyzer_front"),
-                modLoc("block/electrolyzer_back"),
-                modLoc("block/electrolyzer_side_orange"),
-                modLoc("block/electrolyzer_side_blue")
-        ).texture("particle", modLoc("block/electrolyzer_front"));
-        simpleBlockItem(ModBlocks.ELECTROLYZER.get(), electrolyzerItem);
+        itemModels().getBuilder("electrolyzer")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/electrolyzer_front"));
         registerPoweredDirectionalMachine(
                 ModBlocks.ELECTROSTATIC_SEPARATOR,
                 "electrostatic_separator_back", "electrostatic_separator_back",
@@ -325,16 +292,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/cosmic_collector_front"));
         getVariantBuilder(ModBlocks.COSMIC_COLLECTOR.get())
                 .forAllStates(state -> ConfiguredModel.builder().modelFile(cosmicParticle).build());
-        ModelFile cosmicItem = models().cube(
-                "cosmic_collector_icon",
-                modLoc("block/cosmic_collector_side_core"),
-                modLoc("block/cosmic_collector_top"),
-                modLoc("block/cosmic_collector_front"),
-                modLoc("block/cosmic_collector_side_core"),
-                modLoc("block/cosmic_collector_side_core"),
-                modLoc("block/cosmic_collector_side_capacitor")
-        ).texture("particle", modLoc("block/cosmic_collector_front"));
-        simpleBlockItem(ModBlocks.COSMIC_COLLECTOR.get(), cosmicItem);
+        itemModels().getBuilder("cosmic_collector")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/cosmic_collector_front"));
         registerHydrogenGenerator();
         registerCrimsonRtg();
 

@@ -229,6 +229,24 @@ public final class ClientEvents {
                 ModItems.EXTRACTION_CLAW_TIER5.get(),
                 ModItems.EXTRACTION_CLAW_TIER6.get()
         );
+
+        IClientItemExtensions animatedBlockItemExtensions = new IClientItemExtensions() {
+            private com.samtche.lastonthemoon.client.renderer.AnimatedBlockItemRenderer renderer;
+
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (renderer == null) {
+                    renderer = new com.samtche.lastonthemoon.client.renderer.AnimatedBlockItemRenderer();
+                }
+                return renderer;
+            }
+        };
+        event.registerItem(
+                animatedBlockItemExtensions,
+                com.samtche.lastonthemoon.registry.ModBlocks.FABRICATION_BENCH.asItem(),
+                com.samtche.lastonthemoon.registry.ModBlocks.ELECTROLYZER.asItem(),
+                com.samtche.lastonthemoon.registry.ModBlocks.COSMIC_COLLECTOR.asItem()
+        );
     }
 
     @SubscribeEvent

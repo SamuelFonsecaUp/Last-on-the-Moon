@@ -1,3 +1,6 @@
 {
-  "parent": "lastonthemoon:block/fabrication_bench_icon"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "lastonthemoon:block/fabrication_bench_front"
+  }
 }
