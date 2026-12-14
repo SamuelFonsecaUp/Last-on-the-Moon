@@ -1,12 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
   "textures": {
-    "down": "lastonthemoon:block/electrostatic_separator_back",
-    "east": "lastonthemoon:block/electrostatic_separator_side_vent",
-    "north": "lastonthemoon:block/electrostatic_separator_front",
-    "particle": "lastonthemoon:block/electrostatic_separator_front",
-    "south": "lastonthemoon:block/electrostatic_separator_back",
-    "up": "lastonthemoon:block/electrostatic_separator_back",
-    "west": "lastonthemoon:block/electrostatic_separator_side_coil"
+    "particle": "lastonthemoon:block/electrostatic_separator_front"
   }
 }

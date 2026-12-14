@@ -507,9 +507,14 @@ public final class ModBlocks {
             LunaDesolate.id("animations/block/electrolyzer.animation.json"),
             1.0F
     );
-    public static final DeferredBlock<Block> ELECTROSTATIC_SEPARATOR = registerBlock(
+    public static final DeferredBlock<Block> ELECTROSTATIC_SEPARATOR = registerAnimatedBlock(
             "electrostatic_separator",
-            () -> new SimpleMachineBlock(machineProps(4), ElectrostaticSeparatorBlockEntity::new)
+            () -> new com.samtche.lastonthemoon.block.ElectrostaticSeparatorBlock(machineProps(4).noOcclusion()),
+            LunaDesolate.id("geo/block/electrostatic_separator.geo.json"),
+            LunaDesolate.id("textures/block/electrostatic_separator.png"),
+            LunaDesolate.id("textures/block/electrostatic_separator_glowmask.png"),
+            LunaDesolate.id("animations/block/electrostatic_separator.animation.json"),
+            1.0F
     );
     public static final DeferredBlock<Block> HYDROPONIC_PLANTER = registerBlock(
             "hydroponic_planter",

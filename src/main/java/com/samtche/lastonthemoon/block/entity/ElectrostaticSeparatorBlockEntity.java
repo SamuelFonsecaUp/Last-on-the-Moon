@@ -1,5 +1,6 @@
 package com.samtche.lastonthemoon.block.entity;
 
+import com.samtche.lastonthemoon.block.SimpleMachineBlock;
 import com.samtche.lastonthemoon.menu.MachineKind;
 import com.samtche.lastonthemoon.menu.MachineMenu;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
@@ -8,19 +9,31 @@ import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
 
 /**
  * Stage 2 O2 Production — Electrostatic Separator: 90 FE/t for 120 ticks per item, following {@link #separations()}.
  */
-public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntity {
+public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntity implements GeoBlockEntity {
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.electrostatic_separator.idle");
+    private static final RawAnimation ACTIVE_ANIM = RawAnimation.begin().thenLoop("animation.electrostatic_separator.active");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_OUT_MAIN = 1;
     public static final int SLOT_OUT_RARE = 2;
@@ -148,5 +161,31 @@ public class ElectrostaticSeparatorBlockEntity extends AbstractMachineBlockEntit
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         progress = tag.getInt("Progress");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "electrostatic_separator_controller", 5, state -> {
+            boolean powered = getBlockState().hasProperty(SimpleMachineBlock.POWERED)
+                    && getBlockState().getValue(SimpleMachineBlock.POWERED);
+            return state.setAndContinue(powered ? ACTIVE_ANIM : IDLE_ANIM);
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

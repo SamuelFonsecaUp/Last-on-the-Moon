@@ -143,6 +143,10 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.client.renderer.ElectrolyzerRenderer::new
         );
         event.registerBlockEntityRenderer(
+                com.samtche.lastonthemoon.registry.ModBlockEntities.ELECTROSTATIC_SEPARATOR.get(),
+                com.samtche.lastonthemoon.client.renderer.ElectrostaticSeparatorRenderer::new
+        );
+        event.registerBlockEntityRenderer(
                 com.samtche.lastonthemoon.registry.ModBlockEntities.COSMIC_COLLECTOR.get(),
                 com.samtche.lastonthemoon.client.renderer.CosmicCollectorRenderer::new
         );
@@ -245,6 +249,7 @@ public final class ClientEvents {
                 animatedBlockItemExtensions,
                 com.samtche.lastonthemoon.registry.ModBlocks.FABRICATION_BENCH.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.ELECTROLYZER.asItem(),
+                com.samtche.lastonthemoon.registry.ModBlocks.ELECTROSTATIC_SEPARATOR.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.COSMIC_COLLECTOR.asItem()
         );
     }

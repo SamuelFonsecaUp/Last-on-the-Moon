@@ -278,15 +278,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         itemModels().getBuilder("electrolyzer")
                 .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
                 .texture("particle", modLoc("block/electrolyzer_front"));
-        registerPoweredDirectionalMachine(
-                ModBlocks.ELECTROSTATIC_SEPARATOR,
-                "electrostatic_separator_back", "electrostatic_separator_back",
-                "electrostatic_separator_front", "electrostatic_separator_back",
-                "electrostatic_separator_side_vent", "electrostatic_separator_side_coil",
-                "electrostatic_separator_back", "electrostatic_separator_back",
-                "electrostatic_separator_front_off", "electrostatic_separator_back",
-                "electrostatic_separator_side_vent_off", "electrostatic_separator_side_coil_off"
-        );
+        ModelFile separatorParticle = models().getBuilder("block/electrostatic_separator")
+                .texture("particle", modLoc("block/electrostatic_separator_front"));
+        getVariantBuilder(ModBlocks.ELECTROSTATIC_SEPARATOR.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(separatorParticle).build());
+        itemModels().getBuilder("electrostatic_separator")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/electrostatic_separator_front"));
         registerHorizontalCubeAllMachine(ModBlocks.HYDROPONIC_PLANTER);
         ModelFile cosmicParticle = models().getBuilder("block/cosmic_collector")
                 .texture("particle", modLoc("block/cosmic_collector_front"));

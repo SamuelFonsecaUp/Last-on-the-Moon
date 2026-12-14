@@ -1,0 +1,32 @@
+{
+  "schema": "lotm.visual_design_notes.v1",
+  "native_minecraft_format": false,
+  "active_only": true,
+  "coordinate_system": "Blockbench units, X/Z centered, Y from base, 16 per block",
+  "emitters": [
+    {
+      "name": "separation_chamber",
+      "position": [
+        -1.8,
+        6.2,
+        -8
+      ],
+      "color": "#70E8EF",
+      "rate_per_second": 4,
+      "scale": 0.22,
+      "motion": "short flicker, outward"
+    },
+    {
+      "name": "coil_terminal",
+      "position": [
+        -8,
+        6,
+        4.2
+      ],
+      "color": "#25C4D9",
+      "rate_per_second": 2,
+      "scale": 0.2,
+      "motion": "short outward drift"
+    }
+  ]
+}

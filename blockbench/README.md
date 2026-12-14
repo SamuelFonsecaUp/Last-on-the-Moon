@@ -5,6 +5,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 ## Estrutura das pastas
 - `blockbench/cosmic_collector/` — Coletor Cósmico (`cosmic_collector.bbmodel`, `cosmic_collector_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/electrolyzer/` — Eletrolisador (`electrolyzer.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
+- `blockbench/electrostatic_separator/` — Separador Eletrostático (`electrostatic_separator.bbmodel`, `electrostatic_separator_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/extraction_claw/` — Garra Extratora Tiers 1 a 6 (`extraction_claw_tier1.json` + texturas `tier1`..`tier6`)
 - `blockbench/fabrication_bench/` — Estação de Fabricação 3x2x1 (`fabrication_bench.bbmodel`, `.geo.json`, `.animation.json`, texturas)
 - `blockbench/plasma_pistol/` — Pistola de Plasma (`plasma_pistol.bbmodel`, `.json`, `.png`)
@@ -15,7 +16,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 1. Abra o **Blockbench** e vá em **File -> Open Model** (ou arraste o arquivo para a janela).
 2. Se a pasta tiver **`.bbmodel`** (ex.: `plasma_rifle.bbmodel`, `fabrication_bench.bbmodel`), abra o **`.bbmodel`** — ele já vem com os grupos, pivôs, texturas e animações completos.
 3. Para itens/blocos sem `.bbmodel` (ex.: `extraction_claw_tier1.json`), abra o `.json` normalmente e carregue a textura `.png` da mesma pasta se o Blockbench pedir.
-4. Para modelos **GeckoLib** (`fabrication_bench`, `electrolyzer`, `cosmic_collector`), certifique-se de ter o plugin **GeckoLib Animation Utils** instalado no Blockbench (**File -> Plugins**).
+4. Para modelos **GeckoLib** (`fabrication_bench`, `electrolyzer`, `electrostatic_separator`, `cosmic_collector`), certifique-se de ter o plugin **GeckoLib Animation Utils** instalado no Blockbench (**File -> Plugins**).
 
 ## Onde exportar para o mod
 O Minecraft/NeoForge lê apenas os arquivos exportados em `src/main/resources/assets/lastonthemoon/`:

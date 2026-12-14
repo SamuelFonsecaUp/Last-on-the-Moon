@@ -1,0 +1,110 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.electrostatic_separator.idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "rotor": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.electrostatic_separator.active": {
+      "loop": true,
+      "animation_length": 1.6,
+      "bones": {
+        "rotor": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            ".4": [
+              0,
+              0,
+              90
+            ],
+            ".8": [
+              0,
+              0,
+              180
+            ],
+            "1.2": [
+              0,
+              0,
+              270
+            ],
+            "1.6": [
+              0,
+              0,
+              360
+            ]
+          }
+        }
+      }
+    },
+    "animation.electrostatic_separator.activate": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.6,
+      "bones": {
+        "rotor": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            ".3": [
+              0,
+              0,
+              20
+            ],
+            ".6": [
+              0,
+              0,
+              90
+            ]
+          }
+        }
+      }
+    },
+    "animation.electrostatic_separator.deactivate": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.6,
+      "bones": {
+        "rotor": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            ".3": [
+              0,
+              0,
+              70
+            ],
+            ".6": [
+              0,
+              0,
+              90
+            ]
+          }
+        }
+      }
+    }
+  }
+}
