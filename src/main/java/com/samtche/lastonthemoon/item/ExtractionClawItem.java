@@ -5,6 +5,7 @@ import com.samtche.lastonthemoon.registry.ModParticles;
 import com.samtche.lastonthemoon.registry.ModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,10 +27,13 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.List;
 import java.util.Map;
@@ -115,7 +119,7 @@ public class ExtractionClawItem extends DiggerItem {
                         SoundSource.PLAYERS, 0.22F, 1.85F);
             }
         }
-        return false;
+        return true;
     }
 
     @Override
@@ -125,7 +129,7 @@ public class ExtractionClawItem extends DiggerItem {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BOW;
+        return UseAnim.NONE;
     }
 
     @Override
@@ -169,76 +173,89 @@ public class ExtractionClawItem extends DiggerItem {
         }
 
         if (hit.getType() != HitResult.Type.BLOCK) {
-            clearMiningProgress(serverLevel, player);
+            clearMiningProgress(player);
             return;
         }
 
         BlockPos targetPos = hit.getBlockPos();
         BlockState targetState = serverLevel.getBlockState(targetPos);
         if (targetState.isAir() || !targetState.is(ModTags.Blocks.CLAW_TIER_1_MINEABLE)) {
-            clearMiningProgress(serverLevel, player);
+            clearMiningProgress(player);
             return;
         }
 
         float destroySpeed = targetState.getDestroySpeed(serverLevel, targetPos);
         if (destroySpeed < 0.0F) {
-            clearMiningProgress(serverLevel, player);
+            clearMiningProgress(player);
             return;
         }
 
         int requiredTicks = Math.max(8, Math.round(destroySpeed * 9.0F));
         LaserMiningState state = MINING_STATES.get(player.getUUID());
         if (state == null || !state.pos.equals(targetPos)) {
-            if (state != null) {
-                serverLevel.destroyBlockProgress(player.getId(), state.pos, -1);
-            }
             state = new LaserMiningState(targetPos.immutable(), 0);
             MINING_STATES.put(player.getUUID(), state);
         }
 
         state.ticks++;
-        int stage = Math.min(9, (state.ticks * 10) / requiredTicks);
-        serverLevel.destroyBlockProgress(player.getId(), targetPos, stage);
-
-        if (state.ticks % 6 == 0) {
-            serverLevel.playSound(null, targetPos, targetState.getSoundType(serverLevel, targetPos, player).getHitSound(),
-                    SoundSource.BLOCKS, 0.35F, 1.35F);
+        if (state.ticks % 3 == 0) {
+            serverLevel.sendParticles(ModParticles.SELENITE_SPORE.get(),
+                    impact.x, impact.y, impact.z, 2, 0.08, 0.08, 0.08, 0.015);
+            serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                    impact.x, impact.y, impact.z, 1, 0.06, 0.06, 0.06, 0.02);
         }
 
         if (state.ticks >= requiredTicks) {
-            serverLevel.destroyBlockProgress(player.getId(), targetPos, -1);
             MINING_STATES.remove(player.getUUID());
-
-            serverLevel.sendParticles(
-                    ModParticles.SELENITE_SPORE.get(),
-                    targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
-                    8, 0.25, 0.25, 0.25, 0.03
-            );
-
-            if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.gameMode.destroyBlock(targetPos);
-            } else {
-                Block.dropResources(targetState, serverLevel, targetPos, serverLevel.getBlockEntity(targetPos), player, stack);
-                serverLevel.destroyBlock(targetPos, false, player);
-                EquipmentSlot slot = player.getUsedItemHand() == InteractionHand.MAIN_HAND
-                        ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
-                stack.hurtAndBreak(1, player, slot);
-            }
+            breakBlockWithLaser(serverLevel, player, targetPos, targetState, stack);
         }
     }
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
-        if (level instanceof ServerLevel serverLevel && livingEntity instanceof Player player) {
-            clearMiningProgress(serverLevel, player);
+        if (!level.isClientSide() && livingEntity instanceof Player player) {
+            clearMiningProgress(player);
         }
     }
 
-    private static void clearMiningProgress(ServerLevel level, Player player) {
-        LaserMiningState prev = MINING_STATES.remove(player.getUUID());
-        if (prev != null) {
-            level.destroyBlockProgress(player.getId(), prev.pos, -1);
+    private static void clearMiningProgress(Player player) {
+        MINING_STATES.remove(player.getUUID());
+    }
+
+    private static void breakBlockWithLaser(ServerLevel serverLevel, Player player,
+                                            BlockPos targetPos, BlockState targetState, ItemStack stack) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            if (serverPlayer.blockActionRestricted(serverLevel, targetPos, serverPlayer.gameMode.getGameModeForPlayer())) {
+                return;
+            }
+            BlockEvent.BreakEvent breakEvent = new BlockEvent.BreakEvent(serverLevel, targetPos, targetState, serverPlayer);
+            NeoForge.EVENT_BUS.post(breakEvent);
+            if (breakEvent.isCanceled()) {
+                return;
+            }
         }
+
+        BlockEntity blockEntity = serverLevel.getBlockEntity(targetPos);
+        boolean isCreative = player.getAbilities().instabuild;
+        boolean removed = targetState.onDestroyedByPlayer(
+                serverLevel, targetPos, player, !isCreative, serverLevel.getFluidState(targetPos));
+        if (!removed) {
+            return;
+        }
+
+        targetState.getBlock().destroy(serverLevel, targetPos, targetState);
+        if (!isCreative) {
+            targetState.getBlock().playerDestroy(serverLevel, player, targetPos, targetState, blockEntity, stack);
+            EquipmentSlot slot = player.getUsedItemHand() == InteractionHand.MAIN_HAND
+                    ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+            stack.hurtAndBreak(1, player, slot);
+        }
+        serverLevel.levelEvent(2001, targetPos, Block.getId(targetState));
+        serverLevel.sendParticles(
+                ModParticles.SELENITE_SPORE.get(),
+                targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
+                10, 0.25, 0.25, 0.25, 0.03
+        );
     }
 
     private static Vec3 computeEmitterStart(Vec3 eye, Vec3 look) {
