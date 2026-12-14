@@ -234,7 +234,12 @@ public class ExtractionClawItem extends DiggerItem {
             return;
         }
         if (player.getMainHandItem().getItem() instanceof ExtractionClawItem) {
+            boolean isNew = !ACTIVE_LASERS.containsKey(player.getUUID());
             ACTIVE_LASERS.computeIfAbsent(player.getUUID(), id -> new LaserMiningState());
+            if (isNew) {
+                player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE,
+                        SoundSource.PLAYERS, 0.16F, 1.95F);
+            }
         }
     }
 
@@ -278,9 +283,9 @@ public class ExtractionClawItem extends DiggerItem {
                 eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
 
         state.soundCooldown++;
-        if (state.soundCooldown % 10 == 1) {
-            serverLevel.playSound(null, player.blockPosition(), SoundEvents.BEACON_AMBIENT,
-                    SoundSource.PLAYERS, 0.18F, 1.65F + tier.tierLevel() * 0.08F);
+        if (state.soundCooldown % 5 == 1) {
+            serverLevel.playSound(null, player.blockPosition(), SoundEvents.GUARDIAN_ATTACK,
+                    SoundSource.PLAYERS, 0.14F, 1.65F + tier.tierLevel() * 0.08F);
         }
 
         if (hit.getType() != HitResult.Type.BLOCK) {
@@ -341,6 +346,8 @@ public class ExtractionClawItem extends DiggerItem {
         serverLevel.playSound(null, targetPos,
                 targetState.getSoundType(serverLevel, targetPos, player).getBreakSound(),
                 SoundSource.BLOCKS, 0.75F, 1.0F);
+        serverLevel.playSound(null, targetPos, SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS, 0.28F, 1.55F);
         serverLevel.sendParticles(
                 ModParticles.SELENITE_SPORE.get(),
                 targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,

@@ -119,12 +119,32 @@ public final class ClawLaserRenderer {
                         ? new AABB(targetPos)
                         : targetState.getShape(mc.level, targetPos).bounds().move(targetPos);
                 AABB relBox = shapeBox.move(-cam.x, -cam.y, -cam.z).inflate(0.004);
-                // Progressive blue energy fill from bottom to full block (0% -> 100%)
-                double fillMaxY = Mth.lerp(progress, relBox.minY, relBox.maxY);
-                AABB progressBox = new AABB(relBox.minX, relBox.minY, relBox.minZ,
-                        relBox.maxX, fillMaxY, relBox.maxZ);
-                float fillAlpha = 0.18F + 0.38F * progress;
+                // Expand from the center of the block outward to all edges (including the top face)
+                double cx = (relBox.minX + relBox.maxX) * 0.5;
+                double cy = (relBox.minY + relBox.maxY) * 0.5;
+                double cz = (relBox.minZ + relBox.maxZ) * 0.5;
+                AABB progressBox = new AABB(
+                        Mth.lerp(progress, cx, relBox.minX),
+                        Mth.lerp(progress, cy, relBox.minY),
+                        Mth.lerp(progress, cz, relBox.minZ),
+                        Mth.lerp(progress, cx, relBox.maxX),
+                        Mth.lerp(progress, cy, relBox.maxY),
+                        Mth.lerp(progress, cz, relBox.maxZ)
+                );
+                float fillAlpha = 0.20F + 0.40F * progress;
                 drawFilledBox(consumer, matrix, progressBox, 0.16F, 0.72F, 1.00F, fillAlpha);
+
+                // Top face expanding from center to edges so it's clearly visible from above
+                float topMinX = (float) Mth.lerp(progress, cx, relBox.minX);
+                float topMaxX = (float) Mth.lerp(progress, cx, relBox.maxX);
+                float topMinZ = (float) Mth.lerp(progress, cz, relBox.minZ);
+                float topMaxZ = (float) Mth.lerp(progress, cz, relBox.maxZ);
+                float topY = (float) (relBox.maxY + 0.003);
+                float topAlpha = 0.30F + 0.45F * progress;
+                consumer.addVertex(matrix, topMinX, topY, topMinZ).setColor(0.22F, 0.84F, 1.00F, topAlpha);
+                consumer.addVertex(matrix, topMinX, topY, topMaxZ).setColor(0.22F, 0.84F, 1.00F, topAlpha);
+                consumer.addVertex(matrix, topMaxX, topY, topMaxZ).setColor(0.22F, 0.84F, 1.00F, topAlpha);
+                consumer.addVertex(matrix, topMaxX, topY, topMinZ).setColor(0.22F, 0.84F, 1.00F, topAlpha);
 
                 bufferSource.endBatch(RenderType.lightning());
 
