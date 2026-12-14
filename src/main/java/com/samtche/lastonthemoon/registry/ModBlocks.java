@@ -507,7 +507,7 @@ public final class ModBlocks {
     );
     public static final DeferredBlock<Block> COSMIC_COLLECTOR = registerBlock(
             "cosmic_collector",
-            () -> new SimpleMachineBlock(machineProps(3), CosmicCollectorBlockEntity::new)
+            () -> new com.samtche.lastonthemoon.block.CosmicCollectorBlock(machineProps(3).noOcclusion())
     );
     public static final DeferredBlock<Block> HYDROGEN_GENERATOR = registerBlock(
             "hydrogen_generator",

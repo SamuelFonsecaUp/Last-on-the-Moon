@@ -1,12 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
   "textures": {
-    "down": "lastonthemoon:block/cosmic_collector_side_core",
-    "east": "lastonthemoon:block/cosmic_collector_side_core",
-    "north": "lastonthemoon:block/cosmic_collector_front",
-    "particle": "lastonthemoon:block/cosmic_collector_front",
-    "south": "lastonthemoon:block/cosmic_collector_side_core",
-    "up": "lastonthemoon:block/cosmic_collector_top",
-    "west": "lastonthemoon:block/cosmic_collector_side_capacitor"
+    "particle": "lastonthemoon:block/cosmic_collector_front"
   }
 }

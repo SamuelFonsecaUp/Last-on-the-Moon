@@ -1,0 +1,105 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.cosmic_collector.idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "core_lens": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_collector.active": {
+      "loop": true,
+      "animation_length": 2,
+      "bones": {
+        "core_lens": {
+          "scale": {
+            "0": [
+              1,
+              0.93,
+              0.93
+            ],
+            ".5": [
+              1,
+              1,
+              1
+            ],
+            "1": [
+              1,
+              0.93,
+              0.93
+            ],
+            "1.5": [
+              1,
+              1,
+              1
+            ],
+            "2": [
+              1,
+              0.93,
+              0.93
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_collector.activate": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.6,
+      "bones": {
+        "core_lens": {
+          "scale": {
+            "0": [
+              1,
+              0.7,
+              0.7
+            ],
+            ".3": [
+              1,
+              0.9,
+              0.9
+            ],
+            ".6": [
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    "animation.cosmic_collector.deactivate": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.6,
+      "bones": {
+        "core_lens": {
+          "scale": {
+            "0": [
+              1,
+              1,
+              1
+            ],
+            ".6": [
+              1,
+              0.7,
+              0.7
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -142,6 +142,10 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.registry.ModBlockEntities.ELECTROLYZER.get(),
                 com.samtche.lastonthemoon.client.renderer.ElectrolyzerRenderer::new
         );
+        event.registerBlockEntityRenderer(
+                com.samtche.lastonthemoon.registry.ModBlockEntities.COSMIC_COLLECTOR.get(),
+                com.samtche.lastonthemoon.client.renderer.CosmicCollectorRenderer::new
+        );
     }
 
     @SubscribeEvent

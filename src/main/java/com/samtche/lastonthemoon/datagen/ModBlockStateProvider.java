@@ -321,15 +321,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 "electrostatic_separator_side_vent_off", "electrostatic_separator_side_coil_off"
         );
         registerHorizontalCubeAllMachine(ModBlocks.HYDROPONIC_PLANTER);
-        registerPoweredDirectionalMachine(
-                ModBlocks.COSMIC_COLLECTOR,
-                "cosmic_collector_top", "cosmic_collector_side_core",
-                "cosmic_collector_front", "cosmic_collector_side_core",
-                "cosmic_collector_side_core", "cosmic_collector_side_capacitor",
-                "cosmic_collector_top_off", "cosmic_collector_side_core_off",
-                "cosmic_collector_front_off", "cosmic_collector_side_core_off",
-                "cosmic_collector_side_core_off", "cosmic_collector_side_capacitor_off"
-        );
+        ModelFile cosmicParticle = models().getBuilder("block/cosmic_collector")
+                .texture("particle", modLoc("block/cosmic_collector_front"));
+        getVariantBuilder(ModBlocks.COSMIC_COLLECTOR.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(cosmicParticle).build());
+        ModelFile cosmicItem = models().cube(
+                "cosmic_collector_icon",
+                modLoc("block/cosmic_collector_side_core"),
+                modLoc("block/cosmic_collector_top"),
+                modLoc("block/cosmic_collector_front"),
+                modLoc("block/cosmic_collector_side_core"),
+                modLoc("block/cosmic_collector_side_core"),
+                modLoc("block/cosmic_collector_side_capacitor")
+        ).texture("particle", modLoc("block/cosmic_collector_front"));
+        simpleBlockItem(ModBlocks.COSMIC_COLLECTOR.get(), cosmicItem);
         registerHydrogenGenerator();
         registerCrimsonRtg();
 
