@@ -1,4 +1,14 @@
 {
+  "advancement.lastonthemoon.alloy_smelter.desc": "Produza Lingote de Liga Titânio-Ferro no Forno de Arco.",
+  "advancement.lastonthemoon.alloy_smelter.title": "Ligas de Titânio",
+  "advancement.lastonthemoon.crimson_wastes.desc": "Adentre os Ermos Corrompidos e colete um Cristal Carmesim.",
+  "advancement.lastonthemoon.crimson_wastes.title": "Eco da Corrupção",
+  "advancement.lastonthemoon.lunar_power.desc": "Monte um Painel Lunar para alimentar suas máquinas.",
+  "advancement.lastonthemoon.lunar_power.title": "Energia Aeroespacial",
+  "advancement.lastonthemoon.root.desc": "Sobreviva à queda na cratera lunar e colete os primeiros recursos.",
+  "advancement.lastonthemoon.root.title": "Último na Lua",
+  "advancement.lastonthemoon.sealed_room.desc": "Construa um Selador de Ambiente e pressurize sua primeira sala.",
+  "advancement.lastonthemoon.sealed_room.title": "Respirando no Vácuo",
   "biome.lastonthemoon.lunar_corrupted_wastes": "Terras Corrompidas Lunares",
   "biome.lastonthemoon.lunar_hidden_forest": "Floresta Lunar Escondida",
   "biome.lastonthemoon.lunar_ice_fields": "Campos de Gelo Lunar",
@@ -160,5 +170,6 @@
   "tooltip.lastonthemoon.module.seismic_ping": "Detecta depósitos de gelo/minérios próximos",
   "tooltip.lastonthemoon.module.visor_lamp": "Visão Noturna ativa (consome bateria)",
   "tooltip.lastonthemoon.oxygen_charge": "Oxigênio: %s / %s",
-  "tooltip.lastonthemoon.oxygen_eternal": "Oxigênio: ∞ (Filtro de Filamento Lunar)"
+  "tooltip.lastonthemoon.oxygen_eternal": "Oxigênio: ∞ (Filtro de Filamento Lunar)",
+  "tooltip.lastonthemoon.tech_tier": "Nível Tecnológico %s"
 }

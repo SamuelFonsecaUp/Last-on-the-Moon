@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "has_regolith": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_regolith"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "background": "lastonthemoon:textures/block/lunar_regolith.png",
+    "description": {
+      "translate": "advancement.lastonthemoon.root.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:basic_eva_helmet"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_regolith"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

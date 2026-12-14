@@ -1,0 +1,33 @@
+{
+  "parent": "lastonthemoon:story/sealed_room",
+  "criteria": {
+    "has_panel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_panel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.lunar_power.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_panel"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.lunar_power.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_panel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

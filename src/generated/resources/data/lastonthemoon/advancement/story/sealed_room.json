@@ -1,0 +1,33 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_sealer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:oxygen_sealer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.sealed_room.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:oxygen_sealer"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.sealed_room.title"
+    }
+  },
+  "requirements": [
+    [
+      "has_sealer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -5,6 +5,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Árvore de advancements de progressão via datagen (`story/root`, `sealed_room`, `lunar_power`, `alloy_smelter`, `crimson_wastes` em `ModAdvancementProvider`), traduzida em `pt_br` e `en_us`.
 - Capability `Capabilities.EnergyStorage.ITEM` (`ComponentEnergyStorage`) para `drone_battery`, permitindo recarga e integração nativa com outros mods (B-16).
 - Configuração `ventExcessByproducts` (padrão `true`) em `ModServerConfig` para controlar se Eletrolisador e Separador pausam quando o slot secundário (H₂ / raro) está cheio (B-18).
 - `AtmosphereManager` centralizado por dimensão e configuração `maxSealedRoomVolume` (1500 por padrão, B-05, B-24).
@@ -21,6 +22,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 - Base de conhecimento (`docs/conhecimento/`), guia de reestruturação (`docs/agentes/`) e `AGENTS.md`.
 
 ### Fixed
+- Abrir a mochila do traje EVA pela mão secundária agora usa `Inventory.SLOT_OFFHAND` em vez de `EquipmentSlot.OFFHAND.getIndex()`, evitando o fechamento imediato do menu (B-57).
 - `AlloySmelterBlockEntity` agora faz cache da receita resolvida por entrada (evitando `getRecipeFor` todo tick) e aplica histerese no estado `LIT`, enquanto `AlloySmeltingRecipe.matches` passa a funcionar também no cliente (JEI/EMI, B-30, B-31).
 - `CorruptedDrillDroneEntity` agora drena oxigênio primeiro do tanque ativo equipado no slot do traje EVA antes de checar tanques soltos no inventário (B-36).
 - Espalhamento de `corrupted_regolith` respeita `ModCommonConfig.enableCrimsonSpread` (B-20).

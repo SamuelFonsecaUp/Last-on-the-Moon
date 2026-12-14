@@ -42,7 +42,7 @@ public class CircuitItem extends Item {
             case 5 -> ChatFormatting.LIGHT_PURPLE;
             default -> ChatFormatting.GRAY;
         };
-        tooltip.add(Component.literal("Tech Tier " + roman).withStyle(color));
+        tooltip.add(Component.translatable("tooltip.lastonthemoon.tech_tier", roman).withStyle(color));
         tooltip.add(Component.translatable("tooltip.lastonthemoon.circuit_tier_" + tier).withStyle(ChatFormatting.GRAY));
     }
 }

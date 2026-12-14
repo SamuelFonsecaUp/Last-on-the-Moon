@@ -44,7 +44,7 @@ public class BasicEvaChestplateItem extends ArmorItem {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 int slotIndex = (hand == InteractionHand.MAIN_HAND)
                         ? player.getInventory().selected
-                        : EquipmentSlot.OFFHAND.getIndex();
+                        : net.minecraft.world.entity.player.Inventory.SLOT_OFFHAND;
                 openSuitMenu(serverPlayer, stack, false, slotIndex);
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());

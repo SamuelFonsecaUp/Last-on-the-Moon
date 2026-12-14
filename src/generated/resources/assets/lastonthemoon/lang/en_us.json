@@ -1,4 +1,14 @@
 {
+  "advancement.lastonthemoon.alloy_smelter.desc": "Smelt Titanium-Iron Alloy Ingot in the Arc Smelter.",
+  "advancement.lastonthemoon.alloy_smelter.title": "Titanium Alloys",
+  "advancement.lastonthemoon.crimson_wastes.desc": "Venture into the Corrupted Wastes and harvest a Crimson Shard.",
+  "advancement.lastonthemoon.crimson_wastes.title": "Echo of Corruption",
+  "advancement.lastonthemoon.lunar_power.desc": "Craft a Lunar Panel to power your base machinery.",
+  "advancement.lastonthemoon.lunar_power.title": "Aerospace Power",
+  "advancement.lastonthemoon.root.desc": "Survive the crash in the lunar crater and gather your first regolith.",
+  "advancement.lastonthemoon.root.title": "Last on the Moon",
+  "advancement.lastonthemoon.sealed_room.desc": "Build an Oxygen Sealer and pressurize your first shelter.",
+  "advancement.lastonthemoon.sealed_room.title": "Breathing in Vacuum",
   "biome.lastonthemoon.lunar_corrupted_wastes": "Corrupted Lunar Wastes",
   "biome.lastonthemoon.lunar_hidden_forest": "Hidden Lunar Forest",
   "biome.lastonthemoon.lunar_ice_fields": "Lunar Ice Fields",
@@ -160,5 +170,6 @@
   "tooltip.lastonthemoon.module.seismic_ping": "Pings nearby lunar ice and ore deposits",
   "tooltip.lastonthemoon.module.visor_lamp": "Active Night Vision (uses battery power)",
   "tooltip.lastonthemoon.oxygen_charge": "Oxygen: %s / %s",
-  "tooltip.lastonthemoon.oxygen_eternal": "Oxygen: ∞ (Lunar Filament Filter)"
+  "tooltip.lastonthemoon.oxygen_eternal": "Oxygen: ∞ (Lunar Filament Filter)",
+  "tooltip.lastonthemoon.tech_tier": "Tech Tier %s"
 }
