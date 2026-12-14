@@ -177,6 +177,9 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.CRIMSON_SHARD, "Cristal Vermelho Instável");
             addItem(ModItems.DAMAGED_THRUSTER, "Núcleo de Propulsão Danificado");
             addItem(ModItems.DRONE_BATTERY, "Célula de Bateria de Sonda");
+            addItem(ModItems.EXTRACTION_CLAW_TIER1, "Garra Extratora Tier 1");
+            add("tooltip.lastonthemoon.extraction_claw_tier1.desc", "Coleta ferro, grafite lunar, quartzo e sucata inicial (Nível 1)");
+            add("tooltip.lastonthemoon.extraction_claw_tier1.beam", "Segure Botão Direito: dispara laser fraco com esporos de selenita");
             addItem(ModItems.BASIC_EVA_HELMET, "Capacete EVA Tier 1");
             addItem(ModItems.BASIC_EVA_CHESTPLATE, "Peitoral Modular EVA Tier 1");
             addItem(ModItems.BASIC_EVA_LEGGINGS, "Calças EVA Tier 1");
@@ -356,6 +359,9 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.CRIMSON_SHARD, "Unstable Crimson Shard");
             addItem(ModItems.DAMAGED_THRUSTER, "Damaged Thruster Core");
             addItem(ModItems.DRONE_BATTERY, "Drone Battery Cell");
+            addItem(ModItems.EXTRACTION_CLAW_TIER1, "Tier 1 Extraction Claw");
+            add("tooltip.lastonthemoon.extraction_claw_tier1.desc", "Harvests lunar iron, graphite/carbon, quartz, and early scrap (Tier 1)");
+            add("tooltip.lastonthemoon.extraction_claw_tier1.beam", "Hold Right-Click: emits a weak selenite-spore extraction beam");
             addItem(ModItems.BASIC_EVA_HELMET, "Tier 1 EVA Helmet");
             addItem(ModItems.BASIC_EVA_CHESTPLATE, "Tier 1 Modular EVA Chestplate");
             addItem(ModItems.BASIC_EVA_LEGGINGS, "Tier 1 EVA Leggings");

@@ -3,6 +3,7 @@ package com.samtche.lastonthemoon.registry;
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.DroneBatteryItem;
+import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import com.samtche.lastonthemoon.item.Helium3CrystalItem;
 import com.samtche.lastonthemoon.item.Helium3DustItem;
 import com.samtche.lastonthemoon.item.OxygenTankItem;
@@ -103,6 +104,10 @@ public final class ModItems {
     public static final DeferredItem<DroneBatteryItem> DRONE_BATTERY = ITEMS.register(
             "drone_battery",
             () -> new DroneBatteryItem(new Item.Properties(), 10000)
+    );
+    public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER1 = ITEMS.register(
+            "extraction_claw_tier1",
+            () -> new ExtractionClawItem(new Item.Properties().stacksTo(1))
     );
 
     // Tier 1 EVA Suit

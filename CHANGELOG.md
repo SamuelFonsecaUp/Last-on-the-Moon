@@ -5,6 +5,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Primeira ferramenta do mod: `extraction_claw_tier1` (*Garra Extratora Tier 1*) com modelo 3D próprio, nível de mineração Tier 1 (ferro lunar, grafite/carbono lunar, quartzo lunar e sucata), receita na bancada e feixe laser fraco emitindo partículas `selenite_spore`.
 - Novas receitas de reciclagem e aproveitamento (Fase 9, D8): `mineral_slag` (alto-forno → pepita de ferro), `damaged_thruster` (→ 6x `scrap_metal`) e `luminescent_selenite_dust` (→ 4x `lunar_light_panel`).
 - Opção de acessibilidade `disableHudBlink` em `ModClientConfig` e comandos administrativos `/lotm_admin oxygen|corruption|atmosphere` (`AdminCommands`).
 - Tags comuns `c:` por material geradas via DataGen (`c:ores/*`, `c:ingots/*`, `c:raw_materials/*`, `c:dusts/*`, `c:gems`, `c:storage_blocks/*`) para compatibilidade com modpacks (B-29).

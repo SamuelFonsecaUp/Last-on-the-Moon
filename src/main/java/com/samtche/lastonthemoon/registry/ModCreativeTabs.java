@@ -129,6 +129,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CRIMSON_SHARD.get());
                         output.accept(ModItems.DAMAGED_THRUSTER.get());
                         output.accept(ModItems.DRONE_BATTERY.get());
+                        output.accept(ModItems.EXTRACTION_CLAW_TIER1.get());
                         output.accept(ModItems.LUNAR_CRAWLER_SPAWN_EGG.get());
                         output.accept(ModItems.RESONANCE_CYST_SPAWN_EGG.get());
                         output.accept(ModItems.CORRUPTED_DRILL_DRONE_SPAWN_EGG.get());

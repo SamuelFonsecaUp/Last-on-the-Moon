@@ -103,6 +103,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_damaged_thruster", has(ModItems.DAMAGED_THRUSTER.get()))
                 .save(output, LunaDesolate.MODID + ":scrap_metal_from_thruster");
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXTRACTION_CLAW_TIER1.get())
+                .pattern(" S ")
+                .pattern("CQC")
+                .pattern("SKS")
+                .define('S', ModItems.SCRAP_METAL.get())
+                .define('C', ModBlocks.LUNAR_COBBLESTONE.get())
+                .define('Q', ModItems.RAW_LUNAR_QUARTZ.get())
+                .define('K', Items.STICK)
+                .unlockedBy("has_scrap_metal", has(ModItems.SCRAP_METAL.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LUNAR_LIGHT_PANEL.get(), 4)
                 .pattern("SGS")
                 .pattern("D D")

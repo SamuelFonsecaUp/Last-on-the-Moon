@@ -52,6 +52,8 @@ public class ModItemTagProvider extends ItemTagsProvider {
         // furnace and stone tools.
         tag(ItemTags.STONE_CRAFTING_MATERIALS).add(ModBlocks.LUNAR_COBBLESTONE.get().asItem());
         tag(ItemTags.STONE_TOOL_MATERIALS).add(ModBlocks.LUNAR_COBBLESTONE.get().asItem());
+        tag(ItemTags.PICKAXES).add(ModItems.EXTRACTION_CLAW_TIER1.get());
+        tag(ItemTags.MINING_ENCHANTABLE).add(ModItems.EXTRACTION_CLAW_TIER1.get());
 
         tag(ModTags.Items.OXYGEN_TANKS)
                 .add(ModItems.OXYGEN_TANK_BASIC.get())

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:lunar_cobblestone"
+    },
+    "K": {
+      "item": "minecraft:stick"
+    },
+    "Q": {
+      "item": "lastonthemoon:raw_lunar_quartz"
+    },
+    "S": {
+      "item": "lastonthemoon:scrap_metal"
+    }
+  },
+  "pattern": [
+    " S ",
+    "CQC",
+    "SKS"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:extraction_claw_tier1"
+  }
+}
