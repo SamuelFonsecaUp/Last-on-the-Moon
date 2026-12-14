@@ -119,22 +119,16 @@ public final class ClawLaserRenderer {
                         ? new AABB(targetPos)
                         : targetState.getShape(mc.level, targetPos).bounds().move(targetPos);
                 AABB relBox = shapeBox.move(-cam.x, -cam.y, -cam.z).inflate(0.004);
-                // Expand from the center of the block outward to all edges (including the top face)
-                double cx = (relBox.minX + relBox.maxX) * 0.5;
-                double cy = (relBox.minY + relBox.maxY) * 0.5;
-                double cz = (relBox.minZ + relBox.maxZ) * 0.5;
-                AABB progressBox = new AABB(
-                        Mth.lerp(progress, cx, relBox.minX),
-                        Mth.lerp(progress, cy, relBox.minY),
-                        Mth.lerp(progress, cz, relBox.minZ),
-                        Mth.lerp(progress, cx, relBox.maxX),
-                        Mth.lerp(progress, cy, relBox.maxY),
-                        Mth.lerp(progress, cz, relBox.maxZ)
-                );
+                // Side & bottom faces fill upward from bottom to top on the outside of the block
+                double fillMaxY = Mth.lerp(progress, relBox.minY, relBox.maxY);
+                AABB sideFillBox = new AABB(relBox.minX, relBox.minY, relBox.minZ,
+                        relBox.maxX, fillMaxY, relBox.maxZ);
                 float fillAlpha = 0.20F + 0.40F * progress;
-                drawFilledBox(consumer, matrix, progressBox, 0.16F, 0.72F, 1.00F, fillAlpha);
+                drawFilledBox(consumer, matrix, sideFillBox, 0.16F, 0.72F, 1.00F, fillAlpha);
 
-                // Top face expanding from center to edges so it's clearly visible from above
+                // Top face activates and expands from the center outward to the edges
+                double cx = (relBox.minX + relBox.maxX) * 0.5;
+                double cz = (relBox.minZ + relBox.maxZ) * 0.5;
                 float topMinX = (float) Mth.lerp(progress, cx, relBox.minX);
                 float topMaxX = (float) Mth.lerp(progress, cx, relBox.maxX);
                 float topMinZ = (float) Mth.lerp(progress, cz, relBox.minZ);

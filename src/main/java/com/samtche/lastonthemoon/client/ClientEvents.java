@@ -457,7 +457,7 @@ public final class ClientEvents {
         if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem) {
             float ads = Mth.lerp(0.5F, prevPlasmaAdsProgress, plasmaAdsProgress);
             if (ads > 0.001F) {
-                event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(ads, 1.0F, 0.78F));
+                event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(ads, 1.0F, 0.88F));
             }
         }
     }

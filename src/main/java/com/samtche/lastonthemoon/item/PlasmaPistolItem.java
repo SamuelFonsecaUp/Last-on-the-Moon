@@ -33,7 +33,7 @@ public class PlasmaPistolItem extends Item {
     public static final int MAX_ENERGY = 20_000;
     public static final int ENERGY_PER_SHOT = 400;
     public static final float BASE_DAMAGE = 8.0F;
-    public static final int COOLDOWN_TICKS = 6;
+    public static final int COOLDOWN_TICKS = 14;
 
     public PlasmaPistolItem(Properties properties) {
         super(properties.stacksTo(1));

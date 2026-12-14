@@ -54,28 +54,36 @@ public final class PlasmaPistolHudOverlay {
             g.fill(cx, cy - gap - len, cx + 1, cy - gap, color);
             g.fill(cx, cy + gap + 1, cx + 1, cy + gap + 1 + len, color);
         } else {
-            // ADS: precision holographic reticle + center dot + mini FE energy indicator
-            int spread = Math.round(Mth.lerp(ads, 6.0F, 3.0F) + recoil * 2.5F);
-            int len = 4;
+            // ADS: Red Dot reflex sight with 1x tactical frame, glowing red dot & mini FE bar
+            int redDotGlow = onCooldown ? 0x99F5A623 : 0xAAFF2A2A;
+            int redDotCore = onCooldown ? 0xFFFFD166 : 0xFFFF6B6B;
 
-            // Center dot
-            g.fill(cx, cy, cx + 1, cy + 1, 0xFFFFFFFF);
-            // Precision brackets
-            g.fill(cx - spread - len, cy, cx - spread, cy + 1, color);
-            g.fill(cx + spread + 1, cy, cx + spread + 1 + len, cy + 1, color);
-            g.fill(cx, cy - spread - len, cx + 1, cy - spread, color);
-            g.fill(cx, cy + spread + 1, cx + 1, cy + spread + 1 + len, color);
+            // Glowing red dot in center (3x3 soft halo + 1x1 bright core)
+            g.fill(cx - 1, cy - 1, cx + 2, cy + 2, redDotGlow);
+            g.fill(cx, cy, cx + 1, cy + 1, redDotCore);
 
-            // Outer tactical side arcs
-            g.fill(cx - 14, cy - 5, cx - 13, cy + 6, dimColor);
-            g.fill(cx + 14, cy - 5, cx + 15, cy + 6, dimColor);
+            // Subtle holographic circular/octagonal lens ring (radius ~11px)
+            int r = 11;
+            g.fill(cx - 6, cy - r, cx + 7, cy - r + 1, dimColor);
+            g.fill(cx - 6, cy + r, cx + 7, cy + r + 1, dimColor);
+            g.fill(cx - r, cy - 6, cx - r + 1, cy + 7, dimColor);
+            g.fill(cx + r, cy - 6, cx + r + 1, cy + 7, dimColor);
+            // Corner notches
+            g.fill(cx - 9, cy - 9, cx - 6, cy - 8, dimColor);
+            g.fill(cx + 7, cy - 9, cx + 10, cy - 8, dimColor);
+            g.fill(cx - 9, cy + 8, cx - 6, cy + 9, dimColor);
+            g.fill(cx + 7, cy + 8, cx + 10, cy + 9, dimColor);
 
-            // Mini vertical FE energy bar on right arc
+            // Subtle side alignment ticks
+            g.fill(cx - 15, cy, cx - 12, cy + 1, color);
+            g.fill(cx + 13, cy, cx + 16, cy + 1, color);
+
+            // Mini vertical FE energy bar on right side
             int barH = 11;
             int fillH = Math.round(barH * energyRatio);
-            g.fill(cx + 17, cy - 5, cx + 19, cy + 6, 0x88081018);
+            g.fill(cx + 18, cy - 5, cx + 20, cy + 6, 0x88081018);
             if (fillH > 0) {
-                g.fill(cx + 17, cy + 6 - fillH, cx + 19, cy + 6, color);
+                g.fill(cx + 18, cy + 6 - fillH, cx + 20, cy + 6, color);
             }
         }
 
