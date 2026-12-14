@@ -30,11 +30,19 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -217,6 +225,18 @@ public final class ClientEvents {
     }
 
     private static boolean clientClawLaserActive = false;
+    private static BlockPos clientMiningPos = null;
+    private static int clientMiningTicks = 0;
+    private static int clientMiningRequiredTicks = 1;
+    private static final DustParticleOptions CLAW_BLUE_DUST =
+            new DustParticleOptions(new Vector3f(0.18F, 0.78F, 1.00F), 0.90F);
+
+    public static float getClientMiningProgress(BlockPos pos, float partialTick) {
+        if (!clientClawLaserActive || clientMiningPos == null || !clientMiningPos.equals(pos)) {
+            return 0.0F;
+        }
+        return Mth.clamp((clientMiningTicks + partialTick) / (float) Math.max(1, clientMiningRequiredTicks), 0.0F, 1.0F);
+    }
 
     @SubscribeEvent
     public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
@@ -239,8 +259,53 @@ public final class ClientEvents {
                 && mc.options.keyAttack.isDown();
         if (laserNow != clientClawLaserActive) {
             clientClawLaserActive = laserNow;
+            if (!laserNow) {
+                clientMiningPos = null;
+                clientMiningTicks = 0;
+            }
             if (mc.getConnection() != null) {
                 PacketDistributor.sendToServer(new ModNetwork.ClawLaserPayload(laserNow));
+            }
+        }
+
+        if (clientClawLaserActive && mc.player != null && mc.level != null
+                && mc.player.getMainHandItem().getItem() instanceof ExtractionClawItem clawItem) {
+            ExtractionClawItem.ClawTier tier = clawItem.getClawTier();
+            Vec3 eye = mc.player.getEyePosition(1.0F);
+            Vec3 look = mc.player.getLookAngle();
+            Vec3 end = eye.add(look.scale(tier.laserRange()));
+            BlockHitResult hit = mc.level.clip(new ClipContext(
+                    eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player));
+            if (hit.getType() == HitResult.Type.BLOCK) {
+                BlockPos targetPos = hit.getBlockPos();
+                BlockState targetState = mc.level.getBlockState(targetPos);
+                float destroySpeed = targetState.getDestroySpeed(mc.level, targetPos);
+                if (!targetState.isAir() && targetState.is(tier.mineableTag()) && destroySpeed >= 0.0F) {
+                    if (!targetPos.equals(clientMiningPos)) {
+                        clientMiningPos = targetPos.immutable();
+                        clientMiningTicks = 0;
+                    }
+                    clientMiningRequiredTicks = Math.max(4, Math.round((destroySpeed * 45.0F) / tier.getSpeed()));
+                    clientMiningTicks++;
+
+                    // Subtle blue particles on the block while breaking
+                    if (clientMiningTicks % 2 == 0) {
+                        double px = targetPos.getX() + 0.15 + mc.level.random.nextDouble() * 0.7;
+                        double py = targetPos.getY() + 0.15 + mc.level.random.nextDouble() * 0.7;
+                        double pz = targetPos.getZ() + 0.15 + mc.level.random.nextDouble() * 0.7;
+                        mc.level.addParticle(CLAW_BLUE_DUST, px, py, pz, 0.0, 0.02, 0.0);
+                    }
+                    if (clientMiningTicks >= clientMiningRequiredTicks) {
+                        clientMiningTicks = 0;
+                        clientMiningPos = null;
+                    }
+                } else {
+                    clientMiningPos = null;
+                    clientMiningTicks = 0;
+                }
+            } else {
+                clientMiningPos = null;
+                clientMiningTicks = 0;
             }
         }
 

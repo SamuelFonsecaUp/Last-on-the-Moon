@@ -2,13 +2,18 @@ package com.samtche.lastonthemoon.client.renderer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.samtche.lastonthemoon.client.ClientEvents;
 import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -17,9 +22,9 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 /**
- * Renders the 3D extraction laser beam from the held Extraction Claw (Tier 1..6)
- * to the targeted block or max beam range, anchored to the camera in first-person
- * to avoid view-bobbing jitter.
+ * Renders the 3D extraction laser beam from the center of the held Extraction Claw
+ * (both first-person and F5 third-person) and a progressive blue breaking overlay
+ * on the targeted block until it shatters.
  */
 public final class ClawLaserRenderer {
     private ClawLaserRenderer() {
@@ -50,13 +55,16 @@ public final class ClawLaserRenderer {
             Vec3 camLook = new Vec3(camLookF.x(), camLookF.y(), camLookF.z());
             Vec3 camRight = new Vec3(-camLeftF.x(), -camLeftF.y(), -camLeftF.z());
             Vec3 camUp = new Vec3(camUpF.x(), camUpF.y(), camUpF.z());
-            start = cam.add(camLook.scale(0.55)).add(camRight.scale(0.24)).add(camUp.scale(-0.17));
+            // Positioned right in the center between the upper and lower jaws of the claw
+            start = cam.add(camLook.scale(0.72)).add(camRight.scale(0.36)).add(camUp.scale(-0.22));
         } else {
-            Vec3 worldUp = new Vec3(0.0, 1.0, 0.0);
-            Vec3 right = look.cross(worldUp);
-            right = right.lengthSqr() < 1.0E-4 ? new Vec3(1.0, 0.0, 0.0) : right.normalize();
-            Vec3 up = right.cross(look).normalize();
-            start = eyePos.add(look.scale(0.45)).add(right.scale(0.32)).add(up.scale(-0.28));
+            // Third-person (F5): anchored to the player's right hand using interpolated body yaw
+            Vec3 playerPos = mc.player.getPosition(partialTick);
+            float bodyYawRad = Mth.lerp(partialTick, mc.player.yBodyRotO, mc.player.yBodyRot) * Mth.DEG_TO_RAD;
+            Vec3 bodyRight = new Vec3(-Mth.cos(bodyYawRad), 0.0, -Mth.sin(bodyYawRad));
+            start = playerPos.add(0.0, 1.15 + look.y * 0.35, 0.0)
+                    .add(bodyRight.scale(0.36))
+                    .add(look.scale(0.55));
         }
 
         Vec3 maxEnd = eyePos.add(look.scale(tier.laserRange()));
@@ -101,6 +109,31 @@ public final class ClawLaserRenderer {
 
         if (hit.getType() == HitResult.Type.BLOCK) {
             drawImpactGlow(consumer, matrix, e, perp1, perp2, beamDir, 0.070F * pulse, r, g, b);
+
+            BlockPos targetPos = hit.getBlockPos();
+            float progress = ClientEvents.getClientMiningProgress(targetPos, partialTick);
+            if (progress > 0.0F) {
+                BlockState targetState = mc.level.getBlockState(targetPos);
+                AABB shapeBox = targetState.getShape(mc.level, targetPos).isEmpty()
+                        ? new AABB(targetPos)
+                        : targetState.getShape(mc.level, targetPos).bounds().move(targetPos);
+                AABB relBox = shapeBox.move(-cam.x, -cam.y, -cam.z).inflate(0.004);
+                // Progressive blue energy fill from bottom to full block (0% -> 100%)
+                double fillMaxY = Mth.lerp(progress, relBox.minY, relBox.maxY);
+                AABB progressBox = new AABB(relBox.minX, relBox.minY, relBox.minZ,
+                        relBox.maxX, fillMaxY, relBox.maxZ);
+                float fillAlpha = 0.18F + 0.38F * progress;
+                drawFilledBox(consumer, matrix, progressBox, 0.16F, 0.72F, 1.00F, fillAlpha);
+
+                bufferSource.endBatch(RenderType.lightning());
+
+                // Crisp glowing blue wireframe around the block
+                VertexConsumer lineConsumer = bufferSource.getBuffer(RenderType.lines());
+                LevelRenderer.renderLineBox(poseStack, lineConsumer, relBox,
+                        0.25F, 0.85F, 1.00F, 0.45F + 0.50F * progress);
+                bufferSource.endBatch(RenderType.lines());
+                return;
+            }
         }
 
         bufferSource.endBatch(RenderType.lightning());
@@ -140,5 +173,46 @@ public final class ClawLaserRenderer {
                 .setColor(r, g, b, 0.72F);
         consumer.addVertex(matrix, (float) (back.x - v.x), (float) (back.y - v.y), (float) (back.z - v.z))
                 .setColor(r, g, b, 0.72F);
+    }
+
+    private static void drawFilledBox(VertexConsumer consumer, Matrix4f matrix, AABB box,
+                                      float r, float g, float b, float a) {
+        float x0 = (float) box.minX;
+        float y0 = (float) box.minY;
+        float z0 = (float) box.minZ;
+        float x1 = (float) box.maxX;
+        float y1 = (float) box.maxY;
+        float z1 = (float) box.maxZ;
+
+        // North (-Z)
+        consumer.addVertex(matrix, x0, y0, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y1, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y0, z0).setColor(r, g, b, a);
+        // South (+Z)
+        consumer.addVertex(matrix, x1, y0, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y1, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y0, z1).setColor(r, g, b, a);
+        // West (-X)
+        consumer.addVertex(matrix, x0, y0, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y1, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y1, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y0, z0).setColor(r, g, b, a);
+        // East (+X)
+        consumer.addVertex(matrix, x1, y0, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y0, z1).setColor(r, g, b, a);
+        // Top (+Y)
+        consumer.addVertex(matrix, x0, y1, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y1, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y1, z0).setColor(r, g, b, a);
+        // Bottom (-Y)
+        consumer.addVertex(matrix, x0, y0, z1).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x0, y0, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y0, z0).setColor(r, g, b, a);
+        consumer.addVertex(matrix, x1, y0, z1).setColor(r, g, b, a);
     }
 }
