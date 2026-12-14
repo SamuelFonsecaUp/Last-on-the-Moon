@@ -11,6 +11,16 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "lastonthemoon:fabrication_bench",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "half": "lower",
+                "part_x": "1"
+              }
+            }
+          ],
           "name": "lastonthemoon:fabrication_bench"
         }
       ],

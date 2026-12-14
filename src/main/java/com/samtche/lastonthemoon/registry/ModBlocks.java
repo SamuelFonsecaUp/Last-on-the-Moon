@@ -278,6 +278,7 @@ public final class ModBlocks {
                     .strength(3.5F, 8.0F)
                     .lightLevel(state -> 6)
                     .requiresCorrectToolForDrops()
+                    .noOcclusion()
                     .sound(SoundType.METAL))
     );
 

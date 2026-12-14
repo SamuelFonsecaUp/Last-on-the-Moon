@@ -1,19 +1,76 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "lastonthemoon:block/fabrication_bench",
-      "y": 90
-    },
-    "facing=north": {
+    "facing=east,half=lower,part_x=0": {
       "model": "lastonthemoon:block/fabrication_bench"
     },
-    "facing=south": {
-      "model": "lastonthemoon:block/fabrication_bench",
-      "y": 180
+    "facing=east,half=lower,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
     },
-    "facing=west": {
-      "model": "lastonthemoon:block/fabrication_bench",
-      "y": 270
+    "facing=east,half=lower,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=east,half=upper,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=east,half=upper,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=east,half=upper,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=north,half=lower,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=north,half=lower,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=north,half=lower,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=north,half=upper,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=north,half=upper,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=north,half=upper,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south,half=lower,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south,half=lower,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south,half=lower,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south,half=upper,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south,half=upper,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=south,half=upper,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=west,half=lower,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=west,half=lower,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=west,half=lower,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=west,half=upper,part_x=0": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=west,half=upper,part_x=1": {
+      "model": "lastonthemoon:block/fabrication_bench"
+    },
+    "facing=west,half=upper,part_x=2": {
+      "model": "lastonthemoon:block/fabrication_bench"
     }
   }
 }

@@ -221,7 +221,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.GEOTHERMAL_SIPHON.get(), geothermalSiphonModel);
 
         registerCubeAllBlock(ModBlocks.LUNAR_LIGHT_PANEL);
-        ModelFile fabricationBenchModel = models().getBuilder("block/fabrication_bench")
+        ModelFile fabricationBenchItemModel = models().getBuilder("block/fabrication_bench_icon")
                 .parent(models().getExistingFile(mcLoc("block/block")))
                 .renderType("cutout")
                 .texture("particle", modLoc("block/fabrication_bench_front"))
@@ -249,8 +249,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .face(Direction.UP).texture("#up_glow").cullface(Direction.UP).end()
                 .face(Direction.NORTH).texture("#north_glow").cullface(Direction.NORTH).end()
                 .end();
-        horizontalBlock(ModBlocks.FABRICATION_BENCH.get(), fabricationBenchModel);
-        simpleBlockItem(ModBlocks.FABRICATION_BENCH.get(), fabricationBenchModel);
+        ModelFile fabricationBenchParticleModel = models().getBuilder("block/fabrication_bench")
+                .texture("particle", modLoc("block/fabrication_bench_front"));
+        getVariantBuilder(ModBlocks.FABRICATION_BENCH.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(fabricationBenchParticleModel).build());
+        simpleBlockItem(ModBlocks.FABRICATION_BENCH.get(), fabricationBenchItemModel);
 
         registerConnectedBlock(ModBlocks.LUNAR_GLASS, "cutout", "cutout");
 

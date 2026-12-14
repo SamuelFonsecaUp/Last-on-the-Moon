@@ -62,7 +62,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.INDUSTRIAL_GRATING.get());
         dropSelf(ModBlocks.BULKHEAD_RIBBED_PILLAR.get());
         dropSelf(ModBlocks.LUNAR_LIGHT_PANEL.get());
-        dropSelf(ModBlocks.FABRICATION_BENCH.get());
+        add(ModBlocks.FABRICATION_BENCH.get(), block -> net.minecraft.world.level.storage.loot.LootTable.lootTable()
+                .withPool(applyExplosionCondition(block,
+                        net.minecraft.world.level.storage.loot.LootPool.lootPool()
+                                .setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1.0F))
+                                .add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(block)
+                                        .when(net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition
+                                                .hasBlockStateProperties(block)
+                                                .setProperties(net.minecraft.advancements.critereon.StatePropertiesPredicate.Builder.properties()
+                                                        .hasProperty(com.samtche.lastonthemoon.block.FabricationBenchBlock.HALF,
+                                                                net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER)
+                                                        .hasProperty(com.samtche.lastonthemoon.block.FabricationBenchBlock.PART_X, 1)))))));
         dropSelf(ModBlocks.UPGRADE_BENCH.get());
         dropSelf(ModBlocks.LUNAR_PANEL.get());
         dropSelf(ModBlocks.GEOTHERMAL_SIPHON.get());
