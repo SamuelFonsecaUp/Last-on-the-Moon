@@ -555,50 +555,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void registerOxygenSealer() {
-        ModelFile sealedModel = models().cube(
-                "oxygen_sealer",
-                modLoc("block/oxygen_sealer_bottom"),
-                modLoc("block/oxygen_sealer_top"),
-                modLoc("block/oxygen_sealer_front"),
-                modLoc("block/oxygen_sealer_side"),
-                modLoc("block/oxygen_sealer_side"),
-                modLoc("block/oxygen_sealer_side")
-        ).texture("particle", modLoc("block/oxygen_sealer_front"));
-
-        ModelFile pressurizingModel = models().cube(
-                "oxygen_sealer_pressurizing",
-                modLoc("block/oxygen_sealer_bottom"),
-                modLoc("block/oxygen_sealer_top"),
-                modLoc("block/oxygen_sealer_front_pressurizing"),
-                modLoc("block/oxygen_sealer_side"),
-                modLoc("block/oxygen_sealer_side"),
-                modLoc("block/oxygen_sealer_side")
-        ).texture("particle", modLoc("block/oxygen_sealer_front_pressurizing"));
-
-        ModelFile unsealedModel = models().cube(
-                "oxygen_sealer_unsealed",
-                modLoc("block/oxygen_sealer_bottom"),
-                modLoc("block/oxygen_sealer_top"),
-                modLoc("block/oxygen_sealer_front_unsealed"),
-                modLoc("block/oxygen_sealer_side"),
-                modLoc("block/oxygen_sealer_side"),
-                modLoc("block/oxygen_sealer_side")
-        ).texture("particle", modLoc("block/oxygen_sealer_front_unsealed"));
-
-        getVariantBuilder(ModBlocks.OXYGEN_SEALER.get()).forAllStates(state -> {
-            Direction dir = state.getValue(SimpleMachineBlock.FACING);
-            OxygenSealerState sealerState = state.getValue(OxygenSealerBlock.SEALER_STATE);
-            ModelFile model = switch (sealerState) {
-                case SEALED -> sealedModel;
-                case PRESSURIZING -> pressurizingModel;
-                case UNSEALED -> unsealedModel;
-            };
-            return ConfiguredModel.builder()
-                    .modelFile(model)
-                    .rotationY(((int) dir.toYRot() + 180) % 360)
-                    .build();
-        });
-        simpleBlockItem(ModBlocks.OXYGEN_SEALER.get(), sealedModel);
+        ModelFile sealerParticle = models().getBuilder("block/oxygen_sealer")
+                .texture("particle", modLoc("block/oxygen_sealer_front"));
+        getVariantBuilder(ModBlocks.OXYGEN_SEALER.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(sealerParticle).build());
+        itemModels().getBuilder("oxygen_sealer")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/oxygen_sealer_front"));
     }
 
     private void registerAlloySmelter() {

@@ -1,94 +1,76 @@
 {
   "variants": {
     "facing=east,powered=false,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
-      "y": 90
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=east,powered=false,sealer_state=sealed": {
-      "model": "lastonthemoon:block/oxygen_sealer",
-      "y": 90
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=east,powered=false,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
-      "y": 90
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=east,powered=true,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
-      "y": 90
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=east,powered=true,sealer_state=sealed": {
-      "model": "lastonthemoon:block/oxygen_sealer",
-      "y": 90
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=east,powered=true,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
-      "y": 90
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=north,powered=false,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing"
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=north,powered=false,sealer_state=sealed": {
       "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=north,powered=false,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed"
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=north,powered=true,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing"
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=north,powered=true,sealer_state=sealed": {
       "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=north,powered=true,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed"
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=south,powered=false,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
-      "y": 180
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=south,powered=false,sealer_state=sealed": {
-      "model": "lastonthemoon:block/oxygen_sealer",
-      "y": 180
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=south,powered=false,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
-      "y": 180
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=south,powered=true,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
-      "y": 180
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=south,powered=true,sealer_state=sealed": {
-      "model": "lastonthemoon:block/oxygen_sealer",
-      "y": 180
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=south,powered=true,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
-      "y": 180
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=west,powered=false,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
-      "y": 270
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=west,powered=false,sealer_state=sealed": {
-      "model": "lastonthemoon:block/oxygen_sealer",
-      "y": 270
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=west,powered=false,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
-      "y": 270
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=west,powered=true,sealer_state=pressurizing": {
-      "model": "lastonthemoon:block/oxygen_sealer_pressurizing",
-      "y": 270
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=west,powered=true,sealer_state=sealed": {
-      "model": "lastonthemoon:block/oxygen_sealer",
-      "y": 270
+      "model": "lastonthemoon:block/oxygen_sealer"
     },
     "facing=west,powered=true,sealer_state=unsealed": {
-      "model": "lastonthemoon:block/oxygen_sealer_unsealed",
-      "y": 270
+      "model": "lastonthemoon:block/oxygen_sealer"
     }
   }
 }

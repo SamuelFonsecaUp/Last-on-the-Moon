@@ -1,0 +1,42 @@
+{
+  "schema": "visual-design-v1",
+  "integration_required": true,
+  "states": {
+    "sealed": {
+      "texture": "oxygen_sealer.png",
+      "glowmask": "oxygen_sealer_glowmask.png",
+      "animation": "animation.oxygen_sealer.sealed",
+      "status_color": "#25C4D9"
+    },
+    "pressurizing": {
+      "texture": "oxygen_sealer_pressurizing.png",
+      "glowmask": "oxygen_sealer_pressurizing_glowmask.png",
+      "animation": "animation.oxygen_sealer.pressurizing",
+      "status_color": "#F4BE55"
+    },
+    "unsealed": {
+      "texture": "oxygen_sealer_unsealed.png",
+      "glowmask": "oxygen_sealer_unsealed_glowmask.png",
+      "animation": "animation.oxygen_sealer.unsealed",
+      "status_color": "#BB5855"
+    }
+  },
+  "optional_particles": {
+    "condition": "machine_running",
+    "local_origin_block_centered": [
+      0,
+      0.96,
+      0
+    ],
+    "radius_blocks": 0.16,
+    "color": "#D2FFFF",
+    "scale": 0.06,
+    "rate_per_second": 4,
+    "lifetime_ticks": [
+      10,
+      18
+    ],
+    "velocity_y_blocks_per_tick": 0.025,
+    "note": "Rotate local origin according to block orientation if changed. Cosmetic airflow, not oxygen simulation."
+  }
+}

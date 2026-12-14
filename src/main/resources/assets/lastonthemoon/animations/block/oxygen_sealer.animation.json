@@ -1,0 +1,95 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.oxygen_sealer.unsealed": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.oxygen_sealer.pressurizing": {
+      "loop": true,
+      "animation_length": 0.8,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            ".2": [
+              0,
+              90,
+              0
+            ],
+            ".4": [
+              0,
+              180,
+              0
+            ],
+            ".6": [
+              0,
+              270,
+              0
+            ],
+            ".8": [
+              0,
+              360,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.oxygen_sealer.sealed": {
+      "loop": true,
+      "animation_length": 1.6,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            ".4": [
+              0,
+              90,
+              0
+            ],
+            ".8": [
+              0,
+              180,
+              0
+            ],
+            "1.2": [
+              0,
+              270,
+              0
+            ],
+            "1.6": [
+              0,
+              360,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

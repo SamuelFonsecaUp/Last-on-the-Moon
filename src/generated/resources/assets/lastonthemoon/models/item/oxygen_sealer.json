@@ -1,3 +1,6 @@
 {
-  "parent": "lastonthemoon:block/oxygen_sealer"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "lastonthemoon:block/oxygen_sealer_front"
+  }
 }

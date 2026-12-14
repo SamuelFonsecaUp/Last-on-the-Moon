@@ -11,9 +11,19 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
@@ -24,7 +34,11 @@ import java.util.Set;
  * - Flood-fills up to 1500 connected non-solid blocks to verify an enclosed room.
  * - Maintains a live registry of active pressurized rooms per dimension, on the server only.
  */
-public class OxygenSealerBlockEntity extends AbstractMachineBlockEntity {
+public class OxygenSealerBlockEntity extends AbstractMachineBlockEntity implements GeoBlockEntity {
+    private static final RawAnimation SEALED_ANIM = RawAnimation.begin().thenLoop("animation.oxygen_sealer.sealed");
+    private static final RawAnimation PRESSURIZING_ANIM = RawAnimation.begin().thenLoop("animation.oxygen_sealer.pressurizing");
+    private static final RawAnimation UNSEALED_ANIM = RawAnimation.begin().thenLoop("animation.oxygen_sealer.unsealed");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public static final int MAX_OXYGEN_MB = 10_000;
     private static final int FE_PER_TICK = 10;
     private static final int O2_PER_SECOND = 10;
@@ -224,5 +238,36 @@ public class OxygenSealerBlockEntity extends AbstractMachineBlockEntity {
         oxygenMb = tag.getInt("OxygenMb");
         sealed = tag.getBoolean("Sealed");
         sealedVolume = tag.getInt("SealedVolume");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "oxygen_sealer_controller", 5, state -> {
+            OxygenSealerState sealerState = getBlockState().hasProperty(OxygenSealerBlock.SEALER_STATE)
+                    ? getBlockState().getValue(OxygenSealerBlock.SEALER_STATE)
+                    : OxygenSealerState.UNSEALED;
+            return switch (sealerState) {
+                case SEALED -> state.setAndContinue(SEALED_ANIM);
+                case PRESSURIZING -> state.setAndContinue(PRESSURIZING_ANIM);
+                case UNSEALED -> state.setAndContinue(UNSEALED_ANIM);
+            };
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

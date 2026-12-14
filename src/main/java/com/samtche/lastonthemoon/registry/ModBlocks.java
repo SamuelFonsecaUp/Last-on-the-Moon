@@ -482,9 +482,14 @@ public final class ModBlocks {
                 .sound(SoundType.METAL);
     }
 
-    public static final DeferredBlock<Block> OXYGEN_SEALER = registerBlock(
+    public static final DeferredBlock<Block> OXYGEN_SEALER = registerAnimatedBlock(
             "oxygen_sealer",
-            () -> new OxygenSealerBlock(machineProps(6))
+            () -> new OxygenSealerBlock(machineProps(6).noOcclusion()),
+            LunaDesolate.id("geo/block/oxygen_sealer.geo.json"),
+            LunaDesolate.id("textures/block/oxygen_sealer.png"),
+            LunaDesolate.id("textures/block/oxygen_sealer_glowmask.png"),
+            LunaDesolate.id("animations/block/oxygen_sealer.animation.json"),
+            1.0F
     );
     public static final DeferredBlock<Block> ALLOY_SMELTER = registerBlock(
             "alloy_smelter",
