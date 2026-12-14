@@ -89,6 +89,7 @@
   "entity.lastonthemoon.anorthosite_tortoise": "Tartaruga de Anortosito",
   "entity.lastonthemoon.corrupted_drill_drone": "Sonda de Mineração Corrompida",
   "entity.lastonthemoon.lunar_crawler": "Aranha Lunar Corrompida",
+  "entity.lastonthemoon.plasma_bolt": "Raio de Plasma",
   "entity.lastonthemoon.resonance_cyst": "Nódulo Sônico",
   "entity.lastonthemoon.selene_moth": "Mariposa-de-Selenita",
   "entity.lastonthemoon.selenite_weaver": "Aranha-de-Selenita",
@@ -135,6 +136,7 @@
   "item.lastonthemoon.oxygen_tank_tier2": "Tanque de Oxigênio Reforçado (Tier 2)",
   "item.lastonthemoon.oxygen_tank_tier3": "Tanque de Oxigênio Pressurizado (Tier 3)",
   "item.lastonthemoon.oxygen_tank_tier4": "Tanque de Oxigênio Criogênico (Tier 4)",
+  "item.lastonthemoon.plasma_pistol": "Pistola de Plasma",
   "item.lastonthemoon.raw_ilmenite": "Ilmenita Bruta",
   "item.lastonthemoon.raw_lunar_carbon": "Grafite Lunar Bruto",
   "item.lastonthemoon.raw_lunar_quartz": "Quartzo Lunar Bruto",
@@ -194,5 +196,8 @@
   "tooltip.lastonthemoon.module.visor_lamp": "Visão Noturna ativa (consome bateria)",
   "tooltip.lastonthemoon.oxygen_charge": "Oxigênio: %s / %s",
   "tooltip.lastonthemoon.oxygen_eternal": "Oxigênio: ∞ (Filtro de Filamento Lunar)",
+  "tooltip.lastonthemoon.plasma_pistol.controls": "Segure Botão Direito: Mira | Botão Esquerdo: Disparar",
+  "tooltip.lastonthemoon.plasma_pistol.damage": "Dano Base: %s (+25%% contra Corrupção Carmesim)",
+  "tooltip.lastonthemoon.plasma_pistol.energy": "Energia: %s / %s FE",
   "tooltip.lastonthemoon.tech_tier": "Nível Tecnológico %s"
 }

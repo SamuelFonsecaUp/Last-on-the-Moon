@@ -129,6 +129,10 @@ public final class ModItems {
             "extraction_claw_tier6",
             () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_6, new Item.Properties().stacksTo(1))
     );
+    public static final DeferredItem<com.samtche.lastonthemoon.item.PlasmaPistolItem> PLASMA_PISTOL = ITEMS.register(
+            "plasma_pistol",
+            () -> new com.samtche.lastonthemoon.item.PlasmaPistolItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON))
+    );
 
     // Tier 1 EVA Suit
     public static final DeferredItem<ArmorItem> BASIC_EVA_HELMET = ITEMS.register(

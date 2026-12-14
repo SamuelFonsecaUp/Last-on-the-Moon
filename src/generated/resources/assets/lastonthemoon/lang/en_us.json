@@ -89,6 +89,7 @@
   "entity.lastonthemoon.anorthosite_tortoise": "Anorthosite Crawler",
   "entity.lastonthemoon.corrupted_drill_drone": "Corrupted Drill Drone",
   "entity.lastonthemoon.lunar_crawler": "Corrupted Lunar Spider",
+  "entity.lastonthemoon.plasma_bolt": "Plasma Bolt",
   "entity.lastonthemoon.resonance_cyst": "Resonance Cyst",
   "entity.lastonthemoon.selene_moth": "Selene Moth",
   "entity.lastonthemoon.selenite_weaver": "Selenite Weaver",
@@ -135,6 +136,7 @@
   "item.lastonthemoon.oxygen_tank_tier2": "Reinforced Oxygen Tank (Tier 2)",
   "item.lastonthemoon.oxygen_tank_tier3": "Pressurized Oxygen Tank (Tier 3)",
   "item.lastonthemoon.oxygen_tank_tier4": "Cryogenic Oxygen Tank (Tier 4)",
+  "item.lastonthemoon.plasma_pistol": "Plasma Pistol",
   "item.lastonthemoon.raw_ilmenite": "Raw Ilmenite",
   "item.lastonthemoon.raw_lunar_carbon": "Raw Lunar Carbon",
   "item.lastonthemoon.raw_lunar_quartz": "Raw Lunar Quartz",
@@ -194,5 +196,8 @@
   "tooltip.lastonthemoon.module.visor_lamp": "Active Night Vision (uses battery power)",
   "tooltip.lastonthemoon.oxygen_charge": "Oxygen: %s / %s",
   "tooltip.lastonthemoon.oxygen_eternal": "Oxygen: ∞ (Lunar Filament Filter)",
+  "tooltip.lastonthemoon.plasma_pistol.controls": "Hold Right-Click: Aim (ADS) | Left-Click: Fire",
+  "tooltip.lastonthemoon.plasma_pistol.damage": "Base Damage: %s (+25%% vs Crimson Corruption)",
+  "tooltip.lastonthemoon.plasma_pistol.energy": "Energy: %s / %s FE",
   "tooltip.lastonthemoon.tech_tier": "Tech Tier %s"
 }

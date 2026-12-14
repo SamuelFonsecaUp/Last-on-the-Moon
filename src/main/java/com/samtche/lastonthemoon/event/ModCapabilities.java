@@ -68,10 +68,13 @@ public final class ModCapabilities {
         event.registerItem(
                 Capabilities.EnergyStorage.ITEM,
                 (stack, ctx) -> {
-                    int max = stack.getItem() instanceof DroneBatteryItem bat ? bat.getMaxEnergy() : 20_000;
+                    int max = stack.getItem() instanceof DroneBatteryItem bat ? bat.getMaxEnergy()
+                            : stack.getItem() instanceof com.samtche.lastonthemoon.item.PlasmaPistolItem pistol ? pistol.getMaxEnergy()
+                            : 20_000;
                     return new ComponentEnergyStorage(stack, ModDataComponents.ENERGY_CHARGE.get(), max);
                 },
-                ModItems.DRONE_BATTERY.get()
+                ModItems.DRONE_BATTERY.get(),
+                ModItems.PLASMA_PISTOL.get()
         );
     }
 }

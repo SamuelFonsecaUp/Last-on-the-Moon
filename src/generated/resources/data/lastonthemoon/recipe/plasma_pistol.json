@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:circuit_tier_2"
+    },
+    "Q": {
+      "item": "lastonthemoon:lunar_quartz_crystal"
+    },
+    "S": {
+      "item": "lastonthemoon:silicon_ingot"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "TQT",
+    "SCS",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:plasma_pistol"
+  }
+}

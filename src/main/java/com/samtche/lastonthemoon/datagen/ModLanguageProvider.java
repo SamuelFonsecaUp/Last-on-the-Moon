@@ -2,6 +2,7 @@ package com.samtche.lastonthemoon.datagen;
 
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.registry.ModBlocks;
+import com.samtche.lastonthemoon.registry.ModEntities;
 import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -192,6 +193,11 @@ public class ModLanguageProvider extends LanguageProvider {
             add("tooltip.lastonthemoon.extraction_claw_tier5.desc", "Extrai cristais carmesim, pilares da colmeia e gêiseres (Nível 5)");
             addItem(ModItems.EXTRACTION_CLAW_TIER6, "Garra Extratora Tier 6");
             add("tooltip.lastonthemoon.extraction_claw_tier6.desc", "Extração total: inclui todas as máquinas e tecnologia pesada (Nível 6)");
+            addItem(ModItems.PLASMA_PISTOL, "Pistola de Plasma");
+            addEntityType(ModEntities.PLASMA_BOLT, "Raio de Plasma");
+            add("tooltip.lastonthemoon.plasma_pistol.energy", "Energia: %s / %s FE");
+            add("tooltip.lastonthemoon.plasma_pistol.damage", "Dano Base: %s (+25%% contra Corrupção Carmesim)");
+            add("tooltip.lastonthemoon.plasma_pistol.controls", "Segure Botão Direito: Mira | Botão Esquerdo: Disparar");
             add("tooltip.lastonthemoon.extraction_claw.stats", "Tier %s | Velocidade: %s | Alcance: %sm | Durabilidade: %s");
             add("tooltip.lastonthemoon.extraction_claw.beam", "Segure Botão Esquerdo para disparar o laser de extração");
             addItem(ModItems.BASIC_EVA_HELMET, "Capacete EVA Tier 1");
@@ -388,6 +394,11 @@ public class ModLanguageProvider extends LanguageProvider {
             add("tooltip.lastonthemoon.extraction_claw_tier5.desc", "Extracts crimson crystals, hive pillars, and geysers (Tier 5)");
             addItem(ModItems.EXTRACTION_CLAW_TIER6, "Tier 6 Extraction Claw");
             add("tooltip.lastonthemoon.extraction_claw_tier6.desc", "Full extraction: includes all machines and heavy tech (Tier 6)");
+            addItem(ModItems.PLASMA_PISTOL, "Plasma Pistol");
+            addEntityType(ModEntities.PLASMA_BOLT, "Plasma Bolt");
+            add("tooltip.lastonthemoon.plasma_pistol.energy", "Energy: %s / %s FE");
+            add("tooltip.lastonthemoon.plasma_pistol.damage", "Base Damage: %s (+25%% vs Crimson Corruption)");
+            add("tooltip.lastonthemoon.plasma_pistol.controls", "Hold Right-Click: Aim (ADS) | Left-Click: Fire");
             add("tooltip.lastonthemoon.extraction_claw.stats", "Tier %s | Speed: %s | Range: %sm | Durability: %s");
             add("tooltip.lastonthemoon.extraction_claw.beam", "Hold Left-Click to fire the extraction laser");
             addItem(ModItems.BASIC_EVA_HELMET, "Tier 1 EVA Helmet");

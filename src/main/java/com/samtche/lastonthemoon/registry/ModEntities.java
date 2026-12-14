@@ -80,6 +80,14 @@ public final class ModEntities {
                     .updateInterval(10)
                     .build("spore_projectile"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.samtche.lastonthemoon.entity.PlasmaBoltEntity>> PLASMA_BOLT =
+            ENTITY_TYPES.register("plasma_bolt", () -> EntityType.Builder
+                    .<com.samtche.lastonthemoon.entity.PlasmaBoltEntity>of(com.samtche.lastonthemoon.entity.PlasmaBoltEntity::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(8)
+                    .updateInterval(2)
+                    .build("plasma_bolt"));
+
     private ModEntities() {
     }
 

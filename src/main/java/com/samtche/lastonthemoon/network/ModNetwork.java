@@ -3,6 +3,7 @@ package com.samtche.lastonthemoon.network;
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.ExtractionClawItem;
+import com.samtche.lastonthemoon.item.PlasmaPistolItem;
 import com.samtche.lastonthemoon.menu.FabricationBenchMenu;
 import com.samtche.lastonthemoon.menu.FabricationBlueprints;
 import io.netty.buffer.ByteBuf;
@@ -47,6 +48,37 @@ public final class ModNetwork {
                 ClawLaserPayload.STREAM_CODEC,
                 ModNetwork::handleClawLaser
         );
+        registrar.playToServer(
+                PlasmaPistolFirePayload.TYPE,
+                PlasmaPistolFirePayload.STREAM_CODEC,
+                ModNetwork::handlePlasmaPistolFire
+        );
+        registrar.playToClient(
+                PlasmaHitmarkerPayload.TYPE,
+                PlasmaHitmarkerPayload.STREAM_CODEC,
+                ModNetwork::handlePlasmaHitmarker
+        );
+    }
+
+    private static Runnable clientHitmarkerHandler = () -> {};
+
+    public static void setClientHitmarkerHandler(Runnable handler) {
+        clientHitmarkerHandler = handler;
+    }
+
+    private static void handlePlasmaHitmarker(PlasmaHitmarkerPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> clientHitmarkerHandler.run());
+    }
+
+    private static void handlePlasmaPistolFire(PlasmaPistolFirePayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer) {
+                ItemStack stack = serverPlayer.getMainHandItem();
+                if (stack.getItem() instanceof PlasmaPistolItem pistol) {
+                    pistol.fireServer(serverPlayer, stack, payload.ads());
+                }
+            }
+        });
     }
 
     private static void handleClawLaser(ClawLaserPayload payload, IPayloadContext context) {
@@ -122,6 +154,36 @@ public final class ModNetwork {
                         ClawLaserPayload::active,
                         ClawLaserPayload::new
                 );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record PlasmaPistolFirePayload(boolean ads) implements CustomPacketPayload {
+        public static final Type<PlasmaPistolFirePayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "plasma_pistol_fire"));
+
+        public static final StreamCodec<ByteBuf, PlasmaPistolFirePayload> STREAM_CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.BOOL,
+                        PlasmaPistolFirePayload::ads,
+                        PlasmaPistolFirePayload::new
+                );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record PlasmaHitmarkerPayload() implements CustomPacketPayload {
+        public static final Type<PlasmaHitmarkerPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "plasma_hitmarker"));
+
+        public static final StreamCodec<ByteBuf, PlasmaHitmarkerPayload> STREAM_CODEC =
+                StreamCodec.unit(new PlasmaHitmarkerPayload());
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

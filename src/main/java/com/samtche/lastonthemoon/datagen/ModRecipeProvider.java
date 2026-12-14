@@ -165,6 +165,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_extraction_claw_tier5", has(ModItems.EXTRACTION_CLAW_TIER5.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.PLASMA_PISTOL.get())
+                .pattern("TQT")
+                .pattern("SCS")
+                .pattern(" T ")
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('Q', ModItems.LUNAR_QUARTZ_CRYSTAL.get())
+                .define('S', ModItems.SILICON_INGOT.get())
+                .define('C', ModItems.CIRCUIT_TIER_2.get())
+                .unlockedBy("has_circuit_tier_2", has(ModItems.CIRCUIT_TIER_2.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LUNAR_LIGHT_PANEL.get(), 4)
                 .pattern("SGS")
                 .pattern("D D")

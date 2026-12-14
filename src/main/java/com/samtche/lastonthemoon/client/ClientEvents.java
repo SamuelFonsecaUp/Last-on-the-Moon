@@ -1,6 +1,7 @@
 package com.samtche.lastonthemoon.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.math.Axis;
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.client.model.BasicEvaArmorModel;
 import com.samtche.lastonthemoon.client.particle.CorruptedGeyserSteamParticle;
@@ -10,6 +11,7 @@ import com.samtche.lastonthemoon.client.renderer.ClawLaserRenderer;
 import com.samtche.lastonthemoon.client.renderer.CorruptedDrillDroneRenderer;
 import com.samtche.lastonthemoon.client.renderer.EvaHelmetVisorLayer;
 import com.samtche.lastonthemoon.client.renderer.LunarCrawlerRenderer;
+import com.samtche.lastonthemoon.client.renderer.PlasmaBoltRenderer;
 import com.samtche.lastonthemoon.client.renderer.ResonanceCystRenderer;
 import com.samtche.lastonthemoon.client.gui.LastPauseScreen;
 import com.samtche.lastonthemoon.client.gui.LastTitleScreen;
@@ -17,6 +19,7 @@ import com.samtche.lastonthemoon.client.screen.EvaSuitScreen;
 import com.samtche.lastonthemoon.client.screen.MachineScreen;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.ExtractionClawItem;
+import com.samtche.lastonthemoon.item.PlasmaPistolItem;
 import com.samtche.lastonthemoon.network.ModNetwork;
 import com.samtche.lastonthemoon.registry.ModEntities;
 import com.samtche.lastonthemoon.registry.ModItems;
@@ -48,6 +51,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -114,6 +118,7 @@ public final class ClientEvents {
         event.registerEntityRenderer(ModEntities.SELENITE_WEAVER.get(), com.samtche.lastonthemoon.client.renderer.SeleniteWeaverRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_LURE.get(), com.samtche.lastonthemoon.client.renderer.SporeLureRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_PROJECTILE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.PLASMA_BOLT.get(), PlasmaBoltRenderer::new);
         event.registerBlockEntityRenderer(
                 com.samtche.lastonthemoon.registry.ModBlockEntities.SPACESHIP_AIRLOCK_DOOR.get(),
                 com.samtche.lastonthemoon.client.renderer.SpaceshipAirlockDoorRenderer::new
@@ -234,11 +239,20 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAbove(VanillaGuiLayers.HOTBAR, EvaVisorHudOverlay.ID, EvaVisorHudOverlay::render);
+        event.registerAbove(VanillaGuiLayers.CROSSHAIR, PlasmaPistolHudOverlay.ID, PlasmaPistolHudOverlay::render);
+        ModNetwork.setClientHitmarkerHandler(ClientEvents::triggerPlasmaHitmarker);
     }
 
     @SubscribeEvent
     public static void onRenderGuiLayerPre(RenderGuiLayerEvent.Pre event) {
-        if (!ModClientConfig.hideVanillaVitals() || !EvaVisorHudOverlay.isEvaVisorActive(Minecraft.getInstance())) {
+        Minecraft mc = Minecraft.getInstance();
+        if (event.getName().equals(VanillaGuiLayers.CROSSHAIR)
+                && mc.player != null
+                && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem) {
+            event.setCanceled(true);
+            return;
+        }
+        if (!ModClientConfig.hideVanillaVitals() || !EvaVisorHudOverlay.isEvaVisorActive(mc)) {
             return;
         }
         if (event.getName().equals(VanillaGuiLayers.PLAYER_HEALTH)
@@ -255,6 +269,29 @@ public final class ClientEvents {
     private static final DustParticleOptions CLAW_BLUE_DUST =
             new DustParticleOptions(new Vector3f(0.18F, 0.78F, 1.00F), 0.90F);
 
+    private static float plasmaAdsProgress = 0.0F;
+    private static float prevPlasmaAdsProgress = 0.0F;
+    private static float plasmaRecoilProgress = 0.0F;
+    private static float prevPlasmaRecoilProgress = 0.0F;
+    private static int plasmaHitmarkerTicks = 0;
+    private static int plasmaClientFireCooldown = 0;
+
+    public static void triggerPlasmaHitmarker() {
+        plasmaHitmarkerTicks = 8;
+    }
+
+    public static float getPlasmaAdsProgress(float partialTick) {
+        return Mth.lerp(partialTick, prevPlasmaAdsProgress, plasmaAdsProgress);
+    }
+
+    public static float getPlasmaRecoilProgress(float partialTick) {
+        return Mth.lerp(partialTick, prevPlasmaRecoilProgress, plasmaRecoilProgress);
+    }
+
+    public static int getPlasmaHitmarkerTicks() {
+        return plasmaHitmarkerTicks;
+    }
+
     public static float getClientMiningProgress(BlockPos pos, float partialTick) {
         if (!clientClawLaserActive || clientMiningPos == null || !clientMiningPos.equals(pos)) {
             return 0.0F;
@@ -265,10 +302,13 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof ExtractionClawItem) {
-            if (event.isAttack() || event.isUseItem()) {
-                event.setCanceled(true);
-                event.setSwingHand(false);
+        if (mc.player != null) {
+            ItemStack mainHand = mc.player.getMainHandItem();
+            if (mainHand.getItem() instanceof ExtractionClawItem || mainHand.getItem() instanceof PlasmaPistolItem) {
+                if (event.isAttack() || event.isUseItem()) {
+                    event.setCanceled(true);
+                    event.setSwingHand(false);
+                }
             }
         }
     }
@@ -276,6 +316,43 @@ public final class ClientEvents {
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+
+        // Plasma Pistol ADS, recoil, hitmarker & C2S firing
+        prevPlasmaAdsProgress = plasmaAdsProgress;
+        prevPlasmaRecoilProgress = plasmaRecoilProgress;
+        plasmaRecoilProgress *= 0.62F;
+        if (plasmaRecoilProgress < 0.01F) {
+            plasmaRecoilProgress = 0.0F;
+        }
+        if (plasmaHitmarkerTicks > 0) {
+            plasmaHitmarkerTicks--;
+        }
+        if (plasmaClientFireCooldown > 0) {
+            plasmaClientFireCooldown--;
+        }
+
+        boolean holdingPistol = mc.player != null
+                && mc.level != null
+                && mc.screen == null
+                && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem;
+        float adsTarget = (holdingPistol && mc.options.keyUse.isDown()) ? 1.0F : 0.0F;
+        if (plasmaAdsProgress < adsTarget) {
+            plasmaAdsProgress = Math.min(1.0F, plasmaAdsProgress + 0.24F);
+        } else if (plasmaAdsProgress > adsTarget) {
+            plasmaAdsProgress = Math.max(0.0F, plasmaAdsProgress - 0.24F);
+        }
+
+        if (holdingPistol && mc.options.keyAttack.isDown() && plasmaClientFireCooldown == 0) {
+            ItemStack pistolStack = mc.player.getMainHandItem();
+            PlasmaPistolItem pistol = (PlasmaPistolItem) pistolStack.getItem();
+            if (!mc.player.getCooldowns().isOnCooldown(pistol)
+                    && (mc.player.isCreative() || pistol.getEnergy(pistolStack) >= PlasmaPistolItem.ENERGY_PER_SHOT)) {
+                PacketDistributor.sendToServer(new ModNetwork.PlasmaPistolFirePayload(plasmaAdsProgress > 0.5F));
+                plasmaRecoilProgress = 1.0F;
+                plasmaClientFireCooldown = PlasmaPistolItem.COOLDOWN_TICKS;
+            }
+        }
+
         boolean laserNow = mc.player != null
                 && mc.level != null
                 && mc.screen == null
@@ -351,9 +428,37 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderHand(RenderHandEvent event) {
-        if (clientClawLaserActive && event.getHand() == InteractionHand.MAIN_HAND
-                && event.getItemStack().getItem() instanceof ExtractionClawItem) {
+        if (event.getHand() != InteractionHand.MAIN_HAND) {
+            return;
+        }
+        ItemStack stack = event.getItemStack();
+        if (clientClawLaserActive && stack.getItem() instanceof ExtractionClawItem) {
             event.getPoseStack().translate(-0.04F, 0.04F, -0.03F);
+        } else if (stack.getItem() instanceof PlasmaPistolItem) {
+            float pt = event.getPartialTick();
+            float ads = getPlasmaAdsProgress(pt);
+            float recoil = getPlasmaRecoilProgress(pt);
+            if (ads > 0.001F || recoil > 0.001F) {
+                event.getPoseStack().translate(
+                        -0.255F * ads,
+                        0.045F * ads,
+                        0.060F * ads + 0.085F * recoil
+                );
+                if (recoil > 0.001F) {
+                    event.getPoseStack().mulPose(Axis.XP.rotationDegrees(recoil * 6.5F));
+                }
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onComputeFov(ComputeFovModifierEvent event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem) {
+            float ads = Mth.lerp(0.5F, prevPlasmaAdsProgress, plasmaAdsProgress);
+            if (ads > 0.001F) {
+                event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(ads, 1.0F, 0.78F));
+            }
         }
     }
 
