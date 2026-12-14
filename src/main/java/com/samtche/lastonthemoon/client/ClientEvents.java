@@ -257,6 +257,7 @@ public final class ClientEvents {
                 animatedBlockItemExtensions,
                 com.samtche.lastonthemoon.registry.ModBlocks.FABRICATION_BENCH.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.UPGRADE_BENCH.asItem(),
+                com.samtche.lastonthemoon.registry.ModBlocks.EMERGENCY_LOCKER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.OXYGEN_SEALER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.ELECTROLYZER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.ELECTROSTATIC_SEPARATOR.asItem(),

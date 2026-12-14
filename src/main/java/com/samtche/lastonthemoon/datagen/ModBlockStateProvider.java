@@ -180,8 +180,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/emergency_locker"));
         getVariantBuilder(ModBlocks.EMERGENCY_LOCKER.get())
                 .forAllStates(state -> ConfiguredModel.builder().modelFile(lockerParticleModel).build());
-        itemModels().withExistingParent("emergency_locker", mcLoc("item/generated"))
-                .texture("layer0", modLoc("item/emergency_locker"));
+        itemModels().getBuilder("emergency_locker")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/emergency_locker"));
 
         ModelFile scrapModel = models().cube(
                 "scrap_block",

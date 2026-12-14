@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:builtin/entity",
   "textures": {
-    "layer0": "lastonthemoon:item/emergency_locker"
+    "particle": "lastonthemoon:block/emergency_locker"
   }
 }

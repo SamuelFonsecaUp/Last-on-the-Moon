@@ -1,0 +1,191 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.emergency_cabinet.closed": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "door_left": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "door_right": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.emergency_cabinet.open": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.85,
+      "bones": {
+        "door_left": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.12": [
+              0,
+              0,
+              0
+            ],
+            "0.35": [
+              0,
+              -32,
+              0
+            ],
+            "0.65": [
+              0,
+              -96,
+              0
+            ],
+            "0.85": [
+              0,
+              -105,
+              0
+            ]
+          }
+        },
+        "door_right": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              0,
+              0
+            ],
+            "0.4": [
+              0,
+              34,
+              0
+            ],
+            "0.7": [
+              0,
+              98,
+              0
+            ],
+            "0.85": [
+              0,
+              105,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.emergency_cabinet.opened": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "door_left": {
+          "rotation": {
+            "0": [
+              0,
+              -105,
+              0
+            ],
+            "1": [
+              0,
+              -105,
+              0
+            ]
+          }
+        },
+        "door_right": {
+          "rotation": {
+            "0": [
+              0,
+              105,
+              0
+            ],
+            "1": [
+              0,
+              105,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.emergency_cabinet.close": {
+      "loop": "hold_on_last_frame",
+      "animation_length": 0.85,
+      "bones": {
+        "door_left": {
+          "rotation": {
+            "0": [
+              0,
+              -105,
+              0
+            ],
+            "0.18": [
+              0,
+              -105,
+              0
+            ],
+            "0.55": [
+              0,
+              -35,
+              0
+            ],
+            "0.85": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "door_right": {
+          "rotation": {
+            "0": [
+              0,
+              105,
+              0
+            ],
+            "0.12": [
+              0,
+              105,
+              0
+            ],
+            "0.5": [
+              0,
+              32,
+              0
+            ],
+            "0.85": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

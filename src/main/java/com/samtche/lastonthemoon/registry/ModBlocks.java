@@ -334,14 +334,19 @@ public final class ModBlocks {
                     .sound(SoundType.METAL))
     );
 
-    public static final DeferredBlock<Block> EMERGENCY_LOCKER = registerBlock(
+    public static final DeferredBlock<Block> EMERGENCY_LOCKER = registerAnimatedBlock(
             "emergency_locker",
             () -> new com.samtche.lastonthemoon.block.EmergencyLockerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_ORANGE)
                     .strength(4.5F, 10.0F)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
-                    .sound(SoundType.NETHERITE_BLOCK))
+                    .sound(SoundType.NETHERITE_BLOCK)),
+            LunaDesolate.id("geo/emergency_locker.geo.json"),
+            LunaDesolate.id("textures/block/emergency_locker.png"),
+            LunaDesolate.id("textures/block/emergency_locker_glowmask.png"),
+            LunaDesolate.id("animations/emergency_locker.animation.json"),
+            0.55F
     );
 
     public static final DeferredBlock<Block> SCRAP_BLOCK = registerBlock(

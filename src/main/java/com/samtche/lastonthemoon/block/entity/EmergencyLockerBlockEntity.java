@@ -34,8 +34,8 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class EmergencyLockerBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity {
     public static final int CONTAINER_SIZE = 108;
 
-    private static final RawAnimation OPEN_ANIM = RawAnimation.begin().thenPlayAndHold("animation.emergency_locker.open");
-    private static final RawAnimation CLOSE_ANIM = RawAnimation.begin().thenPlayAndHold("animation.emergency_locker.close");
+    private static final RawAnimation OPEN_ANIM = RawAnimation.begin().thenPlayAndHold("animation.emergency_cabinet.open");
+    private static final RawAnimation CLOSE_ANIM = RawAnimation.begin().thenPlayAndHold("animation.emergency_cabinet.close");
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ItemStackHandler itemHandler = new ItemStackHandler(CONTAINER_SIZE) {
