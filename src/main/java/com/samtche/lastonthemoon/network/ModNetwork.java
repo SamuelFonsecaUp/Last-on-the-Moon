@@ -2,6 +2,7 @@ package com.samtche.lastonthemoon.network;
 
 import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
+import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import com.samtche.lastonthemoon.menu.FabricationBenchMenu;
 import com.samtche.lastonthemoon.menu.FabricationBlueprints;
 import io.netty.buffer.ByteBuf;
@@ -41,6 +42,19 @@ public final class ModNetwork {
                 CraftBlueprintPayload.STREAM_CODEC,
                 ModNetwork::handleCraftBlueprint
         );
+        registrar.playToServer(
+                ClawLaserPayload.TYPE,
+                ClawLaserPayload.STREAM_CODEC,
+                ModNetwork::handleClawLaser
+        );
+    }
+
+    private static void handleClawLaser(ClawLaserPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer) {
+                ExtractionClawItem.setLaserActive(serverPlayer, payload.active());
+            }
+        });
     }
 
     private static void handleCraftBlueprint(CraftBlueprintPayload payload, IPayloadContext context) {
@@ -90,6 +104,23 @@ public final class ModNetwork {
                         ByteBufCodecs.STRING_UTF8,
                         CraftBlueprintPayload::blueprintId,
                         CraftBlueprintPayload::new
+                );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ClawLaserPayload(boolean active) implements CustomPacketPayload {
+        public static final Type<ClawLaserPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "claw_laser"));
+
+        public static final StreamCodec<ByteBuf, ClawLaserPayload> STREAM_CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.BOOL,
+                        ClawLaserPayload::active,
+                        ClawLaserPayload::new
                 );
 
         @Override

@@ -6,6 +6,7 @@ import com.samtche.lastonthemoon.client.model.BasicEvaArmorModel;
 import com.samtche.lastonthemoon.client.particle.CorruptedGeyserSteamParticle;
 import com.samtche.lastonthemoon.client.particle.SporeSmokeParticle;
 import com.samtche.lastonthemoon.client.renderer.AnorthositeTortoiseRenderer;
+import com.samtche.lastonthemoon.client.renderer.ClawLaserRenderer;
 import com.samtche.lastonthemoon.client.renderer.CorruptedDrillDroneRenderer;
 import com.samtche.lastonthemoon.client.renderer.EvaHelmetVisorLayer;
 import com.samtche.lastonthemoon.client.renderer.LunarCrawlerRenderer;
@@ -45,6 +46,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -212,9 +214,23 @@ public final class ClientEvents {
         }
     }
 
+    private static boolean clientClawLaserActive = false;
+
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
+        boolean laserNow = mc.player != null
+                && mc.level != null
+                && mc.screen == null
+                && mc.player.getMainHandItem().is(ModItems.EXTRACTION_CLAW_TIER1.get())
+                && mc.options.keyAttack.isDown();
+        if (laserNow != clientClawLaserActive) {
+            clientClawLaserActive = laserNow;
+            if (mc.getConnection() != null) {
+                PacketDistributor.sendToServer(new ModNetwork.ClawLaserPayload(laserNow));
+            }
+        }
+
         if (mc.player != null && mc.screen == null) {
             if (OPEN_SUIT_KEY.consumeClick()) {
                 PacketDistributor.sendToServer(new ModNetwork.OpenSuitMenuPayload());
@@ -228,6 +244,13 @@ public final class ClientEvents {
             if (HUD_LANG_KEY.consumeClick()) {
                 cycleHudLanguage(mc);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderLevelStage(RenderLevelStageEvent event) {
+        if (clientClawLaserActive && event.getStage() == RenderLevelStageEvent.Stage.AFTER_TRANSLUCENT_BLOCKS) {
+            ClawLaserRenderer.render(event);
         }
     }
 
