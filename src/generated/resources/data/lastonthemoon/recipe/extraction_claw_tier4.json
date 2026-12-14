@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:circuit_tier_3"
+    },
+    "C": {
+      "item": "lastonthemoon:extraction_claw_tier3"
+    },
+    "D": {
+      "item": "lastonthemoon:luminescent_selenite_dust"
+    }
+  },
+  "pattern": [
+    " D ",
+    "BCB",
+    " D "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:extraction_claw_tier4"
+  }
+}

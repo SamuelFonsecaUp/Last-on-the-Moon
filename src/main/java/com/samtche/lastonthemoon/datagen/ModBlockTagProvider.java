@@ -184,5 +184,62 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.LUNAR_ICE.get())
                 .add(ModBlocks.SCRAP_BLOCK.get())
                 .add(ModBlocks.SELENITE_SOIL.get());
+
+        tag(ModTags.Blocks.CLAW_TIER_2_MINEABLE)
+                .addTag(ModTags.Blocks.CLAW_TIER_1_MINEABLE)
+                .add(ModBlocks.LUNAR_ILMENITE_ORE.get())
+                .add(ModBlocks.TITANIUM_BLOCK.get())
+                .add(ModBlocks.LUNAR_LOG.get())
+                .add(ModBlocks.LUNAR_LEAVES.get())
+                .add(ModBlocks.LUNAR_MOSS.get())
+                .add(ModBlocks.LUNAR_GLASS.get());
+
+        tag(ModTags.Blocks.CLAW_TIER_3_MINEABLE)
+                .addTag(ModTags.Blocks.CLAW_TIER_2_MINEABLE)
+                .add(ModBlocks.HELIUM3_ORE.get())
+                .add(ModBlocks.HULL_PLATING_WHITE.get())
+                .add(ModBlocks.HULL_PLATING_DARK.get())
+                .add(ModBlocks.REINFORCED_HULL_CLADDING.get())
+                .add(ModBlocks.HAZARD_STRIPE_BLOCK.get())
+                .add(ModBlocks.INDUSTRIAL_GRATING.get())
+                .add(ModBlocks.BULKHEAD_RIBBED_PILLAR.get())
+                .add(ModBlocks.LUNAR_LIGHT_PANEL.get());
+
+        tag(ModTags.Blocks.CLAW_TIER_4_MINEABLE)
+                .addTag(ModTags.Blocks.CLAW_TIER_3_MINEABLE)
+                .add(ModBlocks.CORRUPTED_LUNAR_REGOLITH.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_BASALT.get())
+                .add(ModBlocks.CORRUPTED_LUNAR_ICE.get())
+                .add(ModBlocks.CORRUPTED_REGOLITH.get())
+                .add(ModBlocks.INFESTED_ANORTHOSITE.get())
+                .add(ModBlocks.CRIMSON_BIOMASS_BLOCK.get())
+                .add(ModBlocks.SPORE_TENDRIL.get())
+                .add(ModBlocks.CRIMSON_SPORE_POD.get())
+                .add(ModBlocks.PULSING_SPORE_CAP.get())
+                .add(ModBlocks.CRIMSON_VEIN_MESH.get());
+
+        tag(ModTags.Blocks.CLAW_TIER_5_MINEABLE)
+                .addTag(ModTags.Blocks.CLAW_TIER_4_MINEABLE)
+                .add(ModBlocks.CRIMSON_CRYSTALLINE_SPIKES.get())
+                .add(ModBlocks.CRYSTALLINE_CRIMSON_CLUSTER.get())
+                .add(ModBlocks.CORRUPTED_HIVE_PILLAR.get())
+                .add(ModBlocks.SPORE_GEYSER.get())
+                .add(ModBlocks.GEOTHERMAL_VENT.get());
+
+        tag(ModTags.Blocks.CLAW_TIER_6_MINEABLE)
+                .addTag(ModTags.Blocks.CLAW_TIER_5_MINEABLE)
+                .add(ModBlocks.FABRICATION_BENCH.get())
+                .add(ModBlocks.LUNAR_PANEL.get())
+                .add(ModBlocks.GEOTHERMAL_SIPHON.get())
+                .add(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())
+                .add(ModBlocks.EMERGENCY_LOCKER.get())
+                .add(ModBlocks.OXYGEN_SEALER.get())
+                .add(ModBlocks.ALLOY_SMELTER.get())
+                .add(ModBlocks.ELECTROLYZER.get())
+                .add(ModBlocks.ELECTROSTATIC_SEPARATOR.get())
+                .add(ModBlocks.HYDROPONIC_PLANTER.get())
+                .add(ModBlocks.COSMIC_COLLECTOR.get())
+                .add(ModBlocks.HYDROGEN_GENERATOR.get())
+                .add(ModBlocks.CRIMSON_RTG_GENERATOR.get());
     }
 }

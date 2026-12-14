@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": {
+      "item": "lastonthemoon:extraction_claw_tier1"
+    },
+    "I": {
+      "item": "lastonthemoon:silicon_ingot"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    }
+  },
+  "pattern": [
+    " T ",
+    "ICI",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:extraction_claw_tier2"
+  }
+}

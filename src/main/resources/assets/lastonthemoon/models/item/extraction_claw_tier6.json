@@ -1,0 +1,7 @@
+{
+  "parent": "lastonthemoon:item/extraction_claw_tier1",
+  "textures": {
+    "0": "lastonthemoon:item/extraction_claw_tier6",
+    "particle": "lastonthemoon:item/extraction_claw_tier6"
+  }
+}

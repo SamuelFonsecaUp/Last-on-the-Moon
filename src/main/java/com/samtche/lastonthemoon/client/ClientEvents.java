@@ -16,6 +16,7 @@ import com.samtche.lastonthemoon.client.gui.LastTitleScreen;
 import com.samtche.lastonthemoon.client.screen.EvaSuitScreen;
 import com.samtche.lastonthemoon.client.screen.MachineScreen;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
+import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import com.samtche.lastonthemoon.network.ModNetwork;
 import com.samtche.lastonthemoon.registry.ModEntities;
 import com.samtche.lastonthemoon.registry.ModItems;
@@ -39,6 +40,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.InputEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
@@ -217,12 +219,23 @@ public final class ClientEvents {
     private static boolean clientClawLaserActive = false;
 
     @SubscribeEvent
+    public static void onInteractionKey(InputEvent.InteractionKeyMappingTriggered event) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof ExtractionClawItem) {
+            if (event.isAttack() || event.isUseItem()) {
+                event.setCanceled(true);
+                event.setSwingHand(false);
+            }
+        }
+    }
+
+    @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft mc = Minecraft.getInstance();
         boolean laserNow = mc.player != null
                 && mc.level != null
                 && mc.screen == null
-                && mc.player.getMainHandItem().is(ModItems.EXTRACTION_CLAW_TIER1.get())
+                && mc.player.getMainHandItem().getItem() instanceof ExtractionClawItem
                 && mc.options.keyAttack.isDown();
         if (laserNow != clientClawLaserActive) {
             clientClawLaserActive = laserNow;

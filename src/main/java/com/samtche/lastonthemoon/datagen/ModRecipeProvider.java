@@ -114,6 +114,57 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_scrap_metal", has(ModItems.SCRAP_METAL.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXTRACTION_CLAW_TIER2.get())
+                .pattern(" T ")
+                .pattern("ICI")
+                .pattern(" T ")
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('I', ModItems.SILICON_INGOT.get())
+                .define('C', ModItems.EXTRACTION_CLAW_TIER1.get())
+                .unlockedBy("has_extraction_claw_tier1", has(ModItems.EXTRACTION_CLAW_TIER1.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXTRACTION_CLAW_TIER3.get())
+                .pattern(" B ")
+                .pattern("TCB")
+                .pattern(" T ")
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('B', ModItems.CIRCUIT_TIER_2.get())
+                .define('C', ModItems.EXTRACTION_CLAW_TIER2.get())
+                .unlockedBy("has_extraction_claw_tier2", has(ModItems.EXTRACTION_CLAW_TIER2.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXTRACTION_CLAW_TIER4.get())
+                .pattern(" D ")
+                .pattern("BCB")
+                .pattern(" D ")
+                .define('D', ModItems.LUMINESCENT_SELENITE_DUST.get())
+                .define('B', ModItems.CIRCUIT_TIER_3.get())
+                .define('C', ModItems.EXTRACTION_CLAW_TIER3.get())
+                .unlockedBy("has_extraction_claw_tier3", has(ModItems.EXTRACTION_CLAW_TIER3.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXTRACTION_CLAW_TIER5.get())
+                .pattern(" H ")
+                .pattern("BCB")
+                .pattern(" H ")
+                .define('H', ModItems.HELIUM3_CRYSTAL.get())
+                .define('B', ModItems.CIRCUIT_TIER_4.get())
+                .define('C', ModItems.EXTRACTION_CLAW_TIER4.get())
+                .unlockedBy("has_extraction_claw_tier4", has(ModItems.EXTRACTION_CLAW_TIER4.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.EXTRACTION_CLAW_TIER6.get())
+                .pattern(" R ")
+                .pattern("BCB")
+                .pattern(" H ")
+                .define('R', ModItems.CRIMSON_SHARD.get())
+                .define('H', ModItems.HELIUM3_CRYSTAL.get())
+                .define('B', ModItems.CIRCUIT_TIER_5.get())
+                .define('C', ModItems.EXTRACTION_CLAW_TIER5.get())
+                .unlockedBy("has_extraction_claw_tier5", has(ModItems.EXTRACTION_CLAW_TIER5.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LUNAR_LIGHT_PANEL.get(), 4)
                 .pattern("SGS")
                 .pattern("D D")

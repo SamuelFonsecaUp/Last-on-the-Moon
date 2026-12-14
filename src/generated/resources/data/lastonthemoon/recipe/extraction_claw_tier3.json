@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:circuit_tier_2"
+    },
+    "C": {
+      "item": "lastonthemoon:extraction_claw_tier2"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    }
+  },
+  "pattern": [
+    " B ",
+    "TCB",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:extraction_claw_tier3"
+  }
+}

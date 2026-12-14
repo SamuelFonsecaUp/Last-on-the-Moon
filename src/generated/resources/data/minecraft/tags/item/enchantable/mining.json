@@ -1,5 +1,10 @@
 {
   "values": [
-    "lastonthemoon:extraction_claw_tier1"
+    "lastonthemoon:extraction_claw_tier1",
+    "lastonthemoon:extraction_claw_tier2",
+    "lastonthemoon:extraction_claw_tier3",
+    "lastonthemoon:extraction_claw_tier4",
+    "lastonthemoon:extraction_claw_tier5",
+    "lastonthemoon:extraction_claw_tier6"
   ]
 }

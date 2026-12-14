@@ -107,7 +107,27 @@ public final class ModItems {
     );
     public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER1 = ITEMS.register(
             "extraction_claw_tier1",
-            () -> new ExtractionClawItem(new Item.Properties().stacksTo(1))
+            () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_1, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER2 = ITEMS.register(
+            "extraction_claw_tier2",
+            () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_2, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER3 = ITEMS.register(
+            "extraction_claw_tier3",
+            () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_3, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER4 = ITEMS.register(
+            "extraction_claw_tier4",
+            () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_4, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER5 = ITEMS.register(
+            "extraction_claw_tier5",
+            () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_5, new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<ExtractionClawItem> EXTRACTION_CLAW_TIER6 = ITEMS.register(
+            "extraction_claw_tier6",
+            () -> new ExtractionClawItem(ExtractionClawItem.ClawTier.TIER_6, new Item.Properties().stacksTo(1))
     );
 
     // Tier 1 EVA Suit
