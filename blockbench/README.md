@@ -4,6 +4,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 
 ## Estrutura das pastas
 - `blockbench/cosmic_collector/` — Coletor Cósmico (`cosmic_collector.bbmodel`, `cosmic_collector_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
+- `blockbench/crimson_rtg_generator/` — Reator RTG de Cristal Carmesim (`crimson_rtg.bbmodel`, `crimson_rtg_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/electrolyzer/` — Eletrolisador (`electrolyzer.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/electrostatic_separator/` — Separador Eletrostático (`electrostatic_separator.bbmodel`, `electrostatic_separator_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/emergency_locker/` — Armário de Emergência (`emergency_cabinet.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmask)
@@ -19,7 +20,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 1. Abra o **Blockbench** e vá em **File -> Open Model** (ou arraste o arquivo para a janela).
 2. Se a pasta tiver **`.bbmodel`** (ex.: `plasma_rifle.bbmodel`, `fabrication_bench.bbmodel`), abra o **`.bbmodel`** — ele já vem com os grupos, pivôs, texturas e animações completos.
 3. Para itens/blocos sem `.bbmodel` (ex.: `extraction_claw_tier1.json`), abra o `.json` normalmente e carregue a textura `.png` da mesma pasta se o Blockbench pedir.
-4. Para modelos **GeckoLib** (`fabrication_bench`, `upgrade_bench`, `emergency_locker`, `electrolyzer`, `electrostatic_separator`, `oxygen_sealer`, `cosmic_collector`), certifique-se de ter o plugin **GeckoLib Animation Utils** instalado no Blockbench (**File -> Plugins**).
+4. Para modelos **GeckoLib** (`fabrication_bench`, `upgrade_bench`, `emergency_locker`, `electrolyzer`, `electrostatic_separator`, `oxygen_sealer`, `cosmic_collector`, `crimson_rtg_generator`), certifique-se de ter o plugin **GeckoLib Animation Utils** instalado no Blockbench (**File -> Plugins**).
 
 ## Onde exportar para o mod
 O Minecraft/NeoForge lê apenas os arquivos exportados em `src/main/resources/assets/lastonthemoon/`:

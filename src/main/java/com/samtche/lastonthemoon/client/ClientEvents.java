@@ -158,6 +158,10 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.registry.ModBlockEntities.COSMIC_COLLECTOR.get(),
                 com.samtche.lastonthemoon.client.renderer.CosmicCollectorRenderer::new
         );
+        event.registerBlockEntityRenderer(
+                com.samtche.lastonthemoon.registry.ModBlockEntities.CRIMSON_RTG_GENERATOR.get(),
+                com.samtche.lastonthemoon.client.renderer.CrimsonRtgRenderer::new
+        );
     }
 
     @SubscribeEvent
@@ -261,7 +265,8 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.registry.ModBlocks.OXYGEN_SEALER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.ELECTROLYZER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.ELECTROSTATIC_SEPARATOR.asItem(),
-                com.samtche.lastonthemoon.registry.ModBlocks.COSMIC_COLLECTOR.asItem()
+                com.samtche.lastonthemoon.registry.ModBlocks.COSMIC_COLLECTOR.asItem(),
+                com.samtche.lastonthemoon.registry.ModBlocks.CRIMSON_RTG_GENERATOR.asItem()
         );
     }
 

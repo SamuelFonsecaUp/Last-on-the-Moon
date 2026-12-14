@@ -632,35 +632,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void registerCrimsonRtg() {
-        ModelFile onModel = models().cube(
-                "crimson_rtg_generator",
-                modLoc("block/crimson_rtg_bottom"),
-                modLoc("block/crimson_rtg_top"),
-                modLoc("block/crimson_rtg_front_on"),
-                modLoc("block/crimson_rtg_back"),
-                modLoc("block/crimson_rtg_side"),
-                modLoc("block/crimson_rtg_side")
-        ).texture("particle", modLoc("block/crimson_rtg_front_on"));
-
-        ModelFile offModel = models().cube(
-                "crimson_rtg_generator_off",
-                modLoc("block/crimson_rtg_bottom"),
-                modLoc("block/crimson_rtg_top"),
-                modLoc("block/crimson_rtg_front_off"),
-                modLoc("block/crimson_rtg_back"),
-                modLoc("block/crimson_rtg_side"),
-                modLoc("block/crimson_rtg_side")
-        ).texture("particle", modLoc("block/crimson_rtg_front_off"));
-
-        getVariantBuilder(ModBlocks.CRIMSON_RTG_GENERATOR.get()).forAllStates(state -> {
-            Direction dir = state.getValue(SimpleMachineBlock.FACING);
-            boolean lit = state.getValue(com.samtche.lastonthemoon.block.CrimsonRtgBlock.LIT);
-            return ConfiguredModel.builder()
-                    .modelFile(lit ? onModel : offModel)
-                    .rotationY(((int) dir.toYRot() + 180) % 360)
-                    .build();
-        });
-        simpleBlockItem(ModBlocks.CRIMSON_RTG_GENERATOR.get(), offModel);
+        ModelFile rtgParticle = models().getBuilder("block/crimson_rtg_generator")
+                .texture("particle", modLoc("block/crimson_rtg_front_on"));
+        getVariantBuilder(ModBlocks.CRIMSON_RTG_GENERATOR.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(rtgParticle).build());
+        itemModels().getBuilder("crimson_rtg_generator")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/crimson_rtg_front_on"));
     }
 
     private void registerLunarRegolith() {

@@ -558,17 +558,23 @@ public final class ModBlocks {
                                     && state.getValue(SimpleMachineBlock.POWERED) ? 5 : 0))
                     .sound(SoundType.METAL))
     );
-    public static final DeferredBlock<Block> CRIMSON_RTG_GENERATOR = registerBlock(
+    public static final DeferredBlock<Block> CRIMSON_RTG_GENERATOR = registerAnimatedBlock(
             "crimson_rtg_generator",
             () -> new CrimsonRtgBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(3.5F, 8.0F)
                     .requiresCorrectToolForDrops()
+                    .noOcclusion()
                     .lightLevel(state -> state.hasProperty(CrimsonRtgBlock.LIT) && state.getValue(CrimsonRtgBlock.LIT)
                             ? 12
                             : (state.hasProperty(SimpleMachineBlock.POWERED)
                                     && state.getValue(SimpleMachineBlock.POWERED) ? 5 : 0))
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)),
+            LunaDesolate.id("geo/block/crimson_rtg.geo.json"),
+            LunaDesolate.id("textures/block/crimson_rtg.png"),
+            LunaDesolate.id("textures/block/crimson_rtg_glowmask.png"),
+            LunaDesolate.id("animations/block/crimson_rtg.animation.json"),
+            1.0F
     );
 
     // Crimson Corruption Biome Expansion (12 new blocks + corrupted_lunar_basalt = 13)
