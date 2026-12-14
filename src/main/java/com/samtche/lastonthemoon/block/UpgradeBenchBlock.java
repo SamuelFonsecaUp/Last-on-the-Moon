@@ -2,10 +2,13 @@ package com.samtche.lastonthemoon.block;
 
 import com.mojang.serialization.MapCodec;
 import com.samtche.lastonthemoon.block.entity.UpgradeBenchBlockEntity;
+import com.samtche.lastonthemoon.client.UpgradeBenchVisuals;
 import com.samtche.lastonthemoon.registry.ModBlockEntities;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -49,7 +52,14 @@ public class UpgradeBenchBlock extends BaseEntityBlock {
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.MODEL;
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (level.isClientSide() && level instanceof ClientLevel clientLevel) {
+            UpgradeBenchVisuals.particles(clientLevel, pos, state.getValue(LIT));
+        }
     }
 
     @Override

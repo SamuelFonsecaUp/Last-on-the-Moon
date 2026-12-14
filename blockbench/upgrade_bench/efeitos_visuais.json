@@ -1,0 +1,18 @@
+{
+  "format": "specification_only",
+  "active_animation": "animation.upgrade_bench.upgrading",
+  "completion_animation": "animation.upgrade_bench.complete",
+  "scanner_bone": "scan_head",
+  "particle_suggestion": {
+    "trigger": "while actual upgrade operation is running",
+    "origin": "scanner lens, transformed by scan_bridge and scan_head; use renderer orientation",
+    "colors": [
+      "#25C4D9",
+      "#F59A3B"
+    ],
+    "rate_per_second": 5,
+    "size_blocks": 0.025,
+    "lifetime_ticks": 8
+  },
+  "completion": "brief cyan pulse when the upgrade succeeds; requires Java integration"
+}

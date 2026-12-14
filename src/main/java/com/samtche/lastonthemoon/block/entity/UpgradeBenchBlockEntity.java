@@ -9,6 +9,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
@@ -27,6 +30,12 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Optional;
 
@@ -35,7 +44,10 @@ import java.util.Optional;
  * Holds 4 slots (base, circuit, material, output), 60,000 FE internal energy storage
  * compatible with Pipez, and processes data-driven UpgradeBenchRecipe definitions.
  */
-public class UpgradeBenchBlockEntity extends BlockEntity implements MenuProvider {
+public class UpgradeBenchBlockEntity extends BlockEntity implements MenuProvider, GeoBlockEntity {
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.upgrade_bench.idle");
+    private static final RawAnimation UPGRADING_ANIM = RawAnimation.begin().thenLoop("animation.upgrade_bench.upgrading");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public static final int SLOT_BASE = 0;
     public static final int SLOT_CIRCUIT = 1;
     public static final int SLOT_MATERIAL = 2;
@@ -296,5 +308,31 @@ public class UpgradeBenchBlockEntity extends BlockEntity implements MenuProvider
     @Override
     public @Nullable AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player) {
         return new UpgradeBenchMenu(containerId, playerInventory, this, data);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "upgrade_bench_controller", 5, state -> {
+            boolean lit = getBlockState().hasProperty(UpgradeBenchBlock.LIT)
+                    && getBlockState().getValue(UpgradeBenchBlock.LIT);
+            return state.setAndContinue(lit ? UPGRADING_ANIM : IDLE_ANIM);
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

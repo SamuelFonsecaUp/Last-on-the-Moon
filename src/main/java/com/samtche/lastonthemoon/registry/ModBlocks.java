@@ -287,14 +287,20 @@ public final class ModBlocks {
             0.42F
     );
 
-    public static final DeferredBlock<Block> UPGRADE_BENCH = registerBlock(
+    public static final DeferredBlock<Block> UPGRADE_BENCH = registerAnimatedBlock(
             "upgrade_bench",
             () -> new com.samtche.lastonthemoon.block.UpgradeBenchBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(3.5F, 8.0F)
                     .lightLevel(state -> state.getValue(com.samtche.lastonthemoon.block.UpgradeBenchBlock.LIT) ? 10 : 4)
                     .requiresCorrectToolForDrops()
-                    .sound(SoundType.METAL))
+                    .noOcclusion()
+                    .sound(SoundType.METAL)),
+            LunaDesolate.id("geo/block/upgrade_bench.geo.json"),
+            LunaDesolate.id("textures/block/upgrade_bench.png"),
+            LunaDesolate.id("textures/block/upgrade_bench_glowmask.png"),
+            LunaDesolate.id("animations/block/upgrade_bench.animation.json"),
+            1.0F
     );
 
     public static final DeferredBlock<Block> LUNAR_PANEL = registerBlock(

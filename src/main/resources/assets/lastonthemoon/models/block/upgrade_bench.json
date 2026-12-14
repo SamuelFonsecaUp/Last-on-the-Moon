@@ -1,12 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
   "textures": {
-    "up": "lastonthemoon:block/upgrade_bench_top",
-    "down": "lastonthemoon:block/upgrade_bench_bottom",
-    "north": "lastonthemoon:block/upgrade_bench_front",
-    "south": "lastonthemoon:block/upgrade_bench_back",
-    "west": "lastonthemoon:block/upgrade_bench_left",
-    "east": "lastonthemoon:block/upgrade_bench_right",
     "particle": "lastonthemoon:block/upgrade_bench_front"
   }
 }
