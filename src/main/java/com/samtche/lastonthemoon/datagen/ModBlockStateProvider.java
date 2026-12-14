@@ -297,15 +297,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
         // Machines & Generators
         registerOxygenSealer();
         registerAlloySmelter();
-        registerPoweredDirectionalMachine(
-                ModBlocks.ELECTROLYZER,
-                "electrolyzer_back", "electrolyzer_back",
-                "electrolyzer_front", "electrolyzer_back",
-                "electrolyzer_side_orange", "electrolyzer_side_blue",
-                "electrolyzer_back", "electrolyzer_back",
-                "electrolyzer_front_off", "electrolyzer_back",
-                "electrolyzer_side_orange", "electrolyzer_side_blue_off"
-        );
+        ModelFile electrolyzerParticle = models().getBuilder("block/electrolyzer")
+                .texture("particle", modLoc("block/electrolyzer_front"));
+        getVariantBuilder(ModBlocks.ELECTROLYZER.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(electrolyzerParticle).build());
+        ModelFile electrolyzerItem = models().cube(
+                "electrolyzer_icon",
+                modLoc("block/electrolyzer_back"),
+                modLoc("block/electrolyzer_back"),
+                modLoc("block/electrolyzer_front"),
+                modLoc("block/electrolyzer_back"),
+                modLoc("block/electrolyzer_side_orange"),
+                modLoc("block/electrolyzer_side_blue")
+        ).texture("particle", modLoc("block/electrolyzer_front"));
+        simpleBlockItem(ModBlocks.ELECTROLYZER.get(), electrolyzerItem);
         registerPoweredDirectionalMachine(
                 ModBlocks.ELECTROSTATIC_SEPARATOR,
                 "electrostatic_separator_back", "electrostatic_separator_back",

@@ -1,34 +1,28 @@
 {
   "variants": {
     "facing=east,powered=false": {
-      "model": "lastonthemoon:block/electrolyzer_off",
-      "y": 90
+      "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=east,powered=true": {
-      "model": "lastonthemoon:block/electrolyzer",
-      "y": 90
+      "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=north,powered=false": {
-      "model": "lastonthemoon:block/electrolyzer_off"
+      "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=north,powered=true": {
       "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=south,powered=false": {
-      "model": "lastonthemoon:block/electrolyzer_off",
-      "y": 180
+      "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=south,powered=true": {
-      "model": "lastonthemoon:block/electrolyzer",
-      "y": 180
+      "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=west,powered=false": {
-      "model": "lastonthemoon:block/electrolyzer_off",
-      "y": 270
+      "model": "lastonthemoon:block/electrolyzer"
     },
     "facing=west,powered=true": {
-      "model": "lastonthemoon:block/electrolyzer",
-      "y": 270
+      "model": "lastonthemoon:block/electrolyzer"
     }
   }
 }

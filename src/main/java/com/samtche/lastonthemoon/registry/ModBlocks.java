@@ -495,7 +495,7 @@ public final class ModBlocks {
     );
     public static final DeferredBlock<Block> ELECTROLYZER = registerBlock(
             "electrolyzer",
-            () -> new SimpleMachineBlock(machineProps(4), ElectrolyzerBlockEntity::new)
+            () -> new com.samtche.lastonthemoon.block.ElectrolyzerBlock(machineProps(4).noOcclusion())
     );
     public static final DeferredBlock<Block> ELECTROSTATIC_SEPARATOR = registerBlock(
             "electrostatic_separator",

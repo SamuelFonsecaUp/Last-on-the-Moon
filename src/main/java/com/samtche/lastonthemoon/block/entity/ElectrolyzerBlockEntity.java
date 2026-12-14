@@ -1,5 +1,6 @@
 package com.samtche.lastonthemoon.block.entity;
 
+import com.samtche.lastonthemoon.block.SimpleMachineBlock;
 import com.samtche.lastonthemoon.item.OxygenTankItem;
 import com.samtche.lastonthemoon.menu.MachineKind;
 import com.samtche.lastonthemoon.menu.MachineMenu;
@@ -9,16 +10,29 @@ import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * Stage 1 O2 Production — Lunar Electrolyzer:
  * Consumes 60 FE/t to split lunar_ice / lunar_ice_shard / distilled_water_cell
  * into O2 (up to 10,000 mB, recharging OxygenTanks & feeding OxygenSealers) + Hydrogen Cell byproduct.
  */
-public class ElectrolyzerBlockEntity extends AbstractMachineBlockEntity {
+public class ElectrolyzerBlockEntity extends AbstractMachineBlockEntity implements GeoBlockEntity {
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.electrolyzer.idle");
+    private static final RawAnimation ACTIVE_ANIM = RawAnimation.begin().thenLoop("animation.electrolyzer.active");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_TANK = 1;
     public static final int SLOT_HYDROGEN_OUT = 2;
@@ -113,6 +127,10 @@ public class ElectrolyzerBlockEntity extends AbstractMachineBlockEntity {
             }
             be.setChanged();
         }
+
+        if (level.getGameTime() % 10 == 0) {
+            level.sendBlockUpdated(pos, state, state, 2);
+        }
     }
 
     private static int getOxygenYield(ItemStack stack) {
@@ -143,5 +161,31 @@ public class ElectrolyzerBlockEntity extends AbstractMachineBlockEntity {
         super.loadAdditional(tag, registries);
         progress = tag.getInt("Progress");
         oxygenMb = tag.getInt("OxygenMb");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "electrolyzer_controller", 5, state -> {
+            boolean powered = getBlockState().hasProperty(SimpleMachineBlock.POWERED)
+                    && getBlockState().getValue(SimpleMachineBlock.POWERED);
+            return state.setAndContinue(powered ? ACTIVE_ANIM : IDLE_ANIM);
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

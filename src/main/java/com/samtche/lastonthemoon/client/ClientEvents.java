@@ -138,6 +138,10 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.registry.ModBlockEntities.FABRICATION_BENCH.get(),
                 com.samtche.lastonthemoon.client.renderer.FabricationBenchRenderer::new
         );
+        event.registerBlockEntityRenderer(
+                com.samtche.lastonthemoon.registry.ModBlockEntities.ELECTROLYZER.get(),
+                com.samtche.lastonthemoon.client.renderer.ElectrolyzerRenderer::new
+        );
     }
 
     @SubscribeEvent
