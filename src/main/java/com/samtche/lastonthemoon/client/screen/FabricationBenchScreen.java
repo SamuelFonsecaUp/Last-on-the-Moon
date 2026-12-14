@@ -52,6 +52,7 @@ public class FabricationBenchScreen extends AbstractContainerScreen<FabricationB
                 List<FabricationBlueprints.Blueprint> filtered = filteredBlueprints();
                 if (!filtered.isEmpty()) {
                     this.selected = filtered.get(0);
+                    syncSelectedBlueprint();
                 }
             }).bounds(tabX, y + 22, w, 16).build());
             tabX += w + 6;
@@ -62,6 +63,15 @@ public class FabricationBenchScreen extends AbstractContainerScreen<FabricationB
                 PacketDistributor.sendToServer(new ModNetwork.CraftBlueprintPayload(this.selected.id()));
             }
         }).bounds(x + 168, y + 174, 112, 20).build());
+
+        syncSelectedBlueprint();
+    }
+
+    private void syncSelectedBlueprint() {
+        if (this.selected != null && this.menu.getBenchPos() != null) {
+            PacketDistributor.sendToServer(new ModNetwork.SelectBlueprintPayload(
+                    this.menu.getBenchPos(), this.selected.id()));
+        }
     }
 
     private List<FabricationBlueprints.Blueprint> filteredBlueprints() {
@@ -170,6 +180,7 @@ public class FabricationBenchScreen extends AbstractContainerScreen<FabricationB
             int ry = listY + 2 + i * rowH;
             if (mouseX >= listX + 2 && mouseX <= listX + listW - 2 && mouseY >= ry && mouseY <= ry + rowH - 2) {
                 this.selected = list.get(idx);
+                syncSelectedBlueprint();
                 return true;
             }
         }

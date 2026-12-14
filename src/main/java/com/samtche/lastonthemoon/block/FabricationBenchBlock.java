@@ -186,10 +186,10 @@ public class FabricationBenchBlock extends HorizontalDirectionalBlock implements
         if (!level.isClientSide()) {
             BlockPos masterPos = getMasterPos(pos, state);
             MenuProvider provider = new SimpleMenuProvider(
-                    (id, inv, p) -> new FabricationBenchMenu(id, inv, ContainerLevelAccess.create(level, masterPos)),
+                    (id, inv, p) -> new FabricationBenchMenu(id, inv, ContainerLevelAccess.create(level, masterPos), masterPos),
                     TITLE
             );
-            player.openMenu(provider);
+            player.openMenu(provider, masterPos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide());
     }

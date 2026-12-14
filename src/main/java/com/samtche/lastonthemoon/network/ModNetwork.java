@@ -1,6 +1,7 @@
 package com.samtche.lastonthemoon.network;
 
 import com.samtche.lastonthemoon.LunaDesolate;
+import com.samtche.lastonthemoon.block.entity.FabricationBenchBlockEntity;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import com.samtche.lastonthemoon.item.PlasmaPistolItem;
@@ -8,6 +9,7 @@ import com.samtche.lastonthemoon.item.PlasmaRifleItem;
 import com.samtche.lastonthemoon.menu.FabricationBenchMenu;
 import com.samtche.lastonthemoon.menu.FabricationBlueprints;
 import io.netty.buffer.ByteBuf;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -69,6 +71,21 @@ public final class ModNetwork {
                 ToggleRifleModePayload.STREAM_CODEC,
                 ModNetwork::handleToggleRifleMode
         );
+        registrar.playToServer(
+                SelectBlueprintPayload.TYPE,
+                SelectBlueprintPayload.STREAM_CODEC,
+                ModNetwork::handleSelectBlueprint
+        );
+    }
+
+    private static void handleSelectBlueprint(SelectBlueprintPayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer
+                    && serverPlayer.blockPosition().distSqr(payload.pos()) <= 100.0
+                    && serverPlayer.level().getBlockEntity(payload.pos()) instanceof FabricationBenchBlockEntity be) {
+                be.setSelectedBlueprintId(payload.blueprintId());
+            }
+        });
     }
 
     private static void handlePlasmaRifleFire(PlasmaRifleFirePayload payload, IPayloadContext context) {
@@ -247,6 +264,25 @@ public final class ModNetwork {
 
         public static final StreamCodec<ByteBuf, ToggleRifleModePayload> STREAM_CODEC =
                 StreamCodec.unit(new ToggleRifleModePayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record SelectBlueprintPayload(BlockPos pos, String blueprintId) implements CustomPacketPayload {
+        public static final Type<SelectBlueprintPayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "select_blueprint"));
+
+        public static final StreamCodec<ByteBuf, SelectBlueprintPayload> STREAM_CODEC =
+                StreamCodec.composite(
+                        BlockPos.STREAM_CODEC,
+                        SelectBlueprintPayload::pos,
+                        ByteBufCodecs.STRING_UTF8,
+                        SelectBlueprintPayload::blueprintId,
+                        SelectBlueprintPayload::new
+                );
 
         @Override
         public Type<? extends CustomPacketPayload> type() {
