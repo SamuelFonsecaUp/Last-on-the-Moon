@@ -1,196 +1,54 @@
 {
   "variants": {
-    "down=false,east=false,north=false,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=false,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=false,north=true,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=false,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=false,east=true,north=true,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=false,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=false,north=true,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=false,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=false,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=false,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=false,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=false,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=true,up=false,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=true,up=false,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=true,up=true,west=false": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    },
-    "down=true,east=true,north=true,south=true,up=true,west=true": {
-      "model": "lastonthemoon:block/hull_plating_white"
-    }
+    "": [
+      {
+        "model": "lastonthemoon:block/hull_plating_white_00"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_01"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_02"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_03"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_04"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_05"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_06"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_07"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_08"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_09"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_10"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_11"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_12"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_13"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_14"
+      },
+      {
+        "model": "lastonthemoon:block/hull_plating_white_15"
+      }
+    ]
   }
 }

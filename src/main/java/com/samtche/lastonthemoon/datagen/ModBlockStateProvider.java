@@ -102,18 +102,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerCubeAllBlock(ModBlocks.LUNAR_BASALT_BRICKS);
         registerCubeAllBlock(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS);
         registerConnectedBlock(ModBlocks.TITANIUM_BLOCK, "solid", "solid");
-        ModelFile hullWhiteModel = models().cubeAll("hull_plating_white", modLoc("block/hull_plating_white"));
-        getVariantBuilder(ModBlocks.HULL_PLATING_WHITE.get())
-                .forAllStates(state -> ConfiguredModel.builder().modelFile(hullWhiteModel).build());
-        simpleBlockItem(ModBlocks.HULL_PLATING_WHITE.get(), hullWhiteModel);
-        ModelFile hullDarkModel = models().cubeAll("hull_plating_dark", modLoc("block/hull_plating_dark"));
-        getVariantBuilder(ModBlocks.HULL_PLATING_DARK.get())
-                .forAllStates(state -> ConfiguredModel.builder().modelFile(hullDarkModel).build());
-        simpleBlockItem(ModBlocks.HULL_PLATING_DARK.get(), hullDarkModel);
-        ModelFile reinforcedCladdingModel = models().cubeAll("reinforced_hull_cladding", modLoc("block/reinforced_hull_cladding"));
-        getVariantBuilder(ModBlocks.REINFORCED_HULL_CLADDING.get())
-                .forAllStates(state -> ConfiguredModel.builder().modelFile(reinforcedCladdingModel).build());
-        simpleBlockItem(ModBlocks.REINFORCED_HULL_CLADDING.get(), reinforcedCladdingModel);
+        registerVariantCubeAllBlock(ModBlocks.HULL_PLATING_WHITE, "hull_plating_white", 16);
+        registerVariantCubeAllBlock(ModBlocks.HULL_PLATING_DARK, "hull_plating_dark", 16);
+        registerVariantCubeAllBlock(ModBlocks.REINFORCED_HULL_CLADDING, "reinforced_hull_cladding", 25);
         registerCubeAllBlock(ModBlocks.HAZARD_STRIPE_BLOCK);
         simpleBlockWithItem(
                 ModBlocks.INDUSTRIAL_GRATING.get(),
@@ -846,5 +837,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .addModel()
                 .condition(property, false)
                 .end();
+    }
+
+    private void registerVariantCubeAllBlock(DeferredBlock<? extends net.minecraft.world.level.block.Block> block,
+                                             String baseName, int variantCount) {
+        ModelFile itemModel = models().cubeAll(baseName, modLoc("block/" + baseName));
+        var partial = getVariantBuilder(block.get()).partialState().modelForState();
+        for (int i = 0; i < variantCount; i++) {
+            String variantName = String.format("%s_%02d", baseName, i);
+            ModelFile variantModel = models().cubeAll(variantName, modLoc("block/" + variantName));
+            partial = partial.modelFile(variantModel).weight(1);
+            if (i < variantCount - 1) {
+                partial = partial.nextModel();
+            }
+        }
+        partial.addModel();
+        simpleBlockItem(block.get(), itemModel);
     }
 }

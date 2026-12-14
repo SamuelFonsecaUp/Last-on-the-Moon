@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "lastonthemoon:block/hull_plating_dark_01"
+  }
+}
