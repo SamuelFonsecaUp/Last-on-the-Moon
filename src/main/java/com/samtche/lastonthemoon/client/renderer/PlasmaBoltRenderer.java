@@ -17,7 +17,8 @@ import org.joml.Matrix4f;
 
 /**
  * Fullbright emissive 3D renderer for PlasmaBoltEntity.
- * Draws an elongated glowing cyan/white plasma bolt aligned with its velocity vector.
+ * Draws a cyan plasma bolt for standard shots and a wider, brighter amber-cyan
+ * beam bolt for armor-piercing shots.
  */
 public class PlasmaBoltRenderer extends EntityRenderer<PlasmaBoltEntity> {
     public PlasmaBoltRenderer(EntityRendererProvider.Context context) {
@@ -41,11 +42,17 @@ public class PlasmaBoltRenderer extends EntityRenderer<PlasmaBoltEntity> {
 
         Matrix4f matrix = poseStack.last().pose();
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.lightning());
+        boolean piercing = entity.isPiercing();
 
-        // Outer cyan plasma sheath
-        drawBoltPrism(consumer, matrix, 0.055F, 0.42F, 0.16F, 0.90F, 1.00F, 0.65F);
-        // Inner white-cyan core
-        drawBoltPrism(consumer, matrix, 0.024F, 0.36F, 0.88F, 1.00F, 1.00F, 0.98F);
+        if (piercing) {
+            // Piercing overload bolt: wider amber-gold sheath + bright white-cyan core
+            drawBoltPrism(consumer, matrix, 0.090F, 0.68F, 1.00F, 0.70F, 0.18F, 0.72F);
+            drawBoltPrism(consumer, matrix, 0.038F, 0.60F, 0.92F, 1.00F, 1.00F, 0.98F);
+        } else {
+            // Standard cyan plasma bolt
+            drawBoltPrism(consumer, matrix, 0.055F, 0.42F, 0.16F, 0.90F, 1.00F, 0.65F);
+            drawBoltPrism(consumer, matrix, 0.024F, 0.36F, 0.88F, 1.00F, 1.00F, 0.98F);
+        }
 
         poseStack.popPose();
         super.render(entity, entityYaw, partialTick, poseStack, bufferSource, LightTexture.FULL_BRIGHT);

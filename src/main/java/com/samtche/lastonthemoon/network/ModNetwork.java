@@ -4,6 +4,7 @@ import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import com.samtche.lastonthemoon.item.PlasmaPistolItem;
+import com.samtche.lastonthemoon.item.PlasmaRifleItem;
 import com.samtche.lastonthemoon.menu.FabricationBenchMenu;
 import com.samtche.lastonthemoon.menu.FabricationBlueprints;
 import io.netty.buffer.ByteBuf;
@@ -58,6 +59,38 @@ public final class ModNetwork {
                 PlasmaHitmarkerPayload.STREAM_CODEC,
                 ModNetwork::handlePlasmaHitmarker
         );
+        registrar.playToServer(
+                PlasmaRifleFirePayload.TYPE,
+                PlasmaRifleFirePayload.STREAM_CODEC,
+                ModNetwork::handlePlasmaRifleFire
+        );
+        registrar.playToServer(
+                ToggleRifleModePayload.TYPE,
+                ToggleRifleModePayload.STREAM_CODEC,
+                ModNetwork::handleToggleRifleMode
+        );
+    }
+
+    private static void handlePlasmaRifleFire(PlasmaRifleFirePayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer) {
+                ItemStack stack = serverPlayer.getMainHandItem();
+                if (stack.getItem() instanceof PlasmaRifleItem rifle) {
+                    rifle.fireServer(serverPlayer, stack, payload.ads());
+                }
+            }
+        });
+    }
+
+    private static void handleToggleRifleMode(ToggleRifleModePayload payload, IPayloadContext context) {
+        context.enqueueWork(() -> {
+            if (context.player() instanceof ServerPlayer serverPlayer) {
+                ItemStack stack = serverPlayer.getMainHandItem();
+                if (stack.getItem() instanceof PlasmaRifleItem rifle) {
+                    rifle.toggleMode(serverPlayer, stack);
+                }
+            }
+        });
     }
 
     private static Runnable clientHitmarkerHandler = () -> {};
@@ -184,6 +217,36 @@ public final class ModNetwork {
 
         public static final StreamCodec<ByteBuf, PlasmaHitmarkerPayload> STREAM_CODEC =
                 StreamCodec.unit(new PlasmaHitmarkerPayload());
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record PlasmaRifleFirePayload(boolean ads) implements CustomPacketPayload {
+        public static final Type<PlasmaRifleFirePayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "plasma_rifle_fire"));
+
+        public static final StreamCodec<ByteBuf, PlasmaRifleFirePayload> STREAM_CODEC =
+                StreamCodec.composite(
+                        ByteBufCodecs.BOOL,
+                        PlasmaRifleFirePayload::ads,
+                        PlasmaRifleFirePayload::new
+                );
+
+        @Override
+        public Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+    }
+
+    public record ToggleRifleModePayload() implements CustomPacketPayload {
+        public static final Type<ToggleRifleModePayload> TYPE =
+                new Type<>(ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "toggle_rifle_mode"));
+
+        public static final StreamCodec<ByteBuf, ToggleRifleModePayload> STREAM_CODEC =
+                StreamCodec.unit(new ToggleRifleModePayload());
 
         @Override
         public Type<? extends CustomPacketPayload> type() {

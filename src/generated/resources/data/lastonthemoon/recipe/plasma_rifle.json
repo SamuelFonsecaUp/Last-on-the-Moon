@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:refined_carbon_ingot"
+    },
+    "C": {
+      "item": "lastonthemoon:circuit_tier_3"
+    },
+    "H": {
+      "item": "lastonthemoon:helium3_crystal"
+    },
+    "P": {
+      "item": "lastonthemoon:plasma_pistol"
+    },
+    "R": {
+      "item": "lastonthemoon:silicon_ingot"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "THH",
+    "PCB",
+    "T R"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:plasma_rifle"
+  }
+}

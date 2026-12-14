@@ -198,6 +198,13 @@ public class ModLanguageProvider extends LanguageProvider {
             add("tooltip.lastonthemoon.plasma_pistol.energy", "Energia: %s / %s FE");
             add("tooltip.lastonthemoon.plasma_pistol.damage", "Dano Base: %s (+25%% contra Corrupção Carmesim)");
             add("tooltip.lastonthemoon.plasma_pistol.controls", "Segure Botão Direito: Mira | Botão Esquerdo: Disparar");
+            addItem(ModItems.PLASMA_RIFLE, "Rifle de Plasma");
+            add("tooltip.lastonthemoon.plasma_rifle.mode_auto", "Modo: Automático | Dano: %s (300 FE/tiro)");
+            add("tooltip.lastonthemoon.plasma_rifle.mode_piercing", "Modo: Perfurante | Dano: %s (1.200 FE/tiro)");
+            add("tooltip.lastonthemoon.plasma_rifle.controls", "Botão Dir.: Mira | Botão Esq.: Fogo Contínuo | V ou Shift+Dir.: Modo");
+            add("message.lastonthemoon.plasma_rifle.mode_auto", "Rifle de Plasma: Modo Automático");
+            add("message.lastonthemoon.plasma_rifle.mode_piercing", "Rifle de Plasma: Modo Perfurante");
+            add("key.lastonthemoon.toggle_rifle_mode", "Alternar Modo do Rifle de Plasma");
             add("tooltip.lastonthemoon.extraction_claw.stats", "Tier %s | Velocidade: %s | Alcance: %sm | Durabilidade: %s");
             add("tooltip.lastonthemoon.extraction_claw.beam", "Segure Botão Esquerdo para disparar o laser de extração");
             addItem(ModItems.BASIC_EVA_HELMET, "Capacete EVA Tier 1");
@@ -399,6 +406,13 @@ public class ModLanguageProvider extends LanguageProvider {
             add("tooltip.lastonthemoon.plasma_pistol.energy", "Energy: %s / %s FE");
             add("tooltip.lastonthemoon.plasma_pistol.damage", "Base Damage: %s (+25%% vs Crimson Corruption)");
             add("tooltip.lastonthemoon.plasma_pistol.controls", "Hold Right-Click: Aim (ADS) | Left-Click: Fire");
+            addItem(ModItems.PLASMA_RIFLE, "Plasma Rifle");
+            add("tooltip.lastonthemoon.plasma_rifle.mode_auto", "Mode: Automatic | Damage: %s (300 FE/shot)");
+            add("tooltip.lastonthemoon.plasma_rifle.mode_piercing", "Mode: Piercing | Damage: %s (1,200 FE/shot)");
+            add("tooltip.lastonthemoon.plasma_rifle.controls", "Right-Click: ADS | Left-Click: Full-Auto | V or Shift+Right: Mode");
+            add("message.lastonthemoon.plasma_rifle.mode_auto", "Plasma Rifle: Automatic Mode");
+            add("message.lastonthemoon.plasma_rifle.mode_piercing", "Plasma Rifle: Piercing Mode");
+            add("key.lastonthemoon.toggle_rifle_mode", "Toggle Plasma Rifle Mode");
             add("tooltip.lastonthemoon.extraction_claw.stats", "Tier %s | Speed: %s | Range: %sm | Durability: %s");
             add("tooltip.lastonthemoon.extraction_claw.beam", "Hold Left-Click to fire the extraction laser");
             addItem(ModItems.BASIC_EVA_HELMET, "Tier 1 EVA Helmet");

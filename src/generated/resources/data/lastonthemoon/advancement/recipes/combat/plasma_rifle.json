@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_plasma_pistol": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:plasma_pistol"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:plasma_rifle"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_plasma_pistol"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:plasma_rifle"
+    ]
+  }
+}

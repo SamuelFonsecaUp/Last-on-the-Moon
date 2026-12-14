@@ -137,6 +137,7 @@
   "item.lastonthemoon.oxygen_tank_tier3": "Pressurized Oxygen Tank (Tier 3)",
   "item.lastonthemoon.oxygen_tank_tier4": "Cryogenic Oxygen Tank (Tier 4)",
   "item.lastonthemoon.plasma_pistol": "Plasma Pistol",
+  "item.lastonthemoon.plasma_rifle": "Plasma Rifle",
   "item.lastonthemoon.raw_ilmenite": "Raw Ilmenite",
   "item.lastonthemoon.raw_lunar_carbon": "Raw Lunar Carbon",
   "item.lastonthemoon.raw_lunar_quartz": "Raw Lunar Quartz",
@@ -164,6 +165,9 @@
   "key.lastonthemoon.hud_scale_down": "Decrease EVA HUD Scale",
   "key.lastonthemoon.hud_scale_up": "Increase EVA HUD Scale",
   "key.lastonthemoon.open_suit_menu": "Open EVA Suit Backpack",
+  "key.lastonthemoon.toggle_rifle_mode": "Toggle Plasma Rifle Mode",
+  "message.lastonthemoon.plasma_rifle.mode_auto": "Plasma Rifle: Automatic Mode",
+  "message.lastonthemoon.plasma_rifle.mode_piercing": "Plasma Rifle: Piercing Mode",
   "message.lastonthemoon.seismic_ping": "Seismic Ping: %s nearby deposits detected",
   "message.lastonthemoon.vacuum.no_combustion": "[VACUUM] No oxygen to sustain combustion.",
   "message.lastonthemoon.vacuum.no_elytra": "[AERODYNAMICS] No atmosphere for Elytra lift.",
@@ -199,5 +203,8 @@
   "tooltip.lastonthemoon.plasma_pistol.controls": "Hold Right-Click: Aim (ADS) | Left-Click: Fire",
   "tooltip.lastonthemoon.plasma_pistol.damage": "Base Damage: %s (+25%% vs Crimson Corruption)",
   "tooltip.lastonthemoon.plasma_pistol.energy": "Energy: %s / %s FE",
+  "tooltip.lastonthemoon.plasma_rifle.controls": "Right-Click: ADS | Left-Click: Full-Auto | V or Shift+Right: Mode",
+  "tooltip.lastonthemoon.plasma_rifle.mode_auto": "Mode: Automatic | Damage: %s (300 FE/shot)",
+  "tooltip.lastonthemoon.plasma_rifle.mode_piercing": "Mode: Piercing | Damage: %s (1,200 FE/shot)",
   "tooltip.lastonthemoon.tech_tier": "Tech Tier %s"
 }

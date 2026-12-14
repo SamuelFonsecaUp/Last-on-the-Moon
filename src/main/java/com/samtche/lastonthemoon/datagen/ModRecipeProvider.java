@@ -176,6 +176,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_circuit_tier_2", has(ModItems.CIRCUIT_TIER_2.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.PLASMA_RIFLE.get())
+                .pattern("THH")
+                .pattern("PCB")
+                .pattern("T R")
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('H', ModItems.HELIUM3_CRYSTAL.get())
+                .define('P', ModItems.PLASMA_PISTOL.get())
+                .define('C', ModItems.CIRCUIT_TIER_3.get())
+                .define('B', ModItems.REFINED_CARBON_INGOT.get())
+                .define('R', ModItems.SILICON_INGOT.get())
+                .unlockedBy("has_plasma_pistol", has(ModItems.PLASMA_PISTOL.get()))
+                .save(output);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LUNAR_LIGHT_PANEL.get(), 4)
                 .pattern("SGS")
                 .pattern("D D")

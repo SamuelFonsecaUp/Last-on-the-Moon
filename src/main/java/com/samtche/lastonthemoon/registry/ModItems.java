@@ -133,6 +133,10 @@ public final class ModItems {
             "plasma_pistol",
             () -> new com.samtche.lastonthemoon.item.PlasmaPistolItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON))
     );
+    public static final DeferredItem<com.samtche.lastonthemoon.item.PlasmaRifleItem> PLASMA_RIFLE = ITEMS.register(
+            "plasma_rifle",
+            () -> new com.samtche.lastonthemoon.item.PlasmaRifleItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE))
+    );
 
     // Tier 1 EVA Suit
     public static final DeferredItem<ArmorItem> BASIC_EVA_HELMET = ITEMS.register(

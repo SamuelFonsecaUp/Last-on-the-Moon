@@ -20,6 +20,7 @@ import com.samtche.lastonthemoon.client.screen.MachineScreen;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.item.ExtractionClawItem;
 import com.samtche.lastonthemoon.item.PlasmaPistolItem;
+import com.samtche.lastonthemoon.item.PlasmaRifleItem;
 import com.samtche.lastonthemoon.network.ModNetwork;
 import com.samtche.lastonthemoon.registry.ModEntities;
 import com.samtche.lastonthemoon.registry.ModItems;
@@ -97,6 +98,12 @@ public final class ClientEvents {
             "key.lastonthemoon.hud_lang",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_K,
+            "key.categories.lastonthemoon"
+    );
+    public static final KeyMapping TOGGLE_RIFLE_MODE_KEY = new KeyMapping(
+            "key.lastonthemoon.toggle_rifle_mode",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_V,
             "key.categories.lastonthemoon"
     );
 
@@ -234,6 +241,7 @@ public final class ClientEvents {
         event.register(HUD_SCALE_UP_KEY);
         event.register(HUD_SCALE_DOWN_KEY);
         event.register(HUD_LANG_KEY);
+        event.register(TOGGLE_RIFLE_MODE_KEY);
     }
 
     @SubscribeEvent
@@ -248,7 +256,8 @@ public final class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         if (event.getName().equals(VanillaGuiLayers.CROSSHAIR)
                 && mc.player != null
-                && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem) {
+                && (mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem
+                || mc.player.getMainHandItem().getItem() instanceof PlasmaRifleItem)) {
             event.setCanceled(true);
             return;
         }
@@ -275,6 +284,7 @@ public final class ClientEvents {
     private static float prevPlasmaRecoilProgress = 0.0F;
     private static int plasmaHitmarkerTicks = 0;
     private static int plasmaClientFireCooldown = 0;
+    private static boolean wasRifleShiftRight = false;
 
     public static void triggerPlasmaHitmarker() {
         plasmaHitmarkerTicks = 8;
@@ -304,7 +314,9 @@ public final class ClientEvents {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
             ItemStack mainHand = mc.player.getMainHandItem();
-            if (mainHand.getItem() instanceof ExtractionClawItem || mainHand.getItem() instanceof PlasmaPistolItem) {
+            if (mainHand.getItem() instanceof ExtractionClawItem
+                    || mainHand.getItem() instanceof PlasmaPistolItem
+                    || mainHand.getItem() instanceof PlasmaRifleItem) {
                 if (event.isAttack() || event.isUseItem()) {
                     event.setCanceled(true);
                     event.setSwingHand(false);
@@ -335,7 +347,20 @@ public final class ClientEvents {
                 && mc.level != null
                 && mc.screen == null
                 && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem;
-        float adsTarget = (holdingPistol && mc.options.keyUse.isDown()) ? 1.0F : 0.0F;
+        boolean holdingRifle = mc.player != null
+                && mc.level != null
+                && mc.screen == null
+                && mc.player.getMainHandItem().getItem() instanceof PlasmaRifleItem;
+
+        // Toggle Plasma Rifle mode via V key or Shift + Right-Click
+        boolean shiftRightNow = holdingRifle && mc.player.isShiftKeyDown() && mc.options.keyUse.isDown();
+        if (holdingRifle && (TOGGLE_RIFLE_MODE_KEY.consumeClick() || (shiftRightNow && !wasRifleShiftRight))) {
+            PacketDistributor.sendToServer(new ModNetwork.ToggleRifleModePayload());
+        }
+        wasRifleShiftRight = shiftRightNow;
+
+        float adsTarget = ((holdingPistol && mc.options.keyUse.isDown())
+                || (holdingRifle && mc.options.keyUse.isDown() && !mc.player.isShiftKeyDown())) ? 1.0F : 0.0F;
         if (plasmaAdsProgress < adsTarget) {
             plasmaAdsProgress = Math.min(1.0F, plasmaAdsProgress + 0.24F);
         } else if (plasmaAdsProgress > adsTarget) {
@@ -350,6 +375,15 @@ public final class ClientEvents {
                 PacketDistributor.sendToServer(new ModNetwork.PlasmaPistolFirePayload(plasmaAdsProgress > 0.5F));
                 plasmaRecoilProgress = 1.0F;
                 plasmaClientFireCooldown = PlasmaPistolItem.COOLDOWN_TICKS;
+            }
+        } else if (holdingRifle && mc.options.keyAttack.isDown() && plasmaClientFireCooldown == 0) {
+            ItemStack rifleStack = mc.player.getMainHandItem();
+            PlasmaRifleItem rifle = (PlasmaRifleItem) rifleStack.getItem();
+            if (!mc.player.getCooldowns().isOnCooldown(rifle)
+                    && (mc.player.isCreative() || rifle.getEnergy(rifleStack) >= rifle.getShotEnergyCost(rifleStack))) {
+                PacketDistributor.sendToServer(new ModNetwork.PlasmaRifleFirePayload(plasmaAdsProgress > 0.5F));
+                plasmaRecoilProgress = rifle.isPiercingMode(rifleStack) ? 1.25F : 0.65F;
+                plasmaClientFireCooldown = rifle.getCooldownTicks(rifleStack);
             }
         }
 
@@ -448,16 +482,39 @@ public final class ClientEvents {
                     event.getPoseStack().mulPose(Axis.XP.rotationDegrees(recoil * 6.5F));
                 }
             }
+        } else if (stack.getItem() instanceof PlasmaRifleItem) {
+            float pt = event.getPartialTick();
+            float ads = getPlasmaAdsProgress(pt);
+            float recoil = getPlasmaRecoilProgress(pt);
+            if (ads > 0.001F || recoil > 0.001F) {
+                event.getPoseStack().translate(
+                        -0.255F * ads,
+                        0.048F * ads,
+                        0.075F * ads + 0.085F * recoil
+                );
+                if (recoil > 0.001F) {
+                    event.getPoseStack().mulPose(Axis.XP.rotationDegrees(recoil * 5.5F));
+                }
+            }
         }
     }
 
     @SubscribeEvent
     public static void onComputeFov(ComputeFovModifierEvent event) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && mc.player.getMainHandItem().getItem() instanceof PlasmaPistolItem) {
+        if (mc.player == null) {
+            return;
+        }
+        ItemStack mainHand = mc.player.getMainHandItem();
+        if (mainHand.getItem() instanceof PlasmaPistolItem) {
             float ads = Mth.lerp(0.5F, prevPlasmaAdsProgress, plasmaAdsProgress);
             if (ads > 0.001F) {
                 event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(ads, 1.0F, 0.88F));
+            }
+        } else if (mainHand.getItem() instanceof PlasmaRifleItem) {
+            float ads = Mth.lerp(0.5F, prevPlasmaAdsProgress, plasmaAdsProgress);
+            if (ads > 0.001F) {
+                event.setNewFovModifier(event.getNewFovModifier() * Mth.lerp(ads, 1.0F, 0.68F));
             }
         }
     }

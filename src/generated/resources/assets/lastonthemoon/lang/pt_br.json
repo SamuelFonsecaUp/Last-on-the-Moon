@@ -137,6 +137,7 @@
   "item.lastonthemoon.oxygen_tank_tier3": "Tanque de Oxigênio Pressurizado (Tier 3)",
   "item.lastonthemoon.oxygen_tank_tier4": "Tanque de Oxigênio Criogênico (Tier 4)",
   "item.lastonthemoon.plasma_pistol": "Pistola de Plasma",
+  "item.lastonthemoon.plasma_rifle": "Rifle de Plasma",
   "item.lastonthemoon.raw_ilmenite": "Ilmenita Bruta",
   "item.lastonthemoon.raw_lunar_carbon": "Grafite Lunar Bruto",
   "item.lastonthemoon.raw_lunar_quartz": "Quartzo Lunar Bruto",
@@ -164,6 +165,9 @@
   "key.lastonthemoon.hud_scale_down": "Diminuir Escala da HUD EVA",
   "key.lastonthemoon.hud_scale_up": "Aumentar Escala da HUD EVA",
   "key.lastonthemoon.open_suit_menu": "Abrir Mochila do Traje EVA",
+  "key.lastonthemoon.toggle_rifle_mode": "Alternar Modo do Rifle de Plasma",
+  "message.lastonthemoon.plasma_rifle.mode_auto": "Rifle de Plasma: Modo Automático",
+  "message.lastonthemoon.plasma_rifle.mode_piercing": "Rifle de Plasma: Modo Perfurante",
   "message.lastonthemoon.seismic_ping": "Sensor Sísmico: %s depósitos próximos detectados",
   "message.lastonthemoon.vacuum.no_combustion": "[VÁCUO] Sem oxigênio para manter combustão.",
   "message.lastonthemoon.vacuum.no_elytra": "[AERODINÂMICA] Sem atmosfera para sustentação de Elytra.",
@@ -199,5 +203,8 @@
   "tooltip.lastonthemoon.plasma_pistol.controls": "Segure Botão Direito: Mira | Botão Esquerdo: Disparar",
   "tooltip.lastonthemoon.plasma_pistol.damage": "Dano Base: %s (+25%% contra Corrupção Carmesim)",
   "tooltip.lastonthemoon.plasma_pistol.energy": "Energia: %s / %s FE",
+  "tooltip.lastonthemoon.plasma_rifle.controls": "Botão Dir.: Mira | Botão Esq.: Fogo Contínuo | V ou Shift+Dir.: Modo",
+  "tooltip.lastonthemoon.plasma_rifle.mode_auto": "Modo: Automático | Dano: %s (300 FE/tiro)",
+  "tooltip.lastonthemoon.plasma_rifle.mode_piercing": "Modo: Perfurante | Dano: %s (1.200 FE/tiro)",
   "tooltip.lastonthemoon.tech_tier": "Nível Tecnológico %s"
 }

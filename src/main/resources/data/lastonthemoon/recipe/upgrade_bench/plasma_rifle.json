@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:plasma_pistol" },
+  "circuit": { "item": "lastonthemoon:circuit_tier_3" },
+  "material": { "item": "lastonthemoon:helium3_crystal" },
+  "result": { "id": "lastonthemoon:plasma_rifle", "count": 1 },
+  "energy_per_tick": 75,
+  "process_time": 160
+}
