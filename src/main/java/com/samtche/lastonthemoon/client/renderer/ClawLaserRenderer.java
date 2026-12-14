@@ -55,16 +55,17 @@ public final class ClawLaserRenderer {
             Vec3 camLook = new Vec3(camLookF.x(), camLookF.y(), camLookF.z());
             Vec3 camRight = new Vec3(-camLeftF.x(), -camLeftF.y(), -camLeftF.z());
             Vec3 camUp = new Vec3(camUpF.x(), camUpF.y(), camUpF.z());
-            // Positioned right in the center between the upper and lower jaws of the claw
-            start = cam.add(camLook.scale(0.72)).add(camRight.scale(0.36)).add(camUp.scale(-0.22));
+            // Positioned right in the center between the upper and lower jaws of the raised claw
+            start = cam.add(camLook.scale(0.68)).add(camRight.scale(0.32)).add(camUp.scale(-0.18));
         } else {
-            // Third-person (F5): anchored to the player's right hand using interpolated body yaw
+            // Third-person (F5): anchored to the raised right arm tip (BOW_AND_ARROW pose)
             Vec3 playerPos = mc.player.getPosition(partialTick);
             float bodyYawRad = Mth.lerp(partialTick, mc.player.yBodyRotO, mc.player.yBodyRot) * Mth.DEG_TO_RAD;
             Vec3 bodyRight = new Vec3(-Mth.cos(bodyYawRad), 0.0, -Mth.sin(bodyYawRad));
-            start = playerPos.add(0.0, 1.15 + look.y * 0.35, 0.0)
-                    .add(bodyRight.scale(0.36))
-                    .add(look.scale(0.55));
+            double shoulderY = mc.player.isCrouching() ? 1.12 : 1.38;
+            start = playerPos.add(0.0, shoulderY, 0.0)
+                    .add(bodyRight.scale(0.31))
+                    .add(look.scale(0.82));
         }
 
         Vec3 maxEnd = eyePos.add(look.scale(tier.laserRange()));

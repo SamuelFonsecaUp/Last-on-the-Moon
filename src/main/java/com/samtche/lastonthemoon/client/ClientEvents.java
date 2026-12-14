@@ -34,6 +34,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
@@ -56,6 +57,7 @@ import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
@@ -182,6 +184,27 @@ public final class ClientEvents {
                 ModItems.BASIC_EVA_BOOTS.get()
         );
         event.registerItem(layer2Extensions, ModItems.BASIC_EVA_LEGGINGS.get());
+
+        IClientItemExtensions clawExtensions = new IClientItemExtensions() {
+            @Override
+            public HumanoidModel.ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                if (entityLiving == Minecraft.getInstance().player
+                        && hand == InteractionHand.MAIN_HAND
+                        && clientClawLaserActive) {
+                    return HumanoidModel.ArmPose.BOW_AND_ARROW;
+                }
+                return HumanoidModel.ArmPose.ITEM;
+            }
+        };
+        event.registerItem(
+                clawExtensions,
+                ModItems.EXTRACTION_CLAW_TIER1.get(),
+                ModItems.EXTRACTION_CLAW_TIER2.get(),
+                ModItems.EXTRACTION_CLAW_TIER3.get(),
+                ModItems.EXTRACTION_CLAW_TIER4.get(),
+                ModItems.EXTRACTION_CLAW_TIER5.get(),
+                ModItems.EXTRACTION_CLAW_TIER6.get()
+        );
     }
 
     @SubscribeEvent
@@ -322,6 +345,14 @@ public final class ClientEvents {
             if (HUD_LANG_KEY.consumeClick()) {
                 cycleHudLanguage(mc);
             }
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRenderHand(RenderHandEvent event) {
+        if (clientClawLaserActive && event.getHand() == InteractionHand.MAIN_HAND
+                && event.getItemStack().getItem() instanceof ExtractionClawItem) {
+            event.getPoseStack().translate(-0.04F, 0.04F, -0.03F);
         }
     }
 
