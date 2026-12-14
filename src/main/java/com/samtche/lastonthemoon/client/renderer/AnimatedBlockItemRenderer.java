@@ -57,6 +57,19 @@ public class AnimatedBlockItemRenderer extends GeoItemRenderer<AnimatedBlockItem
     }
 
     @Override
+    public void preRender(PoseStack poseStack, AnimatedBlockItem animatable, BakedGeoModel model,
+                          MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender,
+                          float partialTick, int packedLight, int packedOverlay, int colour) {
+        super.preRender(poseStack, animatable, model, bufferSource, buffer, isReRender,
+                partialTick, packedLight, packedOverlay, colour);
+        if (!isReRender) {
+            // GeoItemRenderer.preRender translates (0.5, 0.51, 0.5), which puts Y=0 at the vertical center.
+            // Shift down by 0.51 so 1x1x1 block models (Y=0..1) sit centered in the GUI slot.
+            poseStack.translate(0.0F, -0.51F, 0.0F);
+        }
+    }
+
+    @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack poseStack,
                              MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         if (!(stack.getItem() instanceof AnimatedBlockItem item)) {
