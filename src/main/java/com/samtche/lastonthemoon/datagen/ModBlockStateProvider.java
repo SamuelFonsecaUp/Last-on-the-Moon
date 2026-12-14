@@ -221,7 +221,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.GEOTHERMAL_SIPHON.get(), geothermalSiphonModel);
         simpleBlockItem(ModBlocks.GEOTHERMAL_SIPHON.get(), geothermalSiphonModel);
 
-        registerCubeAllBlock(ModBlocks.LUNAR_LIGHT_PANEL);
+        ModelFile lunarLightPanelModel = models().getExistingFile(modLoc("block/lunar_light_panel"));
+        simpleBlock(ModBlocks.LUNAR_LIGHT_PANEL.get(), lunarLightPanelModel);
+        simpleBlockItem(ModBlocks.LUNAR_LIGHT_PANEL.get(), lunarLightPanelModel);
         ModelFile fabricationBenchParticleModel = models().getBuilder("block/fabrication_bench")
                 .texture("particle", modLoc("block/fabrication_bench_front"));
         getVariantBuilder(ModBlocks.FABRICATION_BENCH.get())

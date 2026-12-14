@@ -64,8 +64,9 @@ public class AnimatedBlockItemRenderer extends GeoItemRenderer<AnimatedBlockItem
                 partialTick, packedLight, packedOverlay, colour);
         if (!isReRender) {
             // GeoItemRenderer.preRender translates (0.5, 0.51, 0.5), which puts Y=0 at the vertical center.
-            // Shift down by 0.51 so 1x1x1 block models (Y=0..1) sit centered in the GUI slot.
-            poseStack.translate(0.0F, -0.51F, 0.0F);
+            // Shift down by 0.51 for 1-block-tall models (Y=0..1), or 1.01 for 2-block-tall models (Y=0..2).
+            float yOffset = animatable.getGuiScale() < 0.85F ? -1.01F : -0.51F;
+            poseStack.translate(0.0F, yOffset, 0.0F);
         }
     }
 
