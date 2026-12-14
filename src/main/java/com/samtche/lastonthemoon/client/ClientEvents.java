@@ -202,7 +202,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onRenderGuiLayerPre(RenderGuiLayerEvent.Pre event) {
-        if (!EvaVisorHudOverlay.isEvaVisorActive(Minecraft.getInstance())) {
+        if (!ModClientConfig.hideVanillaVitals() || !EvaVisorHudOverlay.isEvaVisorActive(Minecraft.getInstance())) {
             return;
         }
         if (event.getName().equals(VanillaGuiLayers.PLAYER_HEALTH)
@@ -281,9 +281,11 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onScreenOpen(ScreenEvent.Opening event) {
-        if (event.getNewScreen() instanceof TitleScreen && !(event.getNewScreen() instanceof LastTitleScreen)) {
+        if (ModClientConfig.customTitleScreen()
+                && event.getNewScreen() instanceof TitleScreen && !(event.getNewScreen() instanceof LastTitleScreen)) {
             event.setNewScreen(new LastTitleScreen());
-        } else if (event.getNewScreen() instanceof PauseScreen pause && pause.showsPauseMenu()) {
+        } else if (ModClientConfig.customPauseScreen()
+                && event.getNewScreen() instanceof PauseScreen pause && pause.showsPauseMenu()) {
             event.setNewScreen(new LastPauseScreen());
         }
     }

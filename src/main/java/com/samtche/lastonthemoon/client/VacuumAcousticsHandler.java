@@ -29,6 +29,9 @@ public final class VacuumAcousticsHandler {
 
     @SubscribeEvent
     public static void onPlaySound(PlaySoundEvent event) {
+        if (!ModClientConfig.vacuumAcoustics()) {
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
         Player player = mc.player;
         SoundInstance original = event.getSound();

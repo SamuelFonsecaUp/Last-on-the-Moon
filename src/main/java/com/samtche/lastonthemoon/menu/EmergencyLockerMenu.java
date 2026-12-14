@@ -11,7 +11,10 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Container menu for {@code emergency_locker}: 108 storage slots (12x9) + 36 player slots.
@@ -19,6 +22,7 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 public class EmergencyLockerMenu extends AbstractContainerMenu {
     private static final int LOCKER_SLOTS = EmergencyLockerBlockEntity.CONTAINER_SIZE;
 
+    @Nullable
     private final EmergencyLockerBlockEntity blockEntity;
     private final ContainerLevelAccess access;
 
@@ -27,21 +31,40 @@ public class EmergencyLockerMenu extends AbstractContainerMenu {
         if (playerInv.player.level().getBlockEntity(pos) instanceof EmergencyLockerBlockEntity locker) {
             return new EmergencyLockerMenu(containerId, playerInv, locker);
         }
-        throw new IllegalStateException("EmergencyLockerBlockEntity not found at " + pos);
+        return new EmergencyLockerMenu(containerId, playerInv, null, new ItemStackHandler(LOCKER_SLOTS), ContainerLevelAccess.NULL);
     }
 
     public EmergencyLockerMenu(int containerId, Inventory playerInv, EmergencyLockerBlockEntity blockEntity) {
+        this(
+                containerId,
+                playerInv,
+                blockEntity,
+                blockEntity.getItemHandler(),
+                blockEntity.getLevel() != null
+                        ? ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos())
+                        : ContainerLevelAccess.NULL
+        );
+    }
+
+    private EmergencyLockerMenu(
+            int containerId,
+            Inventory playerInv,
+            @Nullable EmergencyLockerBlockEntity blockEntity,
+            IItemHandler handler,
+            ContainerLevelAccess access) {
         super(ModMenuTypes.EMERGENCY_LOCKER_MENU.get(), containerId);
         this.blockEntity = blockEntity;
-        this.access = ContainerLevelAccess.create(blockEntity.getLevel(), blockEntity.getBlockPos());
+        this.access = access;
 
-        blockEntity.onOpen();
+        if (blockEntity != null) {
+            blockEntity.onOpen();
+        }
 
         // 12x9 locker inventory (108 slots)
         for (int row = 0; row < 9; row++) {
             for (int col = 0; col < 12; col++) {
                 int index = row * 12 + col;
-                addSlot(new SlotItemHandler(blockEntity.getItemHandler(), index, 8 + col * 18, 20 + row * 18));
+                addSlot(new SlotItemHandler(handler, index, 8 + col * 18, 20 + row * 18));
             }
         }
 
@@ -93,6 +116,8 @@ public class EmergencyLockerMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        blockEntity.onClose();
+        if (blockEntity != null) {
+            blockEntity.onClose();
+        }
     }
 }

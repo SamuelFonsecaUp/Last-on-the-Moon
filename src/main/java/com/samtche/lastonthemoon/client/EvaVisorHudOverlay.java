@@ -149,10 +149,10 @@ public final class EvaVisorHudOverlay {
         graphics.pose().popPose();
 
         // 5. Sci-Fi Blue Hotbar Effect + Selected Slot Glow & Vitals Dock
-        if (!player.isSpectator()) {
+        if (!player.isSpectator() && ModClientConfig.blueHotbarOverlay()) {
             renderBlueHotbarOverlay(graphics, player, w, h, player.tickCount, deltaTracker.getGameTimeDeltaPartialTick(true));
         }
-        if (!player.isCreative() && !player.isSpectator()) {
+        if (!player.isCreative() && !player.isSpectator() && ModClientConfig.hideVanillaVitals()) {
             renderVitalsAboveHotbar(graphics, font, player, w, h, corruptionLevel);
         }
 

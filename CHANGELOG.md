@@ -5,6 +5,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Novas opções em `ModClientConfig`: `customTitleScreen`, `customPauseScreen`, `vacuumAcoustics`, `blueHotbarOverlay` e `hideVanillaVitals` (todas `true` por padrão para compatibilidade e personalização).
 - Árvore de advancements de progressão via datagen (`story/root`, `sealed_room`, `lunar_power`, `alloy_smelter`, `crimson_wastes` em `ModAdvancementProvider`), traduzida em `pt_br` e `en_us`.
 - Capability `Capabilities.EnergyStorage.ITEM` (`ComponentEnergyStorage`) para `drone_battery`, permitindo recarga e integração nativa com outros mods (B-16).
 - Configuração `ventExcessByproducts` (padrão `true`) em `ModServerConfig` para controlar se Eletrolisador e Separador pausam quando o slot secundário (H₂ / raro) está cheio (B-18).
@@ -22,6 +23,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 - Base de conhecimento (`docs/conhecimento/`), guia de reestruturação (`docs/agentes/`) e `AGENTS.md`.
 
 ### Fixed
+- `EmergencyLockerMenu.fromNetwork` agora usa um `ItemStackHandler` vazio de fallback se o `BlockEntity` ainda não estiver presente no cliente, evitando crash em dessincronização (B-35).
 - Abrir a mochila do traje EVA pela mão secundária agora usa `Inventory.SLOT_OFFHAND` em vez de `EquipmentSlot.OFFHAND.getIndex()`, evitando o fechamento imediato do menu (B-57).
 - `AlloySmelterBlockEntity` agora faz cache da receita resolvida por entrada (evitando `getRecipeFor` todo tick) e aplica histerese no estado `LIT`, enquanto `AlloySmeltingRecipe.matches` passa a funcionar também no cliente (JEI/EMI, B-30, B-31).
 - `CorruptedDrillDroneEntity` agora drena oxigênio primeiro do tanque ativo equipado no slot do traje EVA antes de checar tanques soltos no inventário (B-36).
