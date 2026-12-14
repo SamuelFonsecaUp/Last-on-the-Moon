@@ -50,6 +50,21 @@ import org.joml.Matrix4f;
 public final class EvaVisorHudOverlay {
     public static final ResourceLocation ID =
             ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "eva_visor_hud");
+    public static final ResourceLocation HOTBAR_BACKDROP_ID =
+            ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "eva_hotbar_backdrop");
+
+    public static void renderHotbarBackdrop(GuiGraphics graphics, DeltaTracker deltaTracker) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.options.hideGui || !isEvaVisorActive(mc)) {
+            return;
+        }
+        Player player = mc.player;
+        if (player == null || player.isSpectator() || !ModClientConfig.blueHotbarOverlay()) {
+            return;
+        }
+        renderBlueHotbarOverlay(graphics, player, graphics.guiWidth(), graphics.guiHeight(),
+                player.tickCount, deltaTracker.getGameTimeDeltaPartialTick(true));
+    }
 
     private static final String[] COMPASS_LABELS = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
     private static final double VANILLA_GRAVITY = 0.08;
@@ -148,10 +163,7 @@ public final class EvaVisorHudOverlay {
 
         graphics.pose().popPose();
 
-        // 5. Sci-Fi Blue Hotbar Effect + Selected Slot Glow & Vitals Dock
-        if (!player.isSpectator() && ModClientConfig.blueHotbarOverlay()) {
-            renderBlueHotbarOverlay(graphics, player, w, h, player.tickCount, deltaTracker.getGameTimeDeltaPartialTick(true));
-        }
+        // 5. Vitals Dock above hotbar (hotbar glow & tint are rendered behind HOTBAR via renderHotbarBackdrop)
         if (!player.isCreative() && !player.isSpectator() && ModClientConfig.hideVanillaVitals()) {
             renderVitalsAboveHotbar(graphics, font, player, w, h, corruptionLevel);
         }

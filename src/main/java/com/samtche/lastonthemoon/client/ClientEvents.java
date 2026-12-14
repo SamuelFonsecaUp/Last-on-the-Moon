@@ -258,6 +258,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerBelow(VanillaGuiLayers.HOTBAR, EvaVisorHudOverlay.HOTBAR_BACKDROP_ID, EvaVisorHudOverlay::renderHotbarBackdrop);
         event.registerAbove(VanillaGuiLayers.HOTBAR, EvaVisorHudOverlay.ID, EvaVisorHudOverlay::render);
         event.registerAbove(VanillaGuiLayers.CROSSHAIR, PlasmaPistolHudOverlay.ID, PlasmaPistolHudOverlay::render);
         ModNetwork.setClientHitmarkerHandler(ClientEvents::triggerPlasmaHitmarker);
