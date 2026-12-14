@@ -137,8 +137,7 @@
       "generator": {
         "type": "minecraft:noise",
         "biome_source": {
-          "type": "minecraft:fixed",
-          "biome": "lastonthemoon:lunar_surface"
+          "type": "minecraft:the_end"
         },
         "settings": "minecraft:end"
       }
@@ -148,8 +147,8 @@
       "generator": {
         "type": "minecraft:noise",
         "biome_source": {
-          "type": "minecraft:fixed",
-          "biome": "lastonthemoon:lunar_surface"
+          "type": "minecraft:multi_noise",
+          "preset": "minecraft:nether"
         },
         "settings": "minecraft:nether"
       }

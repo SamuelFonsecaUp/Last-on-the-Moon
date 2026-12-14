@@ -70,12 +70,6 @@ public final class CrashedSurveyVesselBuilder {
         buildFallenSatelliteDish(level, origin);
         populateSupplyChest(level, origin.offset(-4, 1, 2));
 
-        // Auto-save editable schematic to config/lastonthemoon/crashed_vessel.nbt
-        Path configNbt = FMLPaths.CONFIGDIR.get().resolve(LunaDesolate.MODID).resolve("crashed_vessel.nbt");
-        if (!Files.exists(configNbt)) {
-            exportStructureToNbt(level, origin, configNbt);
-        }
-
         // Spawn right on the boarding ramp facing the ship
         return origin.offset(-2, 1, 10);
     }
@@ -91,6 +85,7 @@ public final class CrashedSurveyVesselBuilder {
             NbtIo.writeCompressed(tag, targetFile);
             return true;
         } catch (Exception e) {
+            LunaDesolate.LOGGER.warn("Failed to export crashed vessel NBT to {}", targetFile, e);
             return false;
         }
     }
@@ -124,6 +119,7 @@ public final class CrashedSurveyVesselBuilder {
             }
             return placed;
         } catch (Exception e) {
+            LunaDesolate.LOGGER.warn("Failed to place custom crashed vessel NBT at {}", origin, e);
             return false;
         }
     }
@@ -494,27 +490,9 @@ public final class CrashedSurveyVesselBuilder {
             }
         }
         set(level, pos, state);
-        applyFramedCamo(level, pos, camoState);
     }
 
     private static <T extends Comparable<T>> BlockState setPropertyByName(BlockState state, Property<T> prop, String val) {
         return prop.getValue(val).map(v -> state.setValue(prop, v)).orElse(state);
-    }
-
-    private static void applyFramedCamo(ServerLevel level, BlockPos pos, BlockState camoState) {
-        try {
-            BlockEntity be = level.getBlockEntity(pos);
-            if (be == null) return;
-            Class<?> fbContent = Class.forName("xfacthd.framedblocks.common.FBContent");
-            Object holder = fbContent.getField("FACTORY_BLOCK").get(null);
-            Object factory = holder.getClass().getMethod("get").invoke(holder);
-            Class<?> containerCls = Class.forName("xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainer");
-            Class<?> factoryCls = Class.forName("xfacthd.framedblocks.api.camo.block.SimpleBlockCamoContainerFactory");
-            Object container = containerCls.getConstructor(BlockState.class, factoryCls).newInstance(camoState, factory);
-            Class<?> camoBase = Class.forName("xfacthd.framedblocks.api.camo.CamoContainer");
-            be.getClass().getMethod("setCamo", camoBase, boolean.class).invoke(be, container, false);
-        } catch (Throwable ignored) {
-            // Fallback gracefully if FramedBlocks API changes or is absent
-        }
     }
 }

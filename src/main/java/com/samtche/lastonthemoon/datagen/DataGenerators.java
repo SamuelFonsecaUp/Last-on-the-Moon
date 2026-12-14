@@ -43,6 +43,7 @@ public final class DataGenerators {
 
         generator.addProvider(event.includeServer(), datapackProvider);
         generator.addProvider(event.includeServer(), new ModWorldPresetTagsProvider(packOutput, worldgenLookup, existingFileHelper));
+        generator.addProvider(event.includeServer(), new ModBiomeTagProvider(packOutput, worldgenLookup, existingFileHelper));
 
         generator.addProvider(event.includeServer(), new LootTableProvider(
                 packOutput,

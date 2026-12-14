@@ -5,6 +5,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Tag de bioma `lastonthemoon:is_lunar` gerada via `ModBiomeTagProvider` reunindo os 4 biomas lunares.
 - Novas opções em `ModClientConfig`: `customTitleScreen`, `customPauseScreen`, `vacuumAcoustics`, `blueHotbarOverlay` e `hideVanillaVitals` (todas `true` por padrão para compatibilidade e personalização).
 - Árvore de advancements de progressão via datagen (`story/root`, `sealed_room`, `lunar_power`, `alloy_smelter`, `crimson_wastes` em `ModAdvancementProvider`), traduzida em `pt_br` e `en_us`.
 - Capability `Capabilities.EnergyStorage.ITEM` (`ComponentEnergyStorage`) para `drone_battery`, permitindo recarga e integração nativa com outros mods (B-16).
@@ -23,6 +24,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 - Base de conhecimento (`docs/conhecimento/`), guia de reestruturação (`docs/agentes/`) e `AGENTS.md`.
 
 ### Fixed
+- Preset `lastonthemoon:lunar_world` agora gera Nether e The End com seus biomas vanilla nativos em vez do bioma da superfície lunar (B-13).
+- `CrashedSurveyVesselBuilder` não exporta mais NBT automático para `config/` em toda criação de mundo, registra erros no log em vez de silenciá-los e removeu a reflexão morta do FramedBlocks (B-21, B-25).
 - `EmergencyLockerMenu.fromNetwork` agora usa um `ItemStackHandler` vazio de fallback se o `BlockEntity` ainda não estiver presente no cliente, evitando crash em dessincronização (B-35).
 - Abrir a mochila do traje EVA pela mão secundária agora usa `Inventory.SLOT_OFFHAND` em vez de `EquipmentSlot.OFFHAND.getIndex()`, evitando o fechamento imediato do menu (B-57).
 - `AlloySmelterBlockEntity` agora faz cache da receita resolvida por entrada (evitando `getRecipeFor` todo tick) e aplica histerese no estado `LIT`, enquanto `AlloySmeltingRecipe.matches` passa a funcionar também no cliente (JEI/EMI, B-30, B-31).

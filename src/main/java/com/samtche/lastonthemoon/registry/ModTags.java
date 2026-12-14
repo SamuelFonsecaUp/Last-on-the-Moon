@@ -8,6 +8,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.dimension.DimensionType;
 
@@ -61,6 +62,16 @@ public final class ModTags {
         );
 
         private DimensionTypes() {
+        }
+    }
+
+    public static final class Biomes {
+        public static final TagKey<Biome> IS_LUNAR = TagKey.create(
+                Registries.BIOME,
+                ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "is_lunar")
+        );
+
+        private Biomes() {
         }
     }
 }

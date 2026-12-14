@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | :--- | :--- |
-| Fase atual | **Fase 6 aplicada na `main`** (configs de cliente em `ModClientConfig` + fallback seguro em `EmergencyLockerMenu` `B-35`). Reestruturação base (Fases 0–6) aplicada e validada! |
+| Fase atual | **Fase 7 aplicada na `main`** (Nether/End vanilla em `lunar_world` `B-13`, limpeza/logs da nave `B-21`/`B-25`, tag `is_lunar`). Próxima: **Fase 8 — Compatibilidade**. |
 | Histórico | Fase 0 = PR #1 (`8c1c865`). Fase 1 = PR #2. O dono (SamuelFonsecaUp) continua commitando direto na `main`. |
 | Baseline de comportamento | Congelado em `docs/baseline/behavior-5961af2.md` (estado do upstream quando a Fase 0 entrou). O vivo é `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, já com as mudanças do upstream até o `05ef2ae` e as da Fase 1. |
 | Acesso | `gh` autenticado como `ppedrolacerda`, colaboradora com escrita no repositório desde 13/12/2026. |

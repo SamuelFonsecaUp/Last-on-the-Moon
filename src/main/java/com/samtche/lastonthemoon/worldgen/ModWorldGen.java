@@ -23,9 +23,11 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.Climate;
-import net.minecraft.world.level.biome.FixedBiomeSource;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists;
+import net.minecraft.world.level.biome.TheEndBiomeSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.dimension.BuiltinDimensionTypes;
 import net.minecraft.world.level.dimension.DimensionType;
@@ -578,17 +580,19 @@ public final class ModWorldGen {
                 )
         );
 
+        HolderGetter<MultiNoiseBiomeSourceParameterList> multiNoiseParams =
+                context.lookup(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST);
         LevelStem netherStem = new LevelStem(
                 dimensionTypes.getOrThrow(BuiltinDimensionTypes.NETHER),
                 new NoiseBasedChunkGenerator(
-                        new FixedBiomeSource(surfaceBiome),
+                        MultiNoiseBiomeSource.createFromPreset(multiNoiseParams.getOrThrow(MultiNoiseBiomeSourceParameterLists.NETHER)),
                         noiseSettings.getOrThrow(NoiseGeneratorSettings.NETHER)
                 )
         );
         LevelStem endStem = new LevelStem(
                 dimensionTypes.getOrThrow(BuiltinDimensionTypes.END),
                 new NoiseBasedChunkGenerator(
-                        new FixedBiomeSource(surfaceBiome),
+                        TheEndBiomeSource.create(biomes),
                         noiseSettings.getOrThrow(NoiseGeneratorSettings.END)
                 )
         );
