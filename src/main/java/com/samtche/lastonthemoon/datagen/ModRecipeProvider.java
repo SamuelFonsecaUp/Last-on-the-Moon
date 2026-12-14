@@ -87,6 +87,32 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_lunar_cobblestone", has(ModBlocks.LUNAR_COBBLESTONE.get()))
                 .save(output, LunaDesolate.MODID + ":lunar_basalt_from_smelting");
 
+        // Fase 9 (D8): Give practical crafting/recycling uses to slag, luminescent selenite dust, and damaged thrusters
+        SimpleCookingRecipeBuilder.blasting(
+                        Ingredient.of(ModItems.SLAG.get()),
+                        RecipeCategory.MISC,
+                        Items.IRON_NUGGET,
+                        0.2F,
+                        100
+                )
+                .unlockedBy("has_slag", has(ModItems.SLAG.get()))
+                .save(output, LunaDesolate.MODID + ":iron_nugget_from_slag_blasting");
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.SCRAP_METAL.get(), 6)
+                .requires(ModItems.DAMAGED_THRUSTER.get())
+                .unlockedBy("has_damaged_thruster", has(ModItems.DAMAGED_THRUSTER.get()))
+                .save(output, LunaDesolate.MODID + ":scrap_metal_from_thruster");
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.LUNAR_LIGHT_PANEL.get(), 4)
+                .pattern("SGS")
+                .pattern("D D")
+                .pattern("SGS")
+                .define('S', ModItems.SCRAP_METAL.get())
+                .define('G', ModBlocks.LUNAR_GLASS.get())
+                .define('D', ModItems.LUMINESCENT_SELENITE_DUST.get())
+                .unlockedBy("has_selenite_dust", has(ModItems.LUMINESCENT_SELENITE_DUST.get()))
+                .save(output, LunaDesolate.MODID + ":lunar_light_panel_from_selenite");
+
         SimpleCookingRecipeBuilder.smelting(
                         Ingredient.of(ModBlocks.LUNAR_BASALT_BRICKS.get()),
                         RecipeCategory.BUILDING_BLOCKS,

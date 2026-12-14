@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_damaged_thruster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:damaged_thruster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:scrap_metal_from_thruster"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_damaged_thruster"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:scrap_metal_from_thruster"
+    ]
+  }
+}

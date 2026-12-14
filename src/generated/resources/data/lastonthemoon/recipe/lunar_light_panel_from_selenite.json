@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "D": {
+      "item": "lastonthemoon:luminescent_selenite_dust"
+    },
+    "G": {
+      "item": "lastonthemoon:lunar_glass"
+    },
+    "S": {
+      "item": "lastonthemoon:scrap_metal"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "D D",
+    "SGS"
+  ],
+  "result": {
+    "count": 4,
+    "id": "lastonthemoon:lunar_light_panel"
+  }
+}

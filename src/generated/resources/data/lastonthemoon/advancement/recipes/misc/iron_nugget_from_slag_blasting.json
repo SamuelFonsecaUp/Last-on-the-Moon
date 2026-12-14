@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_slag": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:slag"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "lastonthemoon:iron_nugget_from_slag_blasting"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_slag"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "lastonthemoon:iron_nugget_from_slag_blasting"
+    ]
+  }
+}

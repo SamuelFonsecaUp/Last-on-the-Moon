@@ -18,6 +18,7 @@ public final class ModClientConfig {
     public static final ModConfigSpec.EnumValue<HudLanguage> HUD_LANGUAGE;
     public static final ModConfigSpec.BooleanValue HIDE_VANILLA_VITALS;
     public static final ModConfigSpec.BooleanValue BLUE_HOTBAR_OVERLAY;
+    public static final ModConfigSpec.BooleanValue DISABLE_HUD_BLINK;
     public static final ModConfigSpec.BooleanValue CUSTOM_TITLE_SCREEN;
     public static final ModConfigSpec.BooleanValue CUSTOM_PAUSE_SCREEN;
     public static final ModConfigSpec.BooleanValue VACUUM_ACOUSTICS;
@@ -38,6 +39,9 @@ public final class ModClientConfig {
         BLUE_HOTBAR_OVERLAY = builder
                 .comment("Render the blue sci-fi hotbar frame and selected slot glow when wearing the EVA Helmet. Default: true.")
                 .define("blueHotbarOverlay", true);
+        DISABLE_HUD_BLINK = builder
+                .comment("Disable flashing/blinking alerts on the EVA Visor HUD for accessibility. Default: false.")
+                .define("disableHudBlink", false);
         builder.pop();
 
         builder.push("ui_and_audio");
@@ -64,6 +68,10 @@ public final class ModClientConfig {
 
     public static boolean blueHotbarOverlay() {
         return !SPEC.isLoaded() || BLUE_HOTBAR_OVERLAY.get();
+    }
+
+    public static boolean disableHudBlink() {
+        return SPEC.isLoaded() && DISABLE_HUD_BLINK.get();
     }
 
     public static boolean customTitleScreen() {

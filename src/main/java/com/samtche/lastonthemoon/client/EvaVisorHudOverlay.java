@@ -94,7 +94,7 @@ public final class EvaVisorHudOverlay {
                 int lungO2 = player.getData(ModAttachments.PLAYER_OXYGEN);
                 boolean pressurized = player.getData(ModAttachments.IN_PRESSURIZED_AREA);
                 if (!pressurized && lungO2 <= 1200) {
-                    boolean blink = (player.tickCount / 6) % 2 == 0;
+                    boolean blink = !ModClientConfig.disableHudBlink() && (player.tickCount / 6) % 2 == 0;
                     String msg = lungO2 == 0
                             ? (pt ? "! SUFOCAMENTO NO VÁCUO — EQUIPE O CAPACETE EVA !" : "! VACUUM SUFFOCATION — EQUIP EVA HELMET !")
                             : (pt ? "O2 BAIXO (" + formatTime(lungO2, 1) + ") — EQUIPE O CAPACETE EVA" : "LOW O2 (" + formatTime(lungO2, 1) + ") — EQUIP EVA HELMET");

@@ -58,6 +58,9 @@ public class ModLanguageProvider extends LanguageProvider {
             add("jade.lastonthemoon.sealer.sealed", "SELADO (%s bl.)");
             add("jade.lastonthemoon.sealer.leak", "VAZAMENTO DETECTADO");
             add("jade.lastonthemoon.oxygen", "O₂: %s mB");
+            add("command.lastonthemoon.oxygen_set", "Oxigênio de %s definido para %s ticks.");
+            add("command.lastonthemoon.corruption_set", "Corrupção de %s definida para %s.");
+            add("command.lastonthemoon.atmosphere_info", "Atmosfera nesta dimensão: %s sala(s) selada(s), %s blocos pressurizados.");
             add("tooltip.lastonthemoon.module.rebreather", "Reduz em 20% o consumo base de oxigênio");
             add("tooltip.lastonthemoon.module.visor_lamp", "Visão Noturna ativa (consome bateria)");
             add("tooltip.lastonthemoon.module.grav_damper", "Reduz dano de queda em 60% e recuo em 50%");
@@ -234,6 +237,9 @@ public class ModLanguageProvider extends LanguageProvider {
             add("jade.lastonthemoon.sealer.sealed", "SEALED (%s blocks)");
             add("jade.lastonthemoon.sealer.leak", "LEAK DETECTED");
             add("jade.lastonthemoon.oxygen", "O₂: %s mB");
+            add("command.lastonthemoon.oxygen_set", "Set %s lung oxygen to %s ticks.");
+            add("command.lastonthemoon.corruption_set", "Set %s corruption exposure to %s.");
+            add("command.lastonthemoon.atmosphere_info", "Atmosphere in this dimension: %s sealed room(s), %s pressurized blocks.");
             add("tooltip.lastonthemoon.module.rebreather", "Reduces base oxygen consumption by 20%");
             add("tooltip.lastonthemoon.module.visor_lamp", "Active Night Vision (uses battery power)");
             add("tooltip.lastonthemoon.module.grav_damper", "Reduces fall damage by 60% and knockback by 50%");

@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 | :--- | :--- |
-| Fase atual | **Fase 8 aplicada na `main`** (tags comuns `c:` por material `B-29` e Jade configurável/traduzido `B-10`). Próxima: **Fase 9 — Conteúdo e polimento** / **Fase 10 — Release**. |
+| Fase atual | **Fase 9 aplicada na `main`** (receitas D8 para `slag`/`luminescent_selenite_dust`/`damaged_thruster`, `disableHudBlink`, `/lotm_admin`). Próxima: **Fase 10 — Release**. |
 | Histórico | Fase 0 = PR #1 (`8c1c865`). Fase 1 = PR #2. O dono (SamuelFonsecaUp) continua commitando direto na `main`. |
 | Baseline de comportamento | Congelado em `docs/baseline/behavior-5961af2.md` (estado do upstream quando a Fase 0 entrou). O vivo é `docs/conhecimento/SISTEMAS_E_NUMEROS.md`, já com as mudanças do upstream até o `05ef2ae` e as da Fase 1. |
 | Acesso | `gh` autenticado como `ppedrolacerda`, colaboradora com escrita no repositório desde 13/12/2026. |

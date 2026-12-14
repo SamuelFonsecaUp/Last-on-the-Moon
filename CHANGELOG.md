@@ -5,6 +5,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Novas receitas de reciclagem e aproveitamento (Fase 9, D8): `mineral_slag` (alto-forno → pepita de ferro), `damaged_thruster` (→ 6x `scrap_metal`) e `luminescent_selenite_dust` (→ 4x `lunar_light_panel`).
+- Opção de acessibilidade `disableHudBlink` em `ModClientConfig` e comandos administrativos `/lotm_admin oxygen|corruption|atmosphere` (`AdminCommands`).
 - Tags comuns `c:` por material geradas via DataGen (`c:ores/*`, `c:ingots/*`, `c:raw_materials/*`, `c:dusts/*`, `c:gems`, `c:storage_blocks/*`) para compatibilidade com modpacks (B-29).
 - Opção `requireScannerForJade` em `ModClientConfig` e chaves de tradução `jade.lastonthemoon.*` para o plugin do Jade (B-10).
 - Tag de bioma `lastonthemoon:is_lunar` gerada via `ModBiomeTagProvider` reunindo os 4 biomas lunares.
