@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_hazard_stripe_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:hazard_stripe_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hazard_stripe_block"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:hazard_stripe_block"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hazard_stripe_block"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_hazard_stripe_block"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

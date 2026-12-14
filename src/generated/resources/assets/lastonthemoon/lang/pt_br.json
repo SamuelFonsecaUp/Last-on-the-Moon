@@ -1,8 +1,12 @@
 {
   "advancement.lastonthemoon.alloy_smelter.desc": "Produza Lingote de Liga Titânio-Ferro no Forno de Arco.",
   "advancement.lastonthemoon.alloy_smelter.title": "Ligas de Titânio",
+  "advancement.lastonthemoon.collect.desc": "Obtenha %s na superfície ou subsolo lunar.",
+  "advancement.lastonthemoon.collect.title": "Catalogado: %s",
   "advancement.lastonthemoon.crimson_wastes.desc": "Adentre os Ermos Corrompidos e colete um Cristal Carmesim.",
   "advancement.lastonthemoon.crimson_wastes.title": "Eco da Corrupção",
+  "advancement.lastonthemoon.kill.desc": "Derrote %s durante sua expedição lunar.",
+  "advancement.lastonthemoon.kill.title": "Ameaça Neutralizada: %s",
   "advancement.lastonthemoon.lunar_power.desc": "Monte um Painel Lunar para alimentar suas máquinas.",
   "advancement.lastonthemoon.lunar_power.title": "Energia Aeroespacial",
   "advancement.lastonthemoon.root.desc": "Sobreviva à queda na cratera lunar e colete os primeiros recursos.",

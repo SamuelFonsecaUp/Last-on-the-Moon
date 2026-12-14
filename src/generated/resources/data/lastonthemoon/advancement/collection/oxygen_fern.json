@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_oxygen_fern": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:oxygen_fern"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.oxygen_fern"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:oxygen_fern"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.oxygen_fern"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_oxygen_fern"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

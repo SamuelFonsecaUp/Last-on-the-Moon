@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_polished_lunar_basalt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:polished_lunar_basalt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.polished_lunar_basalt"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:polished_lunar_basalt"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.polished_lunar_basalt"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_polished_lunar_basalt"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

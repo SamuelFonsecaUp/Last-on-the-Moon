@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_infested_anorthosite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:infested_anorthosite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.infested_anorthosite"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:infested_anorthosite"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.infested_anorthosite"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_infested_anorthosite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_oxygen_tank_tier3": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:oxygen_tank_tier3"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.oxygen_tank_tier3"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:oxygen_tank_tier3"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.oxygen_tank_tier3"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_oxygen_tank_tier3"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -205,6 +205,10 @@ public class ModLanguageProvider extends LanguageProvider {
             add("message.lastonthemoon.plasma_rifle.mode_auto", "Rifle de Plasma: Modo Automático");
             add("message.lastonthemoon.plasma_rifle.mode_piercing", "Rifle de Plasma: Modo Perfurante");
             add("key.lastonthemoon.toggle_rifle_mode", "Alternar Modo do Rifle de Plasma");
+            add("advancement.lastonthemoon.collect.title", "Catalogado: %s");
+            add("advancement.lastonthemoon.collect.desc", "Obtenha %s na superfície ou subsolo lunar.");
+            add("advancement.lastonthemoon.kill.title", "Ameaça Neutralizada: %s");
+            add("advancement.lastonthemoon.kill.desc", "Derrote %s durante sua expedição lunar.");
             add("tooltip.lastonthemoon.extraction_claw.stats", "Tier %s | Velocidade: %s | Alcance: %sm | Durabilidade: %s");
             add("tooltip.lastonthemoon.extraction_claw.beam", "Segure Botão Esquerdo para disparar o laser de extração");
             addItem(ModItems.BASIC_EVA_HELMET, "Capacete EVA Tier 1");
@@ -413,6 +417,10 @@ public class ModLanguageProvider extends LanguageProvider {
             add("message.lastonthemoon.plasma_rifle.mode_auto", "Plasma Rifle: Automatic Mode");
             add("message.lastonthemoon.plasma_rifle.mode_piercing", "Plasma Rifle: Piercing Mode");
             add("key.lastonthemoon.toggle_rifle_mode", "Toggle Plasma Rifle Mode");
+            add("advancement.lastonthemoon.collect.title", "Cataloged: %s");
+            add("advancement.lastonthemoon.collect.desc", "Obtain %s during your lunar expedition.");
+            add("advancement.lastonthemoon.kill.title", "Threat Neutralized: %s");
+            add("advancement.lastonthemoon.kill.desc", "Defeat %s on the Moon.");
             add("tooltip.lastonthemoon.extraction_claw.stats", "Tier %s | Speed: %s | Range: %sm | Durability: %s");
             add("tooltip.lastonthemoon.extraction_claw.beam", "Hold Left-Click to fire the extraction laser");
             addItem(ModItems.BASIC_EVA_HELMET, "Tier 1 EVA Helmet");

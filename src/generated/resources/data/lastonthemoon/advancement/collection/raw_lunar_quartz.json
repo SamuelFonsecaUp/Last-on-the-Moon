@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_raw_lunar_quartz": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:raw_lunar_quartz"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.raw_lunar_quartz"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:raw_lunar_quartz"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.raw_lunar_quartz"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_lunar_quartz"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

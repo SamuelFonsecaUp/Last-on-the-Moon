@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_damaged_thruster": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:damaged_thruster"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.damaged_thruster"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:damaged_thruster"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.damaged_thruster"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_damaged_thruster"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

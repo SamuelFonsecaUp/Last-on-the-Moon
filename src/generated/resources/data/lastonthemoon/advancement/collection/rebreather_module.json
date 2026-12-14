@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_rebreather_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:rebreather_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.rebreather_module"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:rebreather_module"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.rebreather_module"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_rebreather_module"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_hull_plating_white": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:hull_plating_white"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hull_plating_white"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:hull_plating_white"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hull_plating_white"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_hull_plating_white"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

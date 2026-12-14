@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_crimson_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crimson_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.crimson_shard"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:crimson_shard"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.crimson_shard"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_crimson_shard"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

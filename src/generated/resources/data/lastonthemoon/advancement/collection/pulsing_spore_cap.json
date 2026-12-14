@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_pulsing_spore_cap": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:pulsing_spore_cap"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.pulsing_spore_cap"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:pulsing_spore_cap"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.pulsing_spore_cap"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_pulsing_spore_cap"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

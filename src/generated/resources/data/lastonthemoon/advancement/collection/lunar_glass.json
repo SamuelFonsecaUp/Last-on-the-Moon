@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_glass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_glass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_glass"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_glass"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_glass"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_glass"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

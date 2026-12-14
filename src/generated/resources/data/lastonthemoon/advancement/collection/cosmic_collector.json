@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_cosmic_collector": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:cosmic_collector"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.cosmic_collector"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:cosmic_collector"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.cosmic_collector"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_cosmic_collector"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_selenite_soil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:selenite_soil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.selenite_soil"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:selenite_soil"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.selenite_soil"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_selenite_soil"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

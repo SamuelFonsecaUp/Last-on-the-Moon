@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_crimson_vein_mesh": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crimson_vein_mesh"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.crimson_vein_mesh"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:crimson_vein_mesh"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.crimson_vein_mesh"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_crimson_vein_mesh"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

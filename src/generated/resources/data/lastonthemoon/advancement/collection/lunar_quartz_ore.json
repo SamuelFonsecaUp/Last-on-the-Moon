@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_quartz_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_quartz_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_quartz_ore"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_quartz_ore"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_quartz_ore"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_quartz_ore"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

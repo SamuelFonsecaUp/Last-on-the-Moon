@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_upgrade_bench": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:upgrade_bench"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.upgrade_bench"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:upgrade_bench"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.upgrade_bench"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_upgrade_bench"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

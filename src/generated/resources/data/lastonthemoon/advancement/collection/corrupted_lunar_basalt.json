@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_corrupted_lunar_basalt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:corrupted_lunar_basalt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.corrupted_lunar_basalt"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:corrupted_lunar_basalt"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.corrupted_lunar_basalt"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_corrupted_lunar_basalt"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

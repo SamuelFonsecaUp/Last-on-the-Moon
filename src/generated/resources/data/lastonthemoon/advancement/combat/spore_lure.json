@@ -1,0 +1,48 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "kill_spore_lure": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lastonthemoon:spore_lure"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.kill.desc",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.spore_lure"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.kill.title",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.spore_lure"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "kill_spore_lure"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

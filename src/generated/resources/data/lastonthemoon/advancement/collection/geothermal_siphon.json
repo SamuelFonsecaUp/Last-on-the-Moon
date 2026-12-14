@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_geothermal_siphon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:geothermal_siphon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.geothermal_siphon"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:geothermal_siphon"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.geothermal_siphon"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_geothermal_siphon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

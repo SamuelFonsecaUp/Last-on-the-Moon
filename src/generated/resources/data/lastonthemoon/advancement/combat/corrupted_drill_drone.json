@@ -1,0 +1,48 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "kill_corrupted_drill_drone": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lastonthemoon:corrupted_drill_drone"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.kill.desc",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.corrupted_drill_drone"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.kill.title",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.corrupted_drill_drone"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "kill_corrupted_drill_drone"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

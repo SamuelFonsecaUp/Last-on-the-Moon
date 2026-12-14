@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_electrolyzer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:electrolyzer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.electrolyzer"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:electrolyzer"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.electrolyzer"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_electrolyzer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

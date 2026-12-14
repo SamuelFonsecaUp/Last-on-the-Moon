@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_seismic_ping_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:seismic_ping_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.seismic_ping_module"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:seismic_ping_module"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.seismic_ping_module"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_seismic_ping_module"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

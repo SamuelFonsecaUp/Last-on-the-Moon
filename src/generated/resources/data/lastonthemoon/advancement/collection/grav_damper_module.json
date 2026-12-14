@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_grav_damper_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:grav_damper_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.grav_damper_module"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:grav_damper_module"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.grav_damper_module"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_grav_damper_module"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_thermal_berry_bush": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:thermal_berry_bush"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.thermal_berry_bush"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:thermal_berry_bush"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.thermal_berry_bush"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_thermal_berry_bush"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

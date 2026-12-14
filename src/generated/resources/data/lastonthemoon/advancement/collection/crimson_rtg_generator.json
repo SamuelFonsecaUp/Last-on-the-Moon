@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_crimson_rtg_generator": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crimson_rtg_generator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.crimson_rtg_generator"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:crimson_rtg_generator"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.crimson_rtg_generator"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_crimson_rtg_generator"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

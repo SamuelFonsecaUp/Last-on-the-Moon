@@ -1,8 +1,12 @@
 {
   "advancement.lastonthemoon.alloy_smelter.desc": "Smelt Titanium-Iron Alloy Ingot in the Arc Smelter.",
   "advancement.lastonthemoon.alloy_smelter.title": "Titanium Alloys",
+  "advancement.lastonthemoon.collect.desc": "Obtain %s during your lunar expedition.",
+  "advancement.lastonthemoon.collect.title": "Cataloged: %s",
   "advancement.lastonthemoon.crimson_wastes.desc": "Venture into the Corrupted Wastes and harvest a Crimson Shard.",
   "advancement.lastonthemoon.crimson_wastes.title": "Echo of Corruption",
+  "advancement.lastonthemoon.kill.desc": "Defeat %s on the Moon.",
+  "advancement.lastonthemoon.kill.title": "Threat Neutralized: %s",
   "advancement.lastonthemoon.lunar_power.desc": "Craft a Lunar Panel to power your base machinery.",
   "advancement.lastonthemoon.lunar_power.title": "Aerospace Power",
   "advancement.lastonthemoon.root.desc": "Survive the crash in the lunar crater and gather your first regolith.",

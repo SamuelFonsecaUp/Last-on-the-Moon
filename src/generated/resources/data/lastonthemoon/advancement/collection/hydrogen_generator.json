@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_hydrogen_generator": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:hydrogen_generator"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hydrogen_generator"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:hydrogen_generator"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hydrogen_generator"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_hydrogen_generator"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_silicon_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:silicon_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.silicon_ingot"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:silicon_ingot"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.silicon_ingot"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_silicon_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

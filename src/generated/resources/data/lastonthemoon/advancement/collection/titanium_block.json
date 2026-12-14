@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_titanium_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:titanium_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.titanium_block"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:titanium_block"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.titanium_block"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_titanium_block"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

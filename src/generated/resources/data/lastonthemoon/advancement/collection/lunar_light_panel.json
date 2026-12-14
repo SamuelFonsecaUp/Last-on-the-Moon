@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_light_panel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_light_panel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_light_panel"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_light_panel"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_light_panel"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_light_panel"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

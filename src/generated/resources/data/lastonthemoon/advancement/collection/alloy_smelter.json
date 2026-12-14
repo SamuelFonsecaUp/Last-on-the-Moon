@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_alloy_smelter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:alloy_smelter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.alloy_smelter"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:alloy_smelter"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.alloy_smelter"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_alloy_smelter"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

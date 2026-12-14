@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_crimson_crystalline_spikes": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crimson_crystalline_spikes"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.crimson_crystalline_spikes"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:crimson_crystalline_spikes"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.crimson_crystalline_spikes"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_crimson_crystalline_spikes"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

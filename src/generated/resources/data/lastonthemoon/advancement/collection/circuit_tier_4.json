@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_circuit_tier_4": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:circuit_tier_4"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.circuit_tier_4"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:circuit_tier_4"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.circuit_tier_4"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_circuit_tier_4"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

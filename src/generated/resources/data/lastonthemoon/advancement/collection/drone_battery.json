@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_drone_battery": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:drone_battery"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.drone_battery"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:drone_battery"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.drone_battery"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_drone_battery"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

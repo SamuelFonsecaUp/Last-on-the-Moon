@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_raw_silicon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:raw_silicon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.raw_silicon"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:raw_silicon"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.raw_silicon"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_silicon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_hydroponic_planter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:hydroponic_planter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hydroponic_planter"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:hydroponic_planter"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.hydroponic_planter"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_hydroponic_planter"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

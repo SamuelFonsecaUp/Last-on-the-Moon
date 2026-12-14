@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_visor_lamp_module": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:visor_lamp_module"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.visor_lamp_module"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:visor_lamp_module"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.visor_lamp_module"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_visor_lamp_module"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

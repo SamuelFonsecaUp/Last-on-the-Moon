@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_geothermal_vent": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:geothermal_vent"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.geothermal_vent"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:geothermal_vent"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.geothermal_vent"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_geothermal_vent"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

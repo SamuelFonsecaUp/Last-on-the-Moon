@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_extraction_claw_tier4": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:extraction_claw_tier4"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.extraction_claw_tier4"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:extraction_claw_tier4"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.extraction_claw_tier4"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_extraction_claw_tier4"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

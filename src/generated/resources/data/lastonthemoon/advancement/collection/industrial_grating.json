@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_industrial_grating": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:industrial_grating"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.industrial_grating"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:industrial_grating"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.industrial_grating"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_industrial_grating"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

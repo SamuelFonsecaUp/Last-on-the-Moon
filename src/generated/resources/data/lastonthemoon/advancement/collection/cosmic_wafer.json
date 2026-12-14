@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_cosmic_wafer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:cosmic_wafer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.cosmic_wafer"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:cosmic_wafer"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.cosmic_wafer"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_cosmic_wafer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

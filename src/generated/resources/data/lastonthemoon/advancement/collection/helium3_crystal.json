@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_helium3_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:helium3_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.helium3_crystal"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:helium3_crystal"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.helium3_crystal"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_helium3_crystal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

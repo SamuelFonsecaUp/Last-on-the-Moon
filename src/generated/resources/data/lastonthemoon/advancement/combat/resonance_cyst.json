@@ -1,0 +1,48 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "kill_resonance_cyst": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lastonthemoon:resonance_cyst"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.kill.desc",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.resonance_cyst"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.kill.title",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.resonance_cyst"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "kill_resonance_cyst"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

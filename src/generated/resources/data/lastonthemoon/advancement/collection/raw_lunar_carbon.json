@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_raw_lunar_carbon": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:raw_lunar_carbon"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.raw_lunar_carbon"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:raw_lunar_carbon"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.raw_lunar_carbon"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_lunar_carbon"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

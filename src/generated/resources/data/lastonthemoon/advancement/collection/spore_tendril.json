@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_spore_tendril": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:spore_tendril"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.spore_tendril"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:spore_tendril"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.spore_tendril"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_spore_tendril"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

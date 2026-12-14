@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_titanium_iron_alloy_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:titanium_iron_alloy_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.titanium_iron_alloy_ingot"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:titanium_iron_alloy_ingot"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.titanium_iron_alloy_ingot"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_titanium_iron_alloy_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

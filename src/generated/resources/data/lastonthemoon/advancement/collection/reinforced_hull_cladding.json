@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_reinforced_hull_cladding": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:reinforced_hull_cladding"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.reinforced_hull_cladding"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.reinforced_hull_cladding"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_reinforced_hull_cladding"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

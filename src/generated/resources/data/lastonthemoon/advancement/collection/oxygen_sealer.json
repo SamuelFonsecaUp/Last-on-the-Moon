@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_oxygen_sealer": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:oxygen_sealer"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.oxygen_sealer"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:oxygen_sealer"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.oxygen_sealer"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_oxygen_sealer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

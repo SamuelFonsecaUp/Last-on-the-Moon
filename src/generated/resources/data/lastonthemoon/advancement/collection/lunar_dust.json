@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.lunar_dust"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_dust"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.lunar_dust"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_dust"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

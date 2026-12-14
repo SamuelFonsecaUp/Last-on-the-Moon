@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_corrupted_regolith": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:corrupted_regolith"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.corrupted_regolith"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:corrupted_regolith"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.corrupted_regolith"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_corrupted_regolith"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

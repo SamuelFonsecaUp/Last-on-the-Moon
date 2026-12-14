@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_scrap_metal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:scrap_metal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.scrap_metal"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:scrap_metal"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.scrap_metal"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_scrap_metal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

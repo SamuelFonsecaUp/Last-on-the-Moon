@@ -1,0 +1,354 @@
+{
+	id: "6A0A190EC8897091"
+	group: "81B6A57DEDA76992"
+	order_index: 1
+	filename: "02_suporte_vida_eva"
+	title: "2. Suporte de Vida & Base"
+	icon: "lastonthemoon:oxygen_sealer"
+	default_quest_shape: "rsquare"
+	quests: [
+		{
+			id: "B6803A9980F5B93D"
+			icon: "lastonthemoon:basic_eva_helmet"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Capacete EVA Tier 1"
+			description: ["Ativa o visor tático e HUD."]
+			x: -3.0d
+			y: 0.0d
+			tasks: [{
+				id: "E528DB1350B25A91"
+				item: "lastonthemoon:basic_eva_helmet"
+				type: "item"
+			}]
+		}
+		{
+			id: "9788C99F4F65D7E0"
+			icon: "lastonthemoon:basic_eva_chestplate"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Peitoral EVA Tier 1"
+			description: ["Suporta tanques de O2 e módulos."]
+			x: -1.5d
+			y: 0.0d
+			tasks: [{
+				id: "620D8C38F851868E"
+				item: "lastonthemoon:basic_eva_chestplate"
+				type: "item"
+			}]
+		}
+		{
+			id: "81EAF8EAAA2CC32E"
+			icon: "lastonthemoon:basic_eva_leggings"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Calças EVA Tier 1"
+			x: 0.0d
+			y: 0.0d
+			tasks: [{
+				id: "A2E63CF7674D5124"
+				item: "lastonthemoon:basic_eva_leggings"
+				type: "item"
+			}]
+		}
+		{
+			id: "A2AA6FCBCDC5338E"
+			icon: "lastonthemoon:basic_eva_boots"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Botas EVA Tier 1"
+			x: 1.5d
+			y: 0.0d
+			tasks: [{
+				id: "C356AB41AA44BD2A"
+				item: "lastonthemoon:basic_eva_boots"
+				type: "item"
+			}]
+		}
+		{
+			id: "1CD2D94618CA9DA9"
+			icon: "lastonthemoon:oxygen_tank_basic"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tanque de O2 Básico"
+			x: -3.0d
+			y: 1.5d
+			tasks: [{
+				id: "A4D9FDFF4CE81795"
+				item: "lastonthemoon:oxygen_tank_basic"
+				type: "item"
+			}]
+		}
+		{
+			id: "EDABB5678B9435F5"
+			icon: "lastonthemoon:oxygen_tank_tier2"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tanque de O2 Tier 2"
+			dependencies: ["1CD2D94618CA9DA9"]
+			x: -1.5d
+			y: 1.5d
+			tasks: [{
+				id: "6F72276B8EF18521"
+				item: "lastonthemoon:oxygen_tank_tier2"
+				type: "item"
+			}]
+		}
+		{
+			id: "2C3320783C415582"
+			icon: "lastonthemoon:oxygen_tank_tier3"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tanque de O2 Tier 3"
+			dependencies: ["EDABB5678B9435F5"]
+			x: 0.0d
+			y: 1.5d
+			tasks: [{
+				id: "B0D5802B22E9971A"
+				item: "lastonthemoon:oxygen_tank_tier3"
+				type: "item"
+			}]
+		}
+		{
+			id: "6B76F36D9FB674AA"
+			icon: "lastonthemoon:oxygen_tank_tier4"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tanque de O2 Tier 4"
+			dependencies: ["2C3320783C415582"]
+			x: 1.5d
+			y: 1.5d
+			tasks: [{
+				id: "62F3931A932A0E73"
+				item: "lastonthemoon:oxygen_tank_tier4"
+				type: "item"
+			}]
+		}
+		{
+			id: "FC8B07A8C257325C"
+			icon: "lastonthemoon:oxygen_tank_eternal"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tanque de O2 Eterno"
+			dependencies: ["6B76F36D9FB674AA"]
+			x: 3.0d
+			y: 1.5d
+			tasks: [{
+				id: "D2051C64CBC0ECAE"
+				item: "lastonthemoon:oxygen_tank_eternal"
+				type: "item"
+			}]
+		}
+		{
+			id: "C0EC24F4A00A9250"
+			icon: "lastonthemoon:rebreather_module"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Módulo Respiratório"
+			x: -3.0d
+			y: 3.0d
+			tasks: [{
+				id: "7ED7010AEF7DD980"
+				item: "lastonthemoon:rebreather_module"
+				type: "item"
+			}]
+		}
+		{
+			id: "5B012A139ADC90D1"
+			icon: "lastonthemoon:visor_lamp_module"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Módulo Lanterna Tática"
+			x: -1.5d
+			y: 3.0d
+			tasks: [{
+				id: "F3038F20C029CE4B"
+				item: "lastonthemoon:visor_lamp_module"
+				type: "item"
+			}]
+		}
+		{
+			id: "B9A6E77C03283FBD"
+			icon: "lastonthemoon:grav_damper_module"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Estabilizador de Impacto"
+			x: 0.0d
+			y: 3.0d
+			tasks: [{
+				id: "485A2E39D59A645F"
+				item: "lastonthemoon:grav_damper_module"
+				type: "item"
+			}]
+		}
+		{
+			id: "52841A29DF52F419"
+			icon: "lastonthemoon:seismic_ping_module"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Módulo Sensor Sísmico"
+			x: 1.5d
+			y: 3.0d
+			tasks: [{
+				id: "FA4618B508D7329E"
+				item: "lastonthemoon:seismic_ping_module"
+				type: "item"
+			}]
+		}
+		{
+			id: "043DDD835921D642"
+			icon: "lastonthemoon:scanner_module"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Módulo Scanner Tático"
+			x: 3.0d
+			y: 3.0d
+			tasks: [{
+				id: "1075008E17C06AD3"
+				item: "lastonthemoon:scanner_module"
+				type: "item"
+			}]
+		}
+		{
+			id: "A5D10E4E3D5AEC47"
+			icon: "lastonthemoon:oxygen_sealer"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Selador de Oxigênio"
+			description: ["Pressuriza salas fechadas."]
+			x: -3.0d
+			y: -1.5d
+			tasks: [{
+				id: "53DF80646E89A53F"
+				item: "lastonthemoon:oxygen_sealer"
+				type: "item"
+			}]
+		}
+		{
+			id: "74EFF36FF1252D26"
+			icon: "lastonthemoon:spaceship_airlock_door"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Porta Automática da Nave"
+			x: -1.5d
+			y: -1.5d
+			tasks: [{
+				id: "1F0DAA4CAA5F92DC"
+				item: "lastonthemoon:spaceship_airlock_door"
+				type: "item"
+			}]
+		}
+		{
+			id: "52E46B9B7C851949"
+			icon: "lastonthemoon:hull_plating_white"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Chapa de Casco Branca"
+			x: 0.0d
+			y: -1.5d
+			tasks: [{
+				id: "133616A1FEAB613E"
+				item: "lastonthemoon:hull_plating_white"
+				type: "item"
+			}]
+		}
+		{
+			id: "1F919B080A4FE886"
+			icon: "lastonthemoon:hull_plating_dark"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Chapa de Casco Escura"
+			x: 1.5d
+			y: -1.5d
+			tasks: [{
+				id: "AC88C3D97A9CFA47"
+				item: "lastonthemoon:hull_plating_dark"
+				type: "item"
+			}]
+		}
+		{
+			id: "792EE721B2443B9B"
+			icon: "lastonthemoon:reinforced_hull_cladding"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Revestimento Reforçado"
+			x: 3.0d
+			y: -1.5d
+			tasks: [{
+				id: "8FCB1AC16CD6F6D0"
+				item: "lastonthemoon:reinforced_hull_cladding"
+				type: "item"
+			}]
+		}
+		{
+			id: "6AD86B52E708F9F1"
+			icon: "lastonthemoon:hazard_stripe_block"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Bloco Faixa de Alerta"
+			x: 4.5d
+			y: -1.5d
+			tasks: [{
+				id: "CBDF9D331A1FD9BB"
+				item: "lastonthemoon:hazard_stripe_block"
+				type: "item"
+			}]
+		}
+		{
+			id: "9411D88038AAB7D5"
+			icon: "lastonthemoon:industrial_grating"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Grade Metálica Industrial"
+			x: 0.0d
+			y: -3.0d
+			tasks: [{
+				id: "9A7C3470BC7190B1"
+				item: "lastonthemoon:industrial_grating"
+				type: "item"
+			}]
+		}
+		{
+			id: "A873C3CD340B3957"
+			icon: "lastonthemoon:bulkhead_ribbed_pillar"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pilar Estrutural"
+			x: 1.5d
+			y: -3.0d
+			tasks: [{
+				id: "811C1443A0725F48"
+				item: "lastonthemoon:bulkhead_ribbed_pillar"
+				type: "item"
+			}]
+		}
+		{
+			id: "89831F12544E049E"
+			icon: "lastonthemoon:lunar_light_panel"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Painel de Luz LED Lunar"
+			x: 3.0d
+			y: -3.0d
+			tasks: [{
+				id: "96C1BA8F9C5C12B7"
+				item: "lastonthemoon:lunar_light_panel"
+				type: "item"
+			}]
+		}
+		{
+			id: "20001750222CC7A8"
+			icon: "lastonthemoon:lunar_glass"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Vidro Lunar Reforçado"
+			x: 4.5d
+			y: -3.0d
+			tasks: [{
+				id: "20D7344C287C08FF"
+				item: "lastonthemoon:lunar_glass"
+				type: "item"
+			}]
+		}
+	]
+}

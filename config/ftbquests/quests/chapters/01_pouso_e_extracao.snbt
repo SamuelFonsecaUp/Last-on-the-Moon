@@ -1,0 +1,436 @@
+{
+	id: "4B974CDE81E67FE7"
+	group: "81B6A57DEDA76992"
+	order_index: 0
+	filename: "01_pouso_e_extracao"
+	title: "1. Pouso, Terreno & Garras"
+	icon: "lastonthemoon:extraction_claw_tier1"
+	default_quest_shape: "rsquare"
+	quests: [
+		{
+			id: "0DF76180D7136B59"
+			icon: "lastonthemoon:lunar_regolith"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Regolito Lunar"
+			description: ["Solo lunar primário da cratera."]
+			x: -4.0d
+			y: 0.0d
+			tasks: [{
+				id: "E44BD07039D61E00"
+				item: "lastonthemoon:lunar_regolith"
+				type: "item"
+			}]
+		}
+		{
+			id: "FAADDE15D03EED3F"
+			icon: "lastonthemoon:lunar_basalt"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Basalto Lunar"
+			description: ["Rocha vulcânica lunar."]
+			x: -2.5d
+			y: 0.0d
+			tasks: [{
+				id: "F504A09F7F85E2E4"
+				item: "lastonthemoon:lunar_basalt"
+				type: "item"
+			}]
+		}
+		{
+			id: "041E37467993EE5C"
+			icon: "lastonthemoon:lunar_cobblestone"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pedregulho Lunar"
+			description: ["Base para ferramentas e fornalhas."]
+			x: -1.0d
+			y: 0.0d
+			tasks: [{
+				id: "FF4EBDDAC12B0882"
+				item: "lastonthemoon:lunar_cobblestone"
+				type: "item"
+			}]
+		}
+		{
+			id: "C0CDDC5860A78843"
+			icon: "lastonthemoon:polished_lunar_basalt"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Basalto Polido"
+			x: -1.0d
+			y: 1.5d
+			tasks: [{
+				id: "53D958A2B2324C11"
+				item: "lastonthemoon:polished_lunar_basalt"
+				type: "item"
+			}]
+		}
+		{
+			id: "452D08304E37B532"
+			icon: "lastonthemoon:lunar_basalt_bricks"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tijolos de Basalto"
+			x: 0.5d
+			y: 1.5d
+			tasks: [{
+				id: "50596C8CEF3F1F51"
+				item: "lastonthemoon:lunar_basalt_bricks"
+				type: "item"
+			}]
+		}
+		{
+			id: "B1AFFF1EB12A939F"
+			icon: "lastonthemoon:cracked_lunar_basalt_bricks"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tijolos Rachados"
+			x: 2.0d
+			y: 1.5d
+			tasks: [{
+				id: "458AB5CD6509AEBA"
+				item: "lastonthemoon:cracked_lunar_basalt_bricks"
+				type: "item"
+			}]
+		}
+		{
+			id: "62DC0D5B99D8CBEA"
+			icon: "lastonthemoon:lunar_ice"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Gelo Lunar"
+			description: ["Fonte de água e hidrogênio."]
+			x: -2.5d
+			y: 1.5d
+			tasks: [{
+				id: "52771DCD053D5A98"
+				item: "lastonthemoon:lunar_ice"
+				type: "item"
+			}]
+		}
+		{
+			id: "45BA10B4E1D1BF2F"
+			icon: "lastonthemoon:lunar_ice_shard"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Estilhaço de Gelo"
+			x: -2.5d
+			y: 3.0d
+			tasks: [{
+				id: "10D11FC4E43B0194"
+				item: "lastonthemoon:lunar_ice_shard"
+				type: "item"
+			}]
+		}
+		{
+			id: "D326794505056876"
+			icon: "lastonthemoon:selenite_soil"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Solo de Selenita"
+			x: -4.0d
+			y: 1.5d
+			tasks: [{
+				id: "5EF471097EF954C1"
+				item: "lastonthemoon:selenite_soil"
+				type: "item"
+			}]
+		}
+		{
+			id: "B91D6903B51C6138"
+			icon: "lastonthemoon:geothermal_vent"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Fissura Geotérmica"
+			x: -4.0d
+			y: 3.0d
+			tasks: [{
+				id: "255125C85A255505"
+				item: "lastonthemoon:geothermal_vent"
+				type: "item"
+			}]
+		}
+		{
+			id: "6F8F67BF9BDAEC1D"
+			icon: "lastonthemoon:scrap_block"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Bloco de Sucata"
+			description: ["Destroços compactados da nave."]
+			x: 0.5d
+			y: 0.0d
+			tasks: [{
+				id: "00C182C25FD305CA"
+				item: "lastonthemoon:scrap_block"
+				type: "item"
+			}]
+		}
+		{
+			id: "C26FB38651822814"
+			icon: "lastonthemoon:scrap_metal"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Sucata Metálica"
+			description: ["Recurso essencial de reparo e montagem."]
+			x: 2.0d
+			y: 0.0d
+			tasks: [{
+				id: "D679595306AD7BDD"
+				item: "lastonthemoon:scrap_metal"
+				type: "item"
+			}]
+		}
+		{
+			id: "E66EC685CC9A5F61"
+			icon: "lastonthemoon:damaged_thruster"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Propulsor Danificado"
+			x: 3.5d
+			y: 0.0d
+			tasks: [{
+				id: "165A2DB7573903A1"
+				item: "lastonthemoon:damaged_thruster"
+				type: "item"
+			}]
+		}
+		{
+			id: "4F442B847DC3A87D"
+			icon: "lastonthemoon:drone_battery"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Bateria de Sonda"
+			x: 5.0d
+			y: 0.0d
+			tasks: [{
+				id: "FFF6996663EEA9CD"
+				item: "lastonthemoon:drone_battery"
+				type: "item"
+			}]
+		}
+		{
+			id: "E321A3AC1CAA894C"
+			icon: "lastonthemoon:emergency_locker"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Armário de Emergência"
+			description: ["Único armazenamento de 108 slots."]
+			x: 2.0d
+			y: -1.5d
+			tasks: [{
+				id: "48B854A66AE13806"
+				item: "lastonthemoon:emergency_locker"
+				type: "item"
+			}]
+		}
+		{
+			id: "6BBA81416E8834FC"
+			icon: "lastonthemoon:extraction_claw_tier1"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Garra Extratora Tier 1"
+			description: ["Coleta rochas e minérios primários."]
+			x: -4.0d
+			y: -2.0d
+			tasks: [{
+				id: "DF0F786A5CDEDC65"
+				item: "lastonthemoon:extraction_claw_tier1"
+				type: "item"
+			}]
+		}
+		{
+			id: "0639C42967419876"
+			icon: "lastonthemoon:extraction_claw_tier2"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Garra Extratora Tier 2"
+			description: ["Libera ilmenita, titânio e flora."]
+			dependencies: ["6BBA81416E8834FC"]
+			x: -2.5d
+			y: -2.0d
+			tasks: [{
+				id: "79DE38C8B31CA418"
+				item: "lastonthemoon:extraction_claw_tier2"
+				type: "item"
+			}]
+		}
+		{
+			id: "6476ABB804B72037"
+			icon: "lastonthemoon:extraction_claw_tier3"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Garra Extratora Tier 3"
+			description: ["Libera Hélio-3 e placas de casco."]
+			dependencies: ["0639C42967419876"]
+			x: -1.0d
+			y: -2.0d
+			tasks: [{
+				id: "2CDDC9D032605FB9"
+				item: "lastonthemoon:extraction_claw_tier3"
+				type: "item"
+			}]
+		}
+		{
+			id: "0B6C40F4459601A8"
+			icon: "lastonthemoon:extraction_claw_tier4"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Garra Extratora Tier 4"
+			description: ["Libera solo e biomassa corrompida."]
+			dependencies: ["6476ABB804B72037"]
+			x: 0.5d
+			y: -2.0d
+			tasks: [{
+				id: "2877BE3CEF95E9ED"
+				item: "lastonthemoon:extraction_claw_tier4"
+				type: "item"
+			}]
+		}
+		{
+			id: "92376A356662E514"
+			icon: "lastonthemoon:extraction_claw_tier5"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Garra Extratora Tier 5"
+			description: ["Libera cristais carmesim e colmeia."]
+			dependencies: ["0B6C40F4459601A8"]
+			x: 2.0d
+			y: -2.0d
+			tasks: [{
+				id: "CE23D8D43E59BF21"
+				item: "lastonthemoon:extraction_claw_tier5"
+				type: "item"
+			}]
+		}
+		{
+			id: "44312493F144A4B3"
+			icon: "lastonthemoon:extraction_claw_tier6"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Garra Extratora Tier 6"
+			description: ["Extração total de máquinas."]
+			dependencies: ["92376A356662E514"]
+			x: 3.5d
+			y: -2.0d
+			tasks: [{
+				id: "60A9650CF35F2F9D"
+				item: "lastonthemoon:extraction_claw_tier6"
+				type: "item"
+			}]
+		}
+		{
+			id: "72D9EEB415B7074D"
+			icon: "lastonthemoon:lunar_log"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Tronco Lunar"
+			x: -4.0d
+			y: 4.5d
+			tasks: [{
+				id: "C91A5F7BB6396C92"
+				item: "lastonthemoon:lunar_log"
+				type: "item"
+			}]
+		}
+		{
+			id: "648CF581DC56E861"
+			icon: "lastonthemoon:lunar_leaves"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Folhas Lunares"
+			x: -2.5d
+			y: 4.5d
+			tasks: [{
+				id: "F6E808CFB212D7AC"
+				item: "lastonthemoon:lunar_leaves"
+				type: "item"
+			}]
+		}
+		{
+			id: "CAFB8AB1109E6A1F"
+			icon: "lastonthemoon:lunar_moss"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Musgo Lunar"
+			x: -1.0d
+			y: 4.5d
+			tasks: [{
+				id: "D632D1DFA876743B"
+				item: "lastonthemoon:lunar_moss"
+				type: "item"
+			}]
+		}
+		{
+			id: "C95FC1676A57CC78"
+			icon: "lastonthemoon:oxygen_fern"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Samambaia Oxigenadora"
+			description: ["Gera oxigênio passivo em cavernas."]
+			x: 0.5d
+			y: 4.5d
+			tasks: [{
+				id: "B4D10483D9FB9FBD"
+				item: "lastonthemoon:oxygen_fern"
+				type: "item"
+			}]
+		}
+		{
+			id: "4E112C9667E6383D"
+			icon: "lastonthemoon:spore_lantern_mushroom"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cogumelo Lanterna"
+			x: 2.0d
+			y: 4.5d
+			tasks: [{
+				id: "D67B136829880732"
+				item: "lastonthemoon:spore_lantern_mushroom"
+				type: "item"
+			}]
+		}
+		{
+			id: "004B84DA40695B3F"
+			icon: "lastonthemoon:glowing_selenite_vines"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cipós de Selenita"
+			x: 3.5d
+			y: 4.5d
+			tasks: [{
+				id: "EDDBE66FBF288D14"
+				item: "lastonthemoon:glowing_selenite_vines"
+				type: "item"
+			}]
+		}
+		{
+			id: "ACB72222207A938D"
+			icon: "lastonthemoon:thermal_berry_bush"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Arbusto de Bagas Térmicas"
+			x: 5.0d
+			y: 4.5d
+			tasks: [{
+				id: "8EB50A3E624F647C"
+				item: "lastonthemoon:thermal_berry_bush"
+				type: "item"
+			}]
+		}
+		{
+			id: "9C2BC27E83397221"
+			icon: "lastonthemoon:thermal_berry"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Baga Térmica"
+			x: 6.5d
+			y: 4.5d
+			tasks: [{
+				id: "5FCDA1BDEF6F6F8B"
+				item: "lastonthemoon:thermal_berry"
+				type: "item"
+			}]
+		}
+	]
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_ice_shard": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_ice_shard"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.lunar_ice_shard"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_ice_shard"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.lunar_ice_shard"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_ice_shard"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

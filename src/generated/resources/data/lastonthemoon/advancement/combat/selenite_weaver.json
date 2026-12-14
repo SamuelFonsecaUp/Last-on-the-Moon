@@ -1,0 +1,48 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "kill_selenite_weaver": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lastonthemoon:selenite_weaver"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.kill.desc",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.selenite_weaver"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.kill.title",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.selenite_weaver"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "kill_selenite_weaver"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

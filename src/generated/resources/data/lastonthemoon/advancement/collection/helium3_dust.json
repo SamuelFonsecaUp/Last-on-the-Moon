@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_helium3_dust": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:helium3_dust"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.helium3_dust"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:helium3_dust"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.helium3_dust"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_helium3_dust"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

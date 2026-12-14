@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_refined_carbon_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:refined_carbon_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.refined_carbon_ingot"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:refined_carbon_ingot"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.refined_carbon_ingot"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_refined_carbon_ingot"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

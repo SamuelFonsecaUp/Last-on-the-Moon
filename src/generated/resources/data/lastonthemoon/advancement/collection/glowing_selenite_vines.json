@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_glowing_selenite_vines": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:glowing_selenite_vines"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.glowing_selenite_vines"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:glowing_selenite_vines"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.glowing_selenite_vines"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_glowing_selenite_vines"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

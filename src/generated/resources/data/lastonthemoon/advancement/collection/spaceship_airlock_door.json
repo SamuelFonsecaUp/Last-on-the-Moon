@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_spaceship_airlock_door": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:spaceship_airlock_door"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.spaceship_airlock_door"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:spaceship_airlock_door"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.spaceship_airlock_door"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_spaceship_airlock_door"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

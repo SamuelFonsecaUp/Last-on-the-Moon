@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_iron_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_iron_ore"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_iron_ore"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_iron_ore"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_iron_ore"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_iron_ore"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

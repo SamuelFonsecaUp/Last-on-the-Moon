@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_plasma_pistol": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:plasma_pistol"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.plasma_pistol"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:plasma_pistol"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.plasma_pistol"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_plasma_pistol"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

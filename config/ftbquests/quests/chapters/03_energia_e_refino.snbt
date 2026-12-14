@@ -1,0 +1,577 @@
+{
+	id: "0BEB8CA5CA8F759A"
+	group: "81B6A57DEDA76992"
+	order_index: 2
+	filename: "03_energia_e_refino"
+	title: "3. Energia, Refino & Máquinas"
+	icon: "lastonthemoon:upgrade_bench"
+	default_quest_shape: "rsquare"
+	quests: [
+		{
+			id: "42AC9226E941DDAE"
+			icon: "lastonthemoon:lunar_iron_ore"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Minério de Ferro Lunar"
+			x: -4.0d
+			y: -2.0d
+			tasks: [{
+				id: "75ADE32A12A11AE6"
+				item: "lastonthemoon:lunar_iron_ore"
+				type: "item"
+			}]
+		}
+		{
+			id: "FD8A27DC60923739"
+			icon: "lastonthemoon:lunar_carbon_ore"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Minério de Carbono Lunar"
+			x: -2.5d
+			y: -2.0d
+			tasks: [{
+				id: "1CE29D9826ED7CC5"
+				item: "lastonthemoon:lunar_carbon_ore"
+				type: "item"
+			}]
+		}
+		{
+			id: "D3AA4B3DEFD147A9"
+			icon: "lastonthemoon:raw_lunar_carbon"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Carbono Lunar Bruto"
+			x: -2.5d
+			y: -0.5d
+			tasks: [{
+				id: "D363AB0F890B39F6"
+				item: "lastonthemoon:raw_lunar_carbon"
+				type: "item"
+			}]
+		}
+		{
+			id: "689EEB3449A1EEE6"
+			icon: "lastonthemoon:refined_carbon_ingot"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Lingote de Carbono Refinado"
+			x: -2.5d
+			y: 1.0d
+			tasks: [{
+				id: "3E85CC3EE0AF1A20"
+				item: "lastonthemoon:refined_carbon_ingot"
+				type: "item"
+			}]
+		}
+		{
+			id: "8C4C3B5DEF942924"
+			icon: "lastonthemoon:lunar_quartz_ore"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Minério de Quartzo Lunar"
+			x: -1.0d
+			y: -2.0d
+			tasks: [{
+				id: "52222F2BD5539E15"
+				item: "lastonthemoon:lunar_quartz_ore"
+				type: "item"
+			}]
+		}
+		{
+			id: "794883EC103DA35A"
+			icon: "lastonthemoon:raw_lunar_quartz"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Quartzo Lunar Bruto"
+			x: -1.0d
+			y: -0.5d
+			tasks: [{
+				id: "016C593CDF8399D3"
+				item: "lastonthemoon:raw_lunar_quartz"
+				type: "item"
+			}]
+		}
+		{
+			id: "AC62D9452F038C8B"
+			icon: "lastonthemoon:lunar_quartz_crystal"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cristal de Quartzo Lunar"
+			x: -1.0d
+			y: 1.0d
+			tasks: [{
+				id: "7BB0B8B1AB1F3D07"
+				item: "lastonthemoon:lunar_quartz_crystal"
+				type: "item"
+			}]
+		}
+		{
+			id: "9413CD7C0C2907E5"
+			icon: "lastonthemoon:lunar_quartz_dust"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pó de Quartzo Lunar"
+			x: -1.0d
+			y: 2.5d
+			tasks: [{
+				id: "0D947DE6A848AFE4"
+				item: "lastonthemoon:lunar_quartz_dust"
+				type: "item"
+			}]
+		}
+		{
+			id: "D5FDB3C75BD9C8B8"
+			icon: "lastonthemoon:lunar_ilmenite_ore"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Minério de Ilmenita"
+			x: 0.5d
+			y: -2.0d
+			tasks: [{
+				id: "ABF82C839498D4AC"
+				item: "lastonthemoon:lunar_ilmenite_ore"
+				type: "item"
+			}]
+		}
+		{
+			id: "EE9C28E43F8599C6"
+			icon: "lastonthemoon:raw_ilmenite"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Ilmenita Bruta"
+			x: 0.5d
+			y: -0.5d
+			tasks: [{
+				id: "B5BAADFF1F981569"
+				item: "lastonthemoon:raw_ilmenite"
+				type: "item"
+			}]
+		}
+		{
+			id: "D037AF31396D1790"
+			icon: "lastonthemoon:titanium_iron_alloy_ingot"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Lingote Ferro-Titânio"
+			x: 0.5d
+			y: 1.0d
+			tasks: [{
+				id: "128FC730A9B718C8"
+				item: "lastonthemoon:titanium_iron_alloy_ingot"
+				type: "item"
+			}]
+		}
+		{
+			id: "81526E9D8189F948"
+			icon: "lastonthemoon:titanium_block"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Bloco de Titânio"
+			x: 0.5d
+			y: 2.5d
+			tasks: [{
+				id: "32BB549944513EA6"
+				item: "lastonthemoon:titanium_block"
+				type: "item"
+			}]
+		}
+		{
+			id: "390E160BB6E0747F"
+			icon: "lastonthemoon:raw_silicon"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Silício Bruto"
+			x: 2.0d
+			y: -0.5d
+			tasks: [{
+				id: "A71ACF51D465D70B"
+				item: "lastonthemoon:raw_silicon"
+				type: "item"
+			}]
+		}
+		{
+			id: "7353BC59CDE4BAAB"
+			icon: "lastonthemoon:silicon_ingot"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Lingote de Silício"
+			x: 2.0d
+			y: 1.0d
+			tasks: [{
+				id: "EC4D24BA3C4FF2A2"
+				item: "lastonthemoon:silicon_ingot"
+				type: "item"
+			}]
+		}
+		{
+			id: "AE46E57A45ECE9E7"
+			icon: "lastonthemoon:lunar_dust"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Poeira Lunar"
+			x: 3.5d
+			y: -0.5d
+			tasks: [{
+				id: "0ACC3DB3C82A77EF"
+				item: "lastonthemoon:lunar_dust"
+				type: "item"
+			}]
+		}
+		{
+			id: "1D5CEE819F308067"
+			icon: "lastonthemoon:luminescent_selenite_dust"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pó de Selenita Luminescente"
+			x: 3.5d
+			y: 1.0d
+			tasks: [{
+				id: "0DA667E5CCFEC4EB"
+				item: "lastonthemoon:luminescent_selenite_dust"
+				type: "item"
+			}]
+		}
+		{
+			id: "5B45A167391A0378"
+			icon: "lastonthemoon:lunar_filament"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Filamento Lunar"
+			x: 3.5d
+			y: 2.5d
+			tasks: [{
+				id: "D0946144B99B001D"
+				item: "lastonthemoon:lunar_filament"
+				type: "item"
+			}]
+		}
+		{
+			id: "B9766249EA771F62"
+			icon: "lastonthemoon:slag"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Escória Mineral"
+			x: 2.0d
+			y: 2.5d
+			tasks: [{
+				id: "A06946A6C7D766EE"
+				item: "lastonthemoon:slag"
+				type: "item"
+			}]
+		}
+		{
+			id: "9BA32740D27FC6FA"
+			icon: "lastonthemoon:helium3_ore"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Minério de Hélio-3"
+			x: 5.0d
+			y: -2.0d
+			tasks: [{
+				id: "5E356CC6399B882A"
+				item: "lastonthemoon:helium3_ore"
+				type: "item"
+			}]
+		}
+		{
+			id: "D885E0DB1B15ECEC"
+			icon: "lastonthemoon:helium3_dust"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pó de Hélio-3"
+			x: 5.0d
+			y: -0.5d
+			tasks: [{
+				id: "0E60539B42B36713"
+				item: "lastonthemoon:helium3_dust"
+				type: "item"
+			}]
+		}
+		{
+			id: "386D21EB31ED73A1"
+			icon: "lastonthemoon:helium3_crystal"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cristal de Hélio-3"
+			x: 5.0d
+			y: 1.0d
+			tasks: [{
+				id: "9290F88DBD07DEDB"
+				item: "lastonthemoon:helium3_crystal"
+				type: "item"
+			}]
+		}
+		{
+			id: "60134CCDDD806E56"
+			icon: "lastonthemoon:helium_3_cell"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Célula de Hélio-3"
+			x: 5.0d
+			y: 2.5d
+			tasks: [{
+				id: "AA43DE324941FB6B"
+				item: "lastonthemoon:helium_3_cell"
+				type: "item"
+			}]
+		}
+		{
+			id: "126E345584DE3115"
+			icon: "lastonthemoon:distilled_water_cell"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Célula de Água Destilada"
+			x: 6.5d
+			y: 1.0d
+			tasks: [{
+				id: "7BB26BB189EEFC23"
+				item: "lastonthemoon:distilled_water_cell"
+				type: "item"
+			}]
+		}
+		{
+			id: "F5869AF0AD47C1D8"
+			icon: "lastonthemoon:hydrogen_cell"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Célula de Hidrogênio"
+			x: 6.5d
+			y: 2.5d
+			tasks: [{
+				id: "133592D3B93A3903"
+				item: "lastonthemoon:hydrogen_cell"
+				type: "item"
+			}]
+		}
+		{
+			id: "1A61EBD154C8B08B"
+			icon: "lastonthemoon:cosmic_wafer"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Wafer Cósmico"
+			x: 6.5d
+			y: -0.5d
+			tasks: [{
+				id: "74E880D1318E116A"
+				item: "lastonthemoon:cosmic_wafer"
+				type: "item"
+			}]
+		}
+		{
+			id: "2F22765D04931A07"
+			icon: "lastonthemoon:circuit_tier_1"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Circuito Tier 1"
+			x: -4.0d
+			y: 4.5d
+			tasks: [{
+				id: "F9BCCF9A08ED0E47"
+				item: "lastonthemoon:circuit_tier_1"
+				type: "item"
+			}]
+		}
+		{
+			id: "6B1F53303A732CCC"
+			icon: "lastonthemoon:circuit_tier_2"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Circuito Tier 2"
+			dependencies: ["2F22765D04931A07"]
+			x: -2.5d
+			y: 4.5d
+			tasks: [{
+				id: "9EDA54A977E396E7"
+				item: "lastonthemoon:circuit_tier_2"
+				type: "item"
+			}]
+		}
+		{
+			id: "A625406F6977D45C"
+			icon: "lastonthemoon:circuit_tier_3"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Circuito Tier 3"
+			dependencies: ["6B1F53303A732CCC"]
+			x: -1.0d
+			y: 4.5d
+			tasks: [{
+				id: "7F55DDE846E7824D"
+				item: "lastonthemoon:circuit_tier_3"
+				type: "item"
+			}]
+		}
+		{
+			id: "E4666A670F042877"
+			icon: "lastonthemoon:circuit_tier_4"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Circuito Tier 4"
+			dependencies: ["A625406F6977D45C"]
+			x: 0.5d
+			y: 4.5d
+			tasks: [{
+				id: "018BC4D6EA52BBEB"
+				item: "lastonthemoon:circuit_tier_4"
+				type: "item"
+			}]
+		}
+		{
+			id: "8DC29FC58C0BD990"
+			icon: "lastonthemoon:circuit_tier_5"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Circuito Tier 5"
+			dependencies: ["E4666A670F042877"]
+			x: 2.0d
+			y: 4.5d
+			tasks: [{
+				id: "AA75798612583F04"
+				item: "lastonthemoon:circuit_tier_5"
+				type: "item"
+			}]
+		}
+		{
+			id: "B607D7A31105EEDA"
+			icon: "lastonthemoon:fabrication_bench"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Estação de Fabricação"
+			description: ["Multibloco 3x2x1."]
+			x: -4.0d
+			y: 6.5d
+			tasks: [{
+				id: "8164001864FDCDE1"
+				item: "lastonthemoon:fabrication_bench"
+				type: "item"
+			}]
+		}
+		{
+			id: "694A4DE2A3E87E1A"
+			icon: "lastonthemoon:upgrade_bench"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Bancada de Melhoria"
+			description: ["Evolui circuitos, garras e armas."]
+			x: -2.5d
+			y: 6.5d
+			tasks: [{
+				id: "2E1C22AA2C5EED53"
+				item: "lastonthemoon:upgrade_bench"
+				type: "item"
+			}]
+		}
+		{
+			id: "6BA3C5508E8AF5C5"
+			icon: "lastonthemoon:alloy_smelter"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Fundição de Ligas"
+			x: -1.0d
+			y: 6.5d
+			tasks: [{
+				id: "0E53D94E8F8F989C"
+				item: "lastonthemoon:alloy_smelter"
+				type: "item"
+			}]
+		}
+		{
+			id: "B4D21F8747E1800F"
+			icon: "lastonthemoon:electrolyzer"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Eletrolisador"
+			x: 0.5d
+			y: 6.5d
+			tasks: [{
+				id: "D282EE08929128EF"
+				item: "lastonthemoon:electrolyzer"
+				type: "item"
+			}]
+		}
+		{
+			id: "9162E8705EDE492C"
+			icon: "lastonthemoon:electrostatic_separator"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Separador Eletrostático"
+			x: 2.0d
+			y: 6.5d
+			tasks: [{
+				id: "63495C890F8CEDB1"
+				item: "lastonthemoon:electrostatic_separator"
+				type: "item"
+			}]
+		}
+		{
+			id: "95BAFBEE131A354D"
+			icon: "lastonthemoon:hydroponic_planter"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cultivador Hidropônico"
+			x: 3.5d
+			y: 6.5d
+			tasks: [{
+				id: "704D0F07723D8E30"
+				item: "lastonthemoon:hydroponic_planter"
+				type: "item"
+			}]
+		}
+		{
+			id: "7040CB72E5B1A981"
+			icon: "lastonthemoon:lunar_panel"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Painel Lunar"
+			x: 5.0d
+			y: 4.5d
+			tasks: [{
+				id: "F5A37EDA89D999D4"
+				item: "lastonthemoon:lunar_panel"
+				type: "item"
+			}]
+		}
+		{
+			id: "947E0D04523B5378"
+			icon: "lastonthemoon:geothermal_siphon"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Sifão Geotérmico"
+			x: 5.0d
+			y: 6.5d
+			tasks: [{
+				id: "99258709173E216C"
+				item: "lastonthemoon:geothermal_siphon"
+				type: "item"
+			}]
+		}
+		{
+			id: "C99062DC9F5268BE"
+			icon: "lastonthemoon:hydrogen_generator"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Gerador de Hidrogênio"
+			x: 6.5d
+			y: 4.5d
+			tasks: [{
+				id: "6DA518149B0CA9DC"
+				item: "lastonthemoon:hydrogen_generator"
+				type: "item"
+			}]
+		}
+		{
+			id: "2C6FC563EA016E11"
+			icon: "lastonthemoon:cosmic_collector"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Coletor Cósmico"
+			x: 6.5d
+			y: 6.5d
+			tasks: [{
+				id: "CED8F2DB3915EFB5"
+				item: "lastonthemoon:cosmic_collector"
+				type: "item"
+			}]
+		}
+	]
+}

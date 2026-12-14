@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_thermal_berry": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:thermal_berry"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.thermal_berry"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:thermal_berry"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.thermal_berry"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_thermal_berry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

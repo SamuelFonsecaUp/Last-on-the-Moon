@@ -1,0 +1,362 @@
+{
+	id: "2AE7B876A4073754"
+	group: "81B6A57DEDA76992"
+	order_index: 3
+	filename: "04_arsenal_e_corrupcao"
+	title: "4. Arsenal & Corrupção Carmesim"
+	icon: "lastonthemoon:plasma_rifle"
+	default_quest_shape: "rsquare"
+	quests: [
+		{
+			id: "1831EB9C7269C910"
+			icon: "lastonthemoon:plasma_pistol"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pistola de Plasma"
+			description: ["Arma tática FE com mira Red Dot 1x."]
+			x: -3.0d
+			y: -2.0d
+			tasks: [{
+				id: "29FDC8304AC4CEDC"
+				item: "lastonthemoon:plasma_pistol"
+				type: "item"
+			}]
+		}
+		{
+			id: "EFADE50EE3985996"
+			icon: "lastonthemoon:plasma_rifle"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Rifle de Plasma"
+			description: ["Modos Automático e Perfurante."]
+			dependencies: ["1831EB9C7269C910"]
+			x: -1.5d
+			y: -2.0d
+			tasks: [{
+				id: "0AD1C429371F6B7B"
+				item: "lastonthemoon:plasma_rifle"
+				type: "item"
+			}]
+		}
+		{
+			id: "3FD26C9232823627"
+			icon: "lastonthemoon:crimson_shard"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cristal Vermelho Instável"
+			x: 0.5d
+			y: -2.0d
+			tasks: [{
+				id: "03A7694B9755DC09"
+				item: "lastonthemoon:crimson_shard"
+				type: "item"
+			}]
+		}
+		{
+			id: "C32E5F9117B4F91D"
+			icon: "lastonthemoon:crimson_rtg_generator"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Gerador RTG Carmesim"
+			dependencies: ["3FD26C9232823627"]
+			x: 2.0d
+			y: -2.0d
+			tasks: [{
+				id: "F7352C6F0B94F078"
+				item: "lastonthemoon:crimson_rtg_generator"
+				type: "item"
+			}]
+		}
+		{
+			id: "13959BA428CE8B30"
+			icon: "lastonthemoon:corrupted_lunar_regolith"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Regolito Corrompido"
+			x: -3.0d
+			y: 0.0d
+			tasks: [{
+				id: "6C6569C5F216F788"
+				item: "lastonthemoon:corrupted_lunar_regolith"
+				type: "item"
+			}]
+		}
+		{
+			id: "BCE50874AA30C8DA"
+			icon: "lastonthemoon:corrupted_lunar_basalt"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Basalto Corrompido"
+			x: -1.5d
+			y: 0.0d
+			tasks: [{
+				id: "2DC4634269E8904D"
+				item: "lastonthemoon:corrupted_lunar_basalt"
+				type: "item"
+			}]
+		}
+		{
+			id: "D1A9F108EBD250AF"
+			icon: "lastonthemoon:corrupted_lunar_ice"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Gelo Corrompido"
+			x: 0.0d
+			y: 0.0d
+			tasks: [{
+				id: "AAC1D6B505394FD6"
+				item: "lastonthemoon:corrupted_lunar_ice"
+				type: "item"
+			}]
+		}
+		{
+			id: "F06C3AAEC42431F8"
+			icon: "lastonthemoon:corrupted_regolith"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Regolito da Cratera"
+			x: 1.5d
+			y: 0.0d
+			tasks: [{
+				id: "2A05D53B2ED06B71"
+				item: "lastonthemoon:corrupted_regolith"
+				type: "item"
+			}]
+		}
+		{
+			id: "6E731D31AE28E0FB"
+			icon: "lastonthemoon:crimson_biomass_block"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Biomassa Carmesim"
+			x: 3.0d
+			y: 0.0d
+			tasks: [{
+				id: "4295032B41A776AD"
+				item: "lastonthemoon:crimson_biomass_block"
+				type: "item"
+			}]
+		}
+		{
+			id: "CB9F99B2B67D351E"
+			icon: "lastonthemoon:infested_anorthosite"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Anortosito Infestado"
+			x: 4.5d
+			y: 0.0d
+			tasks: [{
+				id: "5F280D7026F6ED6A"
+				item: "lastonthemoon:infested_anorthosite"
+				type: "item"
+			}]
+		}
+		{
+			id: "F55EA851042AE7D7"
+			icon: "lastonthemoon:spore_tendril"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Gavinhas de Esporos"
+			x: -3.0d
+			y: 1.5d
+			tasks: [{
+				id: "90AFA6976739F75B"
+				item: "lastonthemoon:spore_tendril"
+				type: "item"
+			}]
+		}
+		{
+			id: "91EDD4009C4ADEB5"
+			icon: "lastonthemoon:crimson_spore_pod"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Cápsula de Esporos"
+			x: -1.5d
+			y: 1.5d
+			tasks: [{
+				id: "43DE3B6F9C2AC44A"
+				item: "lastonthemoon:crimson_spore_pod"
+				type: "item"
+			}]
+		}
+		{
+			id: "AC4BE5AC63E1EA62"
+			icon: "lastonthemoon:pulsing_spore_cap"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Chapéu Pulsante"
+			x: 0.0d
+			y: 1.5d
+			tasks: [{
+				id: "746896C91B273303"
+				item: "lastonthemoon:pulsing_spore_cap"
+				type: "item"
+			}]
+		}
+		{
+			id: "9C795E6A9969FE9D"
+			icon: "lastonthemoon:crimson_vein_mesh"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Malha Venosa Carmesim"
+			x: 1.5d
+			y: 1.5d
+			tasks: [{
+				id: "3D742A343B3101EF"
+				item: "lastonthemoon:crimson_vein_mesh"
+				type: "item"
+			}]
+		}
+		{
+			id: "C4FB0314E76A122A"
+			icon: "lastonthemoon:crimson_crystalline_spikes"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Espinhos Cristalinos"
+			x: 3.0d
+			y: 1.5d
+			tasks: [{
+				id: "1EACAAB098DAF881"
+				item: "lastonthemoon:crimson_crystalline_spikes"
+				type: "item"
+			}]
+		}
+		{
+			id: "801D027309B0F931"
+			icon: "lastonthemoon:corrupted_hive_pillar"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Pilar da Colmeia"
+			x: 4.5d
+			y: 1.5d
+			tasks: [{
+				id: "25051CD0DADE1512"
+				item: "lastonthemoon:corrupted_hive_pillar"
+				type: "item"
+			}]
+		}
+		{
+			id: "775A2BA215987433"
+			icon: "lastonthemoon:spore_geyser"
+			shape: "rsquare"
+			size: 1.0d
+			title: "Gêiser de Esporos"
+			x: 6.0d
+			y: 1.5d
+			tasks: [{
+				id: "B1661CE2DCC1195F"
+				item: "lastonthemoon:spore_geyser"
+				type: "item"
+			}]
+		}
+		{
+			id: "D1F6799C6B1EC56B"
+			icon: "lastonthemoon:lunar_crawler_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Rastejador Lunar"
+			description: ["Elimine 1 Rastejador Lunar."]
+			x: -3.0d
+			y: 3.5d
+			tasks: [{
+				id: "8428407FCE7005AA"
+				entity: "lastonthemoon:lunar_crawler"
+				type: "kill"
+				value: 1L
+			}]
+		}
+		{
+			id: "22E3313533A482DC"
+			icon: "lastonthemoon:resonance_cyst_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Cisto Ressonante"
+			description: ["Elimine 1 Cisto Ressonante."]
+			x: -1.5d
+			y: 3.5d
+			tasks: [{
+				id: "65E787BD6C225F7A"
+				entity: "lastonthemoon:resonance_cyst"
+				type: "kill"
+				value: 1L
+			}]
+		}
+		{
+			id: "62E43C0E5C9BD418"
+			icon: "lastonthemoon:corrupted_drill_drone_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Sonda Perfuradora"
+			description: ["Elimine 1 Sonda Perfuradora Corrompida."]
+			x: 0.0d
+			y: 3.5d
+			tasks: [{
+				id: "8EE1BDB3CDDA5298"
+				entity: "lastonthemoon:corrupted_drill_drone"
+				type: "kill"
+				value: 1L
+			}]
+		}
+		{
+			id: "1B040DBBEAD8B36C"
+			icon: "lastonthemoon:anorthosite_tortoise_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Tartaruga de Anortosito"
+			description: ["Use o modo Perfurante do Rifle!"]
+			x: 1.5d
+			y: 3.5d
+			tasks: [{
+				id: "8720ED30336B747B"
+				entity: "lastonthemoon:anorthosite_tortoise"
+				type: "kill"
+				value: 1L
+			}]
+		}
+		{
+			id: "0AC91AC1D848F91D"
+			icon: "lastonthemoon:selene_moth_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Mariposa Selene"
+			x: 3.0d
+			y: 3.5d
+			tasks: [{
+				id: "37D8814148CC053D"
+				entity: "lastonthemoon:selene_moth"
+				type: "kill"
+				value: 1L
+			}]
+		}
+		{
+			id: "3B7E8460305ED59B"
+			icon: "lastonthemoon:selenite_weaver_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Tecelã de Selenita"
+			x: 4.5d
+			y: 3.5d
+			tasks: [{
+				id: "1A9C5E4BF32A34BD"
+				entity: "lastonthemoon:selenite_weaver"
+				type: "kill"
+				value: 1L
+			}]
+		}
+		{
+			id: "6B7F2D721704D185"
+			icon: "lastonthemoon:spore_lure_spawn_egg"
+			shape: "diamond"
+			size: 1.2d
+			title: "Abater Isca de Esporos"
+			x: 6.0d
+			y: 3.5d
+			tasks: [{
+				id: "7DBF886CCC4FE0DF"
+				entity: "lastonthemoon:spore_lure"
+				type: "kill"
+				value: 1L
+			}]
+		}
+	]
+}

@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_hydrogen_cell": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:hydrogen_cell"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.hydrogen_cell"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:hydrogen_cell"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.hydrogen_cell"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_hydrogen_cell"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

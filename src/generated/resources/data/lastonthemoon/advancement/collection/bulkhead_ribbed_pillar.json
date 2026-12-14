@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_bulkhead_ribbed_pillar": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:bulkhead_ribbed_pillar"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.bulkhead_ribbed_pillar"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:bulkhead_ribbed_pillar"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.bulkhead_ribbed_pillar"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_bulkhead_ribbed_pillar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

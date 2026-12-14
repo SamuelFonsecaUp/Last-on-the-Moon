@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_lunar_ice": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:lunar_ice"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_ice"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:lunar_ice"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "block.lastonthemoon.lunar_ice"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_lunar_ice"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

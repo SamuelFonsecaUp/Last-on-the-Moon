@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_basic_eva_boots": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:basic_eva_boots"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.basic_eva_boots"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:basic_eva_boots"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.basic_eva_boots"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_basic_eva_boots"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
