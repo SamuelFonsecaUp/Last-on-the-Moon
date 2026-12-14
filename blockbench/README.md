@@ -7,7 +7,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 - `blockbench/electrolyzer/` — Eletrolisador (`electrolyzer.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/electrostatic_separator/` — Separador Eletrostático (`electrostatic_separator.bbmodel`, `electrostatic_separator_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/emergency_locker/` — Armário de Emergência (`emergency_cabinet.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmask)
-- `blockbench/extraction_claw/` — Garra Extratora Tiers 1 a 6 (`extraction_claw_tier1.json` + texturas `tier1`..`tier6`)
+- `blockbench/extraction_claw/` — Garra Extratora Tiers 1 a 6 (`extraction_claw_tier1..6.bbmodel`, `.json`, `.png` e `_glowmask.png`)
 - `blockbench/fabrication_bench/` — Estação de Fabricação 3x2x1 (`fabrication_bench.bbmodel`, `.geo.json`, `.animation.json`, texturas)
 - `blockbench/oxygen_sealer/` — Selador de Oxigênio (`oxygen_sealer.bbmodel`, `oxygen_sealer_pressurizing.bbmodel`, `oxygen_sealer_unsealed.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/plasma_pistol/` — Pistola de Plasma (`plasma_pistol.bbmodel`, `.json`, `.png`)
