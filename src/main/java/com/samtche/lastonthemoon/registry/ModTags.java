@@ -22,6 +22,7 @@ public final class ModTags {
     public static final class Blocks {
         public static final TagKey<Block> CORRUPTION_SOURCES = tag("corruption_sources");
         public static final TagKey<Block> BLUE_ENERGY_SOURCES = tag("blue_energy_sources");
+        public static final TagKey<Block> CLAW_TIER_1_MINEABLE = tag("claw_tier_1_mineable");
 
         private Blocks() {
         }

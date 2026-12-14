@@ -170,5 +170,19 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.TITANIUM_BLOCK.get());
         tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/titanium")))
                 .add(ModBlocks.TITANIUM_BLOCK.get());
+
+        tag(ModTags.Blocks.CLAW_TIER_1_MINEABLE)
+                .add(ModBlocks.LUNAR_REGOLITH.get())
+                .add(ModBlocks.LUNAR_BASALT.get())
+                .add(ModBlocks.LUNAR_COBBLESTONE.get())
+                .add(ModBlocks.POLISHED_LUNAR_BASALT.get())
+                .add(ModBlocks.LUNAR_BASALT_BRICKS.get())
+                .add(ModBlocks.CRACKED_LUNAR_BASALT_BRICKS.get())
+                .add(ModBlocks.LUNAR_IRON_ORE.get())
+                .add(ModBlocks.LUNAR_CARBON_ORE.get())
+                .add(ModBlocks.LUNAR_QUARTZ_ORE.get())
+                .add(ModBlocks.LUNAR_ICE.get())
+                .add(ModBlocks.SCRAP_BLOCK.get())
+                .add(ModBlocks.SELENITE_SOIL.get());
     }
 }

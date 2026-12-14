@@ -2,10 +2,12 @@ package com.samtche.lastonthemoon.item;
 
 import com.samtche.lastonthemoon.registry.ModItems;
 import com.samtche.lastonthemoon.registry.ModParticles;
+import com.samtche.lastonthemoon.registry.ModTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -30,11 +32,16 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Tier 1 Extraction Claw: the player's first powered mechanical lunar mining tool.
- * Harvests Tier 1 ores (lunar iron, graphite/carbon, lunar quartz, scrap) and emits
- * a weak cyan laser beam with Selene Moth spores ({@code selenite_spore}) when triggered.
+ * Tier 1 Extraction Claw: the player's first mechanical lunar extraction tool.
+ * Does not break blocks traditionally with left-click; instead:
+ * - Left-click emits a weak selenite-spore laser pulse.
+ * - Hold Right-click fires the extraction laser to harvest Tier 1 primary rocks & ores
+ *   (lunar regolith, lunar basalt, cobblestone, lunar iron, lunar graphite/carbon, lunar quartz, scrap).
  */
 public class ExtractionClawItem extends DiggerItem {
     public static final Tier TIER_1_CLAW = new Tier() {
@@ -70,10 +77,45 @@ public class ExtractionClawItem extends DiggerItem {
     };
 
     private static final double LASER_RANGE = 4.5;
+    private static final Map<UUID, LaserMiningState> MINING_STATES = new ConcurrentHashMap<>();
 
     public ExtractionClawItem(Properties properties) {
-        super(TIER_1_CLAW, BlockTags.MINEABLE_WITH_PICKAXE,
+        super(TIER_1_CLAW, ModTags.Blocks.CLAW_TIER_1_MINEABLE,
                 properties.attributes(DiggerItem.createAttributes(TIER_1_CLAW, 1.5F, -2.6F)));
+    }
+
+    /**
+     * Disable traditional left-click block breaking; extraction is done via the right-click laser.
+     */
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return false;
+    }
+
+    /**
+     * Left-click fires a weak laser pulse with Selene Moth spores without breaking blocks.
+     */
+    @Override
+    public boolean onEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
+        if (entity instanceof Player player) {
+            Level level = player.level();
+            Vec3 eye = player.getEyePosition(1.0F);
+            Vec3 look = player.getLookAngle();
+            Vec3 start = computeEmitterStart(eye, look);
+            Vec3 end = eye.add(look.scale(LASER_RANGE));
+            BlockHitResult hit = level.clip(new ClipContext(
+                    eye, end, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, player));
+            Vec3 impact = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : end;
+
+            if (level.isClientSide()) {
+                spawnBeamSporesClient(level, start, impact);
+            } else if (level instanceof ServerLevel serverLevel) {
+                spawnBeamSporesServer(serverLevel, start, impact);
+                level.playSound(null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                        SoundSource.PLAYERS, 0.22F, 1.85F);
+            }
+        }
+        return false;
     }
 
     @Override
@@ -105,12 +147,7 @@ public class ExtractionClawItem extends DiggerItem {
 
         Vec3 eye = player.getEyePosition(1.0F);
         Vec3 look = player.getLookAngle();
-        Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
-        if (right.lengthSqr() < 0.001) {
-            right = new Vec3(1, 0, 0);
-        }
-        // Start beam from the center emitter between the claw pincers
-        Vec3 start = eye.add(look.scale(0.55)).add(right.scale(0.22)).add(0, -0.16, 0);
+        Vec3 start = computeEmitterStart(eye, look);
         Vec3 end = eye.add(look.scale(LASER_RANGE));
 
         BlockHitResult hit = level.clip(new ClipContext(
@@ -118,29 +155,71 @@ public class ExtractionClawItem extends DiggerItem {
         Vec3 impact = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : end;
 
         if (level.isClientSide()) {
-            // Local weak beam preview with Selene Moth spores
             if (remainingUseTicks % 2 == 0) {
                 spawnBeamSporesClient(level, start, impact);
             }
             return;
         }
 
-        if (level instanceof ServerLevel serverLevel && remainingUseTicks % 2 == 0) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        if (remainingUseTicks % 2 == 0) {
             spawnBeamSporesServer(serverLevel, start, impact);
         }
 
-        // Weak extraction pulse: lightly damages nearby entities in the beam or chips soft/Tier-1 blocks
-        if (remainingUseTicks % 10 == 0) {
-            if (hit.getType() == HitResult.Type.BLOCK) {
-                BlockPos targetPos = hit.getBlockPos();
-                BlockState targetState = level.getBlockState(targetPos);
-                if (!targetState.isAir() && targetState.getDestroySpeed(level, targetPos) >= 0.0F
-                        && isCorrectToolForDrops(stack, targetState)) {
-                    level.playSound(null, targetPos, SoundEvents.AMETHYST_BLOCK_CHIME,
-                            SoundSource.BLOCKS, 0.2F, 1.9F);
-                }
+        if (hit.getType() != HitResult.Type.BLOCK) {
+            clearMiningProgress(serverLevel, player);
+            return;
+        }
+
+        BlockPos targetPos = hit.getBlockPos();
+        BlockState targetState = serverLevel.getBlockState(targetPos);
+        if (targetState.isAir() || !targetState.is(ModTags.Blocks.CLAW_TIER_1_MINEABLE)) {
+            clearMiningProgress(serverLevel, player);
+            return;
+        }
+
+        float destroySpeed = targetState.getDestroySpeed(serverLevel, targetPos);
+        if (destroySpeed < 0.0F) {
+            clearMiningProgress(serverLevel, player);
+            return;
+        }
+
+        int requiredTicks = Math.max(8, Math.round(destroySpeed * 9.0F));
+        LaserMiningState state = MINING_STATES.get(player.getUUID());
+        if (state == null || !state.pos.equals(targetPos)) {
+            if (state != null) {
+                serverLevel.destroyBlockProgress(player.getId(), state.pos, -1);
             }
-            if (remainingUseTicks % 20 == 0) {
+            state = new LaserMiningState(targetPos.immutable(), 0);
+            MINING_STATES.put(player.getUUID(), state);
+        }
+
+        state.ticks++;
+        int stage = Math.min(9, (state.ticks * 10) / requiredTicks);
+        serverLevel.destroyBlockProgress(player.getId(), targetPos, stage);
+
+        if (state.ticks % 6 == 0) {
+            serverLevel.playSound(null, targetPos, targetState.getSoundType(serverLevel, targetPos, player).getHitSound(),
+                    SoundSource.BLOCKS, 0.35F, 1.35F);
+        }
+
+        if (state.ticks >= requiredTicks) {
+            serverLevel.destroyBlockProgress(player.getId(), targetPos, -1);
+            MINING_STATES.remove(player.getUUID());
+
+            serverLevel.sendParticles(
+                    ModParticles.SELENITE_SPORE.get(),
+                    targetPos.getX() + 0.5, targetPos.getY() + 0.5, targetPos.getZ() + 0.5,
+                    8, 0.25, 0.25, 0.25, 0.03
+            );
+
+            if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.gameMode.destroyBlock(targetPos);
+            } else {
+                Block.dropResources(targetState, serverLevel, targetPos, serverLevel.getBlockEntity(targetPos), player, stack);
+                serverLevel.destroyBlock(targetPos, false, player);
                 EquipmentSlot slot = player.getUsedItemHand() == InteractionHand.MAIN_HAND
                         ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
                 stack.hurtAndBreak(1, player, slot);
@@ -149,15 +228,27 @@ public class ExtractionClawItem extends DiggerItem {
     }
 
     @Override
-    public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos pos, LivingEntity miningEntity) {
-        if (level instanceof ServerLevel serverLevel && state.getDestroySpeed(level, pos) != 0.0F) {
-            serverLevel.sendParticles(
-                    ModParticles.SELENITE_SPORE.get(),
-                    pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                    6, 0.25, 0.25, 0.25, 0.02
-            );
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity livingEntity, int timeCharged) {
+        if (level instanceof ServerLevel serverLevel && livingEntity instanceof Player player) {
+            clearMiningProgress(serverLevel, player);
         }
-        return super.mineBlock(stack, level, state, pos, miningEntity);
+    }
+
+    private static void clearMiningProgress(ServerLevel level, Player player) {
+        LaserMiningState prev = MINING_STATES.remove(player.getUUID());
+        if (prev != null) {
+            level.destroyBlockProgress(player.getId(), prev.pos, -1);
+        }
+    }
+
+    private static Vec3 computeEmitterStart(Vec3 eye, Vec3 look) {
+        Vec3 right = look.cross(new Vec3(0, 1, 0));
+        if (right.lengthSqr() < 0.001) {
+            right = new Vec3(1, 0, 0);
+        } else {
+            right = right.normalize();
+        }
+        return eye.add(look.scale(0.55)).add(right.scale(0.22)).add(0, -0.16, 0);
     }
 
     private static void spawnBeamSporesClient(Level level, Vec3 start, Vec3 end) {
@@ -191,5 +282,15 @@ public class ExtractionClawItem extends DiggerItem {
                 .withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.translatable("tooltip.lastonthemoon.extraction_claw_tier1.beam")
                 .withStyle(ChatFormatting.GRAY));
+    }
+
+    private static final class LaserMiningState {
+        final BlockPos pos;
+        int ticks;
+
+        LaserMiningState(BlockPos pos, int ticks) {
+            this.pos = pos;
+            this.ticks = ticks;
+        }
     }
 }
