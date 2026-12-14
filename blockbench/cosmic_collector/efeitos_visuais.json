@@ -1,0 +1,45 @@
+{
+  "schema": "lotm.visual_design_notes.v1",
+  "native_minecraft_format": false,
+  "active_only": true,
+  "coordinate_system": "Blockbench units: x/z centered, y from base; 16 units/block",
+  "emitters": [
+    {
+      "name": "collector_top",
+      "position": [
+        0,
+        16,
+        0
+      ],
+      "color": "#70E8EF",
+      "rate_per_second": 4,
+      "scale": 0.25,
+      "motion": "drift toward cells",
+      "spread_xz": 5.0
+    },
+    {
+      "name": "core",
+      "position": [
+        8,
+        8.3,
+        0
+      ],
+      "color": "#25C4D9",
+      "rate_per_second": 3,
+      "scale": 0.3,
+      "motion": "slow outward drift"
+    },
+    {
+      "name": "capacitor",
+      "position": [
+        -8,
+        8,
+        -2.65
+      ],
+      "color": "#D2FFFF",
+      "rate_per_second": 2,
+      "scale": 0.25,
+      "motion": "short flicker"
+    }
+  ]
+}
