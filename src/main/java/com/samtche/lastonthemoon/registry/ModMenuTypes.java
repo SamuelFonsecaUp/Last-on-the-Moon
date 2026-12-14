@@ -30,6 +30,9 @@ public final class ModMenuTypes {
     public static final DeferredHolder<MenuType<?>, MenuType<com.samtche.lastonthemoon.menu.EmergencyLockerMenu>> EMERGENCY_LOCKER_MENU =
             MENUS.register("emergency_locker_menu", () -> IMenuTypeExtension.create(com.samtche.lastonthemoon.menu.EmergencyLockerMenu::fromNetwork));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<com.samtche.lastonthemoon.menu.UpgradeBenchMenu>> UPGRADE_BENCH_MENU =
+            MENUS.register("upgrade_bench_menu", () -> IMenuTypeExtension.create(com.samtche.lastonthemoon.menu.UpgradeBenchMenu::fromNetwork));
+
     private ModMenuTypes() {
     }
 

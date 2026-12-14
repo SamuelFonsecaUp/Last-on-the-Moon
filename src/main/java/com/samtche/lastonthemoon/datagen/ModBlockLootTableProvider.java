@@ -63,6 +63,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.BULKHEAD_RIBBED_PILLAR.get());
         dropSelf(ModBlocks.LUNAR_LIGHT_PANEL.get());
         dropSelf(ModBlocks.FABRICATION_BENCH.get());
+        dropSelf(ModBlocks.UPGRADE_BENCH.get());
         dropSelf(ModBlocks.LUNAR_PANEL.get());
         dropSelf(ModBlocks.GEOTHERMAL_SIPHON.get());
         add(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get(), this::createDoorTable);

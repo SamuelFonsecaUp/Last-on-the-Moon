@@ -73,6 +73,10 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("icicle", () -> BlockEntityType.Builder
                     .of(com.samtche.lastonthemoon.block.entity.IcicleBlockEntity::new, ModBlocks.ICICLE.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.samtche.lastonthemoon.block.entity.UpgradeBenchBlockEntity>> UPGRADE_BENCH =
+            BLOCK_ENTITIES.register("upgrade_bench", () -> BlockEntityType.Builder
+                    .of(com.samtche.lastonthemoon.block.entity.UpgradeBenchBlockEntity::new, ModBlocks.UPGRADE_BENCH.get()).build(null));
+
     private ModBlockEntities() {
     }
 

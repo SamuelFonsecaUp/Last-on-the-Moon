@@ -55,6 +55,16 @@ public final class ModCapabilities {
                 ModBlockEntities.EMERGENCY_LOCKER.get(),
                 (be, side) -> be.getItemHandler()
         );
+        event.registerBlockEntity(
+                Capabilities.EnergyStorage.BLOCK,
+                ModBlockEntities.UPGRADE_BENCH.get(),
+                (be, side) -> be.getEnergyStorage()
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.UPGRADE_BENCH.get(),
+                (be, side) -> be.getAutomationHandler()
+        );
         event.registerItem(
                 Capabilities.EnergyStorage.ITEM,
                 (stack, ctx) -> {

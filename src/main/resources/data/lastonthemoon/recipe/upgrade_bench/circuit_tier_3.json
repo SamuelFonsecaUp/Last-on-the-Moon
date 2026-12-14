@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:circuit_tier_2" },
+  "circuit": { "item": "lastonthemoon:titanium_iron_alloy_ingot" },
+  "material": { "item": "lastonthemoon:refined_carbon_ingot" },
+  "result": { "id": "lastonthemoon:circuit_tier_3", "count": 1 },
+  "energy_per_tick": 45,
+  "process_time": 120
+}

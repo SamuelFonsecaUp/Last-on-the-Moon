@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:extraction_claw_tier5" },
+  "circuit": { "item": "lastonthemoon:circuit_tier_5" },
+  "material": { "item": "lastonthemoon:crimson_shard" },
+  "result": { "id": "lastonthemoon:extraction_claw_tier6", "count": 1 },
+  "energy_per_tick": 120,
+  "process_time": 200
+}

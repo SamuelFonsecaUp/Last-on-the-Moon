@@ -281,6 +281,16 @@ public final class ModBlocks {
                     .sound(SoundType.METAL))
     );
 
+    public static final DeferredBlock<Block> UPGRADE_BENCH = registerBlock(
+            "upgrade_bench",
+            () -> new com.samtche.lastonthemoon.block.UpgradeBenchBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .strength(3.5F, 8.0F)
+                    .lightLevel(state -> state.getValue(com.samtche.lastonthemoon.block.UpgradeBenchBlock.LIT) ? 10 : 4)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.METAL))
+    );
+
     public static final DeferredBlock<Block> LUNAR_PANEL = registerBlock(
             "lunar_panel",
             () -> new com.samtche.lastonthemoon.block.LunarPanelBlock(BlockBehaviour.Properties.of()

@@ -99,6 +99,9 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.BULKHEAD_RIBBED_PILLAR, "Pilar Estrutural de Antepara");
             addBlock(ModBlocks.LUNAR_LIGHT_PANEL, "Painel de Luz LED Lunar");
             addBlock(ModBlocks.FABRICATION_BENCH, "Estação de Fabricação");
+            addBlock(ModBlocks.UPGRADE_BENCH, "Bancada de Melhoria");
+            add("gui.lastonthemoon.upgrade_bench.empty", "Insira um item no slot BASE para inspecionar");
+            add("gui.lastonthemoon.upgrade_bench.mineable", "Blocos quebráveis por este tier:");
             addBlock(ModBlocks.LUNAR_PANEL, "Painel Lunar");
             addBlock(ModBlocks.GEOTHERMAL_SIPHON, "Sifão Geotérmico Lunar");
             addBlock(ModBlocks.SPACESHIP_AIRLOCK_DOOR, "Porta Automática da Nave");
@@ -296,6 +299,9 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.SPACESHIP_AIRLOCK_DOOR, "Spaceship Airlock Door");
             addBlock(ModBlocks.EMERGENCY_LOCKER, "Emergency Locker");
             addBlock(ModBlocks.FABRICATION_BENCH, "Fabrication Station");
+            addBlock(ModBlocks.UPGRADE_BENCH, "Upgrade Bench");
+            add("gui.lastonthemoon.upgrade_bench.empty", "Place an item in BASE slot to inspect");
+            add("gui.lastonthemoon.upgrade_bench.mineable", "Harvestable blocks for this tier:");
             addBlock(ModBlocks.LUNAR_GLASS, "Reinforced Lunar Glass");
             addBlock(ModBlocks.LUNAR_LOG, "Lunar Log");
             addBlock(ModBlocks.LUNAR_LEAVES, "Lunar Leaves");

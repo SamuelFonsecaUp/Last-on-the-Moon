@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:extraction_claw_tier3" },
+  "circuit": { "item": "lastonthemoon:circuit_tier_3" },
+  "material": { "item": "lastonthemoon:cosmic_wafer" },
+  "result": { "id": "lastonthemoon:extraction_claw_tier4", "count": 1 },
+  "energy_per_tick": 70,
+  "process_time": 140
+}

@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:circuit_tier_1" },
+  "circuit": { "item": "lastonthemoon:silicon_ingot" },
+  "material": { "item": "lastonthemoon:lunar_quartz_crystal" },
+  "result": { "id": "lastonthemoon:circuit_tier_2", "count": 1 },
+  "energy_per_tick": 30,
+  "process_time": 100
+}

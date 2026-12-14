@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:extraction_claw_tier1" },
+  "circuit": { "item": "lastonthemoon:circuit_tier_1" },
+  "material": { "item": "lastonthemoon:titanium_iron_alloy_ingot" },
+  "result": { "id": "lastonthemoon:extraction_claw_tier2", "count": 1 },
+  "energy_per_tick": 35,
+  "process_time": 100
+}

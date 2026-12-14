@@ -49,6 +49,7 @@ public final class ModCreativeTabs {
                         output.accept(ModBlocks.BULKHEAD_RIBBED_PILLAR.get());
                         output.accept(ModBlocks.LUNAR_LIGHT_PANEL.get());
                         output.accept(ModBlocks.FABRICATION_BENCH.get());
+                        output.accept(ModBlocks.UPGRADE_BENCH.get());
                         output.accept(ModBlocks.LUNAR_GLASS.get());
                         output.accept(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get());
                         output.accept(ModBlocks.EMERGENCY_LOCKER.get());

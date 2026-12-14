@@ -576,6 +576,19 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_scrap_metal", has(ModItems.SCRAP_METAL.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.UPGRADE_BENCH.get())
+                .pattern("QCQ")
+                .pattern("TBT")
+                .pattern("RHR")
+                .define('Q', ModItems.LUNAR_QUARTZ_CRYSTAL.get())
+                .define('C', ModItems.CIRCUIT_TIER_2.get())
+                .define('T', ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .define('B', ModBlocks.FABRICATION_BENCH.get())
+                .define('R', ModBlocks.REINFORCED_HULL_CLADDING.get())
+                .define('H', ModBlocks.HULL_PLATING_DARK.get())
+                .unlockedBy("has_circuit_tier_2", has(ModItems.CIRCUIT_TIER_2.get()))
+                .save(output);
+
         // --- Oxygen Tank Tiers 2-5 & Lunar Filament ---
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModItems.LUNAR_FILAMENT.get())
                 .pattern("HCH")

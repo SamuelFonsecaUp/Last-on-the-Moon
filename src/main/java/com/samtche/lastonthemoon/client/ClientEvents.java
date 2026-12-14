@@ -213,6 +213,7 @@ public final class ClientEvents {
         event.register(ModMenuTypes.MACHINE_MENU.get(), MachineScreen::new);
         event.register(ModMenuTypes.FABRICATION_BENCH_MENU.get(), com.samtche.lastonthemoon.client.screen.FabricationBenchScreen::new);
         event.register(ModMenuTypes.EMERGENCY_LOCKER_MENU.get(), com.samtche.lastonthemoon.client.screen.EmergencyLockerScreen::new);
+        event.register(ModMenuTypes.UPGRADE_BENCH_MENU.get(), com.samtche.lastonthemoon.client.screen.UpgradeBenchScreen::new);
     }
 
     @SubscribeEvent

@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "lastonthemoon:fabrication_bench"
+    },
+    "C": {
+      "item": "lastonthemoon:circuit_tier_2"
+    },
+    "H": {
+      "item": "lastonthemoon:hull_plating_dark"
+    },
+    "Q": {
+      "item": "lastonthemoon:lunar_quartz_crystal"
+    },
+    "R": {
+      "item": "lastonthemoon:reinforced_hull_cladding"
+    },
+    "T": {
+      "item": "lastonthemoon:titanium_iron_alloy_ingot"
+    }
+  },
+  "pattern": [
+    "QCQ",
+    "TBT",
+    "RHR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lastonthemoon:upgrade_bench"
+  }
+}

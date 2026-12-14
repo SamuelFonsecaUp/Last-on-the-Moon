@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:circuit_tier_3" },
+  "circuit": { "item": "lastonthemoon:cosmic_wafer" },
+  "material": { "item": "lastonthemoon:helium3_crystal" },
+  "result": { "id": "lastonthemoon:circuit_tier_4", "count": 1 },
+  "energy_per_tick": 65,
+  "process_time": 140
+}
