@@ -4,8 +4,10 @@ import com.samtche.lastonthemoon.LunaDesolate;
 import com.samtche.lastonthemoon.block.SimpleMachineBlock;
 import com.samtche.lastonthemoon.block.entity.ElectrolyzerBlockEntity;
 import com.samtche.lastonthemoon.block.entity.OxygenSealerBlockEntity;
+import com.samtche.lastonthemoon.client.ModClientConfig;
 import com.samtche.lastonthemoon.item.BasicEvaChestplateItem;
 import com.samtche.lastonthemoon.registry.ModItems;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -33,6 +35,9 @@ public class LunaJadePlugin implements IWailaPlugin {
     @Override
     public void registerClient(IWailaClientRegistration registration) {
         registration.addBeforeRenderCallback((box, rect, guiGraphics, accessor) -> {
+            if (!ModClientConfig.requireScannerForJade()) {
+                return false;
+            }
             Player player = Minecraft.getInstance().player;
             if (player == null) {
                 return true;
@@ -48,12 +53,18 @@ public class LunaJadePlugin implements IWailaPlugin {
             @Override
             public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
                 if (accessor.getBlockEntity() instanceof OxygenSealerBlockEntity sealer) {
-                    tooltip.add(Component.literal(sealer.isSealed()
-                            ? "§aSELADO (" + sealer.getSealedVolume() + " bl.)"
-                            : "§cVAZAMENTO DETECTADO"));
-                    tooltip.add(Component.literal("§bO₂: " + sealer.getOxygenMb() + " mB"));
+                    if (sealer.isSealed()) {
+                        tooltip.add(Component.translatable("jade.lastonthemoon.sealer.sealed", sealer.getSealedVolume())
+                                .withStyle(ChatFormatting.GREEN));
+                    } else {
+                        tooltip.add(Component.translatable("jade.lastonthemoon.sealer.leak")
+                                .withStyle(ChatFormatting.RED));
+                    }
+                    tooltip.add(Component.translatable("jade.lastonthemoon.oxygen", sealer.getOxygenMb())
+                            .withStyle(ChatFormatting.AQUA));
                 } else if (accessor.getBlockEntity() instanceof ElectrolyzerBlockEntity elec) {
-                    tooltip.add(Component.literal("§bO₂: " + elec.getOxygenMb() + " mB"));
+                    tooltip.add(Component.translatable("jade.lastonthemoon.oxygen", elec.getOxygenMb())
+                            .withStyle(ChatFormatting.AQUA));
                 }
             }
 

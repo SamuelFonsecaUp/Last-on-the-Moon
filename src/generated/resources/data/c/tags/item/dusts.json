@@ -1,8 +1,8 @@
 {
-  "replace": false,
   "values": [
     "lastonthemoon:lunar_quartz_dust",
     "lastonthemoon:helium3_dust",
+    "lastonthemoon:luminescent_selenite_dust",
     "lastonthemoon:lunar_dust"
   ]
 }

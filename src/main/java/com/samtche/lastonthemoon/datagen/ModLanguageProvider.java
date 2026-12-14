@@ -55,6 +55,9 @@ public class ModLanguageProvider extends LanguageProvider {
             add("advancement.lastonthemoon.alloy_smelter.desc", "Produza Lingote de Liga Titânio-Ferro no Forno de Arco.");
             add("advancement.lastonthemoon.crimson_wastes.title", "Eco da Corrupção");
             add("advancement.lastonthemoon.crimson_wastes.desc", "Adentre os Ermos Corrompidos e colete um Cristal Carmesim.");
+            add("jade.lastonthemoon.sealer.sealed", "SELADO (%s bl.)");
+            add("jade.lastonthemoon.sealer.leak", "VAZAMENTO DETECTADO");
+            add("jade.lastonthemoon.oxygen", "O₂: %s mB");
             add("tooltip.lastonthemoon.module.rebreather", "Reduz em 20% o consumo base de oxigênio");
             add("tooltip.lastonthemoon.module.visor_lamp", "Visão Noturna ativa (consome bateria)");
             add("tooltip.lastonthemoon.module.grav_damper", "Reduz dano de queda em 60% e recuo em 50%");
@@ -228,6 +231,9 @@ public class ModLanguageProvider extends LanguageProvider {
             add("advancement.lastonthemoon.alloy_smelter.desc", "Smelt Titanium-Iron Alloy Ingot in the Arc Smelter.");
             add("advancement.lastonthemoon.crimson_wastes.title", "Echo of Corruption");
             add("advancement.lastonthemoon.crimson_wastes.desc", "Venture into the Corrupted Wastes and harvest a Crimson Shard.");
+            add("jade.lastonthemoon.sealer.sealed", "SEALED (%s blocks)");
+            add("jade.lastonthemoon.sealer.leak", "LEAK DETECTED");
+            add("jade.lastonthemoon.oxygen", "O₂: %s mB");
             add("tooltip.lastonthemoon.module.rebreather", "Reduces base oxygen consumption by 20%");
             add("tooltip.lastonthemoon.module.visor_lamp", "Active Night Vision (uses battery power)");
             add("tooltip.lastonthemoon.module.grav_damper", "Reduces fall damage by 60% and knockback by 50%");

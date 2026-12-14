@@ -1,7 +1,5 @@
 {
-  "replace": false,
   "values": [
-    "lastonthemoon:refined_carbon_ingot",
     "lastonthemoon:titanium_iron_alloy_ingot",
     "lastonthemoon:silicon_ingot"
   ]

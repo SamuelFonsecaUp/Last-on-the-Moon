@@ -12,6 +12,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -62,5 +63,43 @@ public class ModItemTagProvider extends ItemTagsProvider {
         tag(ModTags.Items.CORRUPTED_ITEMS)
                 .add(ModItems.CRIMSON_SHARD.get())
                 .add(ModBlocks.CRIMSON_BIOMASS_BLOCK.get().asItem());
+
+        // Common c: tags for modpack / cross-mod compatibility (B-29)
+        tag(Tags.Items.INGOTS)
+                .add(ModItems.TITANIUM_IRON_ALLOY_INGOT.get())
+                .add(ModItems.SILICON_INGOT.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/titanium")))
+                .add(ModItems.TITANIUM_IRON_ALLOY_INGOT.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/silicon")))
+                .add(ModItems.SILICON_INGOT.get());
+
+        tag(Tags.Items.RAW_MATERIALS)
+                .add(ModItems.RAW_ILMENITE.get())
+                .add(ModItems.RAW_SILICON.get())
+                .add(ModItems.RAW_LUNAR_QUARTZ.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/ilmenite")))
+                .add(ModItems.RAW_ILMENITE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/silicon")))
+                .add(ModItems.RAW_SILICON.get());
+
+        tag(Tags.Items.DUSTS)
+                .add(ModItems.LUNAR_QUARTZ_DUST.get())
+                .add(ModItems.HELIUM3_DUST.get())
+                .add(ModItems.LUMINESCENT_SELENITE_DUST.get())
+                .add(ModItems.LUNAR_DUST.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/quartz")))
+                .add(ModItems.LUNAR_QUARTZ_DUST.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/helium3")))
+                .add(ModItems.HELIUM3_DUST.get());
+
+        tag(Tags.Items.GEMS)
+                .add(ModItems.CRIMSON_SHARD.get())
+                .add(ModItems.HELIUM3_CRYSTAL.get())
+                .add(ModItems.RAW_LUNAR_QUARTZ.get());
+
+        tag(Tags.Items.STORAGE_BLOCKS)
+                .add(ModBlocks.TITANIUM_BLOCK.get().asItem());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/titanium")))
+                .add(ModBlocks.TITANIUM_BLOCK.get().asItem());
     }
 }

@@ -21,6 +21,7 @@ public final class ModClientConfig {
     public static final ModConfigSpec.BooleanValue CUSTOM_TITLE_SCREEN;
     public static final ModConfigSpec.BooleanValue CUSTOM_PAUSE_SCREEN;
     public static final ModConfigSpec.BooleanValue VACUUM_ACOUSTICS;
+    public static final ModConfigSpec.BooleanValue REQUIRE_SCANNER_FOR_JADE;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -49,6 +50,9 @@ public final class ModClientConfig {
         VACUUM_ACOUSTICS = builder
                 .comment("Muffle world sounds outside pressurized rooms on the Moon. Default: true.")
                 .define("vacuumAcoustics", true);
+        REQUIRE_SCANNER_FOR_JADE = builder
+                .comment("Hide Jade HUD unless wearing the EVA Helmet with the Tactical Scanner Module installed. Default: true.")
+                .define("requireScannerForJade", true);
         builder.pop();
 
         SPEC = builder.build();
@@ -72,6 +76,10 @@ public final class ModClientConfig {
 
     public static boolean vacuumAcoustics() {
         return !SPEC.isLoaded() || VACUUM_ACOUSTICS.get();
+    }
+
+    public static boolean requireScannerForJade() {
+        return !SPEC.isLoaded() || REQUIRE_SCANNER_FOR_JADE.get();
     }
 
     public static boolean isPortuguese(Minecraft mc) {

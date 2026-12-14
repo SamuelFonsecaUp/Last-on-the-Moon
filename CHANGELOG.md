@@ -5,6 +5,8 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Versioname
 ## [Unreleased]
 
 ### Added
+- Tags comuns `c:` por material geradas via DataGen (`c:ores/*`, `c:ingots/*`, `c:raw_materials/*`, `c:dusts/*`, `c:gems`, `c:storage_blocks/*`) para compatibilidade com modpacks (B-29).
+- Opção `requireScannerForJade` em `ModClientConfig` e chaves de tradução `jade.lastonthemoon.*` para o plugin do Jade (B-10).
 - Tag de bioma `lastonthemoon:is_lunar` gerada via `ModBiomeTagProvider` reunindo os 4 biomas lunares.
 - Novas opções em `ModClientConfig`: `customTitleScreen`, `customPauseScreen`, `vacuumAcoustics`, `blueHotbarOverlay` e `hideVanillaVitals` (todas `true` por padrão para compatibilidade e personalização).
 - Árvore de advancements de progressão via datagen (`story/root`, `sealed_room`, `lunar_power`, `alloy_smelter`, `crimson_wastes` em `ModAdvancementProvider`), traduzida em `pt_br` e `en_us`.

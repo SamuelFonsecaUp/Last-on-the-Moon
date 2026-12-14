@@ -5,7 +5,9 @@ import com.samtche.lastonthemoon.registry.ModBlocks;
 import com.samtche.lastonthemoon.registry.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -146,5 +148,27 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(ModBlocks.GLOWING_SELENITE_VINES.get())
                 .add(ModBlocks.ICICLE.get())
                 .add(ModBlocks.LUNAR_ICE.get());
+
+        // Common c: tags for modpack / cross-mod compatibility (B-29)
+        tag(Tags.Blocks.ORES)
+                .add(ModBlocks.LUNAR_QUARTZ_ORE.get())
+                .add(ModBlocks.LUNAR_CARBON_ORE.get())
+                .add(ModBlocks.LUNAR_ILMENITE_ORE.get())
+                .add(ModBlocks.LUNAR_IRON_ORE.get())
+                .add(ModBlocks.HELIUM3_ORE.get());
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/quartz")))
+                .add(ModBlocks.LUNAR_QUARTZ_ORE.get());
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/iron")))
+                .add(ModBlocks.LUNAR_IRON_ORE.get());
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/ilmenite")))
+                .add(ModBlocks.LUNAR_ILMENITE_ORE.get());
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/helium3")))
+                .add(ModBlocks.HELIUM3_ORE.get());
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/carbon")))
+                .add(ModBlocks.LUNAR_CARBON_ORE.get());
+        tag(Tags.Blocks.STORAGE_BLOCKS)
+                .add(ModBlocks.TITANIUM_BLOCK.get());
+        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/titanium")))
+                .add(ModBlocks.TITANIUM_BLOCK.get());
     }
 }
