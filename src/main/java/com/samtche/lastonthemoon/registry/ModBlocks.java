@@ -702,6 +702,26 @@ public final class ModBlocks {
                     .sound(SoundType.NETHER_WART))
     );
 
+    public static final DeferredBlock<Block> CRIMSON_RESONANCE_PORTAL = BLOCKS.register(
+            "crimson_resonance_portal",
+            () -> new com.samtche.lastonthemoon.block.CrimsonResonancePortalBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_RED)
+                    .noCollission()
+                    .strength(-1.0F, 3600000.0F)
+                    .noOcclusion()
+                    .lightLevel(state -> 11)
+                    .sound(SoundType.GLASS))
+    );
+
+    public static final DeferredBlock<Block> CORRUPTED_ARENA_GATE = BLOCKS.register(
+            "corrupted_arena_gate",
+            () -> new com.samtche.lastonthemoon.block.CorruptedArenaGateBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.CRIMSON_NYLIUM)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 7)
+                    .sound(SoundType.AMETHYST))
+    );
+
     static {
         // B-51: removed upstream in f557971 without an alias. Old saves read it as scrap_block.
         // The block item of the same name is aliased in ModItems.

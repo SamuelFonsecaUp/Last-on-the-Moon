@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "FT",
+    "TF"
+  ],
+  "key": {
+    "F": { "item": "lastonthemoon:vermilion_carapace_fragment" },
+    "T": { "item": "lastonthemoon:titanium_iron_alloy_ingot" }
+  },
+  "result": {
+    "id": "lastonthemoon:reinforced_hull_cladding",
+    "count": 4
+  }
+}

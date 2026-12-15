@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "TKT",
+    " C "
+  ],
+  "key": {
+    "C": { "item": "lastonthemoon:crimson_shard" },
+    "T": { "item": "lastonthemoon:titanium_iron_alloy_ingot" },
+    "K": { "item": "lastonthemoon:circuit_tier_2" }
+  },
+  "result": {
+    "id": "lastonthemoon:corrupted_key",
+    "count": 1
+  }
+}

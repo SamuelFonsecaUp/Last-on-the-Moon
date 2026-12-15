@@ -145,6 +145,12 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.SELENE_MOTH_SPAWN_EGG.get());
                         output.accept(ModItems.SELENITE_WEAVER_SPAWN_EGG.get());
                         output.accept(ModItems.SPORE_LURE_SPAWN_EGG.get());
+                        output.accept(ModItems.CORRUPTED_KEY.get());
+                        output.accept(ModItems.CRIMSON_RESONANCE_CORE.get());
+                        output.accept(ModItems.STABILIZED_CRIMSON_CRYSTAL.get());
+                        output.accept(ModItems.VERMILION_CARAPACE_FRAGMENT.get());
+                        output.accept(ModItems.CRYSTALLIZED_MANDIBLE.get());
+                        output.accept(ModItems.VERMILION_SPAWN_EGG.get());
                     })
                     .build());
 

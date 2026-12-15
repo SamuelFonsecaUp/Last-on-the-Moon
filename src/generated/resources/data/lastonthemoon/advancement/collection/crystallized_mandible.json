@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_crystallized_mandible": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crystallized_mandible"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.crystallized_mandible"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:crystallized_mandible"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.crystallized_mandible"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_crystallized_mandible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:circuit_tier_3" },
+  "circuit": { "item": "lastonthemoon:circuit_tier_3" },
+  "material": { "item": "lastonthemoon:crimson_resonance_core" },
+  "result": { "id": "lastonthemoon:circuit_tier_4", "count": 2 },
+  "energy_per_tick": 80,
+  "process_time": 100
+}

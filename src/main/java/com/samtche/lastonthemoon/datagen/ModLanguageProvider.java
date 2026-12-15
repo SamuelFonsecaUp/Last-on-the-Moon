@@ -236,6 +236,27 @@ public class ModLanguageProvider extends LanguageProvider {
             add("entity.lastonthemoon.selenite_weaver", "Aranha-de-Selenita");
             addItem(ModItems.SPORE_LURE_SPAWN_EGG, "Ovo Gerador de Isca-de-Esporos");
             add("entity.lastonthemoon.spore_lure", "Isca-de-Esporos");
+            addBlock(com.samtche.lastonthemoon.registry.ModBlocks.CRIMSON_RESONANCE_PORTAL, "Portal de Ressonância Carmesim");
+            addBlock(com.samtche.lastonthemoon.registry.ModBlocks.CORRUPTED_ARENA_GATE, "Trava Corrompida da Arena");
+            addItem(ModItems.CORRUPTED_KEY, "Chave Corrompida");
+            addItem(ModItems.CRIMSON_RESONANCE_CORE, "Núcleo de Ressonância Carmesim");
+            addItem(ModItems.STABILIZED_CRIMSON_CRYSTAL, "Cristal Carmesim Estabilizado");
+            addItem(ModItems.VERMILION_CARAPACE_FRAGMENT, "Fragmento de Carapaça do Vermilion");
+            addItem(ModItems.CRYSTALLIZED_MANDIBLE, "Mandíbula Cristalina");
+            addItem(ModItems.VERMILION_SPAWN_EGG, "Ovo Gerador do Vermilion");
+            add("entity.lastonthemoon.vermilion", "Vermilion — O Escavador Carmesim");
+            add("tooltip.lastonthemoon.corrupted_key", "Desbloqueia a trava da arena do Vermilion no Ninho Carmesim.");
+            add("message.lastonthemoon.crimson_nest.unavailable", "Dimensão Ninho Carmesim indisponível neste mundo.");
+            add("message.lastonthemoon.crimson_nest.protected", "A ressonância cristalina impede a quebra de blocos nesta arena.");
+            add("message.lastonthemoon.corrupted_gate.no_encounter", "Trava não vinculada a um encontro ativo.");
+            add("message.lastonthemoon.corrupted_gate.already_unlocked", "A trava da arena já está desbloqueada.");
+            add("message.lastonthemoon.corrupted_gate.requires_key", "Trava Corrompida: requer uma Chave Corrompida para desbloquear.");
+            add("message.lastonthemoon.corrupted_gate.unlocked", "A Trava Corrompida estilhaçou! O caminho para a arena está livre.");
+            add("message.lastonthemoon.vermilion.awakened", "Vermilion — O Escavador Carmesim despertou!");
+            add("message.lastonthemoon.vermilion.defeated", "Vermilion foi derrotado! O baú de ressonância surgiu na arena.");
+            add("command.lastonthemoon.vermilion_status", "Encontros Vermilion: %s | Desbloqueados: %s | Derrotados: %s");
+            add("command.lastonthemoon.vermilion_not_found", "Encontro Vermilion #%s não encontrado.");
+            add("command.lastonthemoon.vermilion_reset", "Encontro Vermilion #%s reiniciado (trava preservada).");
         } else {
             add("container.lastonthemoon.eva_suit", "Modular Backpack — Tier 1 EVA Suit");
             add("container.lastonthemoon.oxygen_sealer", "Oxygen Sealer");
@@ -450,6 +471,27 @@ public class ModLanguageProvider extends LanguageProvider {
             add("entity.lastonthemoon.selenite_weaver", "Selenite Weaver");
             addItem(ModItems.SPORE_LURE_SPAWN_EGG, "Spore Lure Spawn Egg");
             add("entity.lastonthemoon.spore_lure", "Spore Lure");
+            addBlock(com.samtche.lastonthemoon.registry.ModBlocks.CRIMSON_RESONANCE_PORTAL, "Crimson Resonance Portal");
+            addBlock(com.samtche.lastonthemoon.registry.ModBlocks.CORRUPTED_ARENA_GATE, "Corrupted Arena Lock");
+            addItem(ModItems.CORRUPTED_KEY, "Corrupted Key");
+            addItem(ModItems.CRIMSON_RESONANCE_CORE, "Crimson Resonance Core");
+            addItem(ModItems.STABILIZED_CRIMSON_CRYSTAL, "Stabilized Crimson Crystal");
+            addItem(ModItems.VERMILION_CARAPACE_FRAGMENT, "Vermilion Carapace Fragment");
+            addItem(ModItems.CRYSTALLIZED_MANDIBLE, "Crystallized Mandible");
+            addItem(ModItems.VERMILION_SPAWN_EGG, "Vermilion Spawn Egg");
+            add("entity.lastonthemoon.vermilion", "Vermilion — The Crimson Burrower");
+            add("tooltip.lastonthemoon.corrupted_key", "Unlocks the Vermilion arena barrier inside the Crimson Nest.");
+            add("message.lastonthemoon.crimson_nest.unavailable", "Crimson Nest dimension is unavailable in this world.");
+            add("message.lastonthemoon.crimson_nest.protected", "Crystalline resonance prevents breaking blocks inside this arena.");
+            add("message.lastonthemoon.corrupted_gate.no_encounter", "Lock is not bound to an active encounter.");
+            add("message.lastonthemoon.corrupted_gate.already_unlocked", "The arena lock is already unlocked.");
+            add("message.lastonthemoon.corrupted_gate.requires_key", "Corrupted Lock: requires a Corrupted Key to unlock.");
+            add("message.lastonthemoon.corrupted_gate.unlocked", "The Corrupted Lock shatters! The path to the arena is open.");
+            add("message.lastonthemoon.vermilion.awakened", "Vermilion — The Crimson Burrower has awakened!");
+            add("message.lastonthemoon.vermilion.defeated", "Vermilion has been defeated! A resonance cache appeared in the arena.");
+            add("command.lastonthemoon.vermilion_status", "Vermilion Encounters: %s | Unlocked: %s | Defeated: %s");
+            add("command.lastonthemoon.vermilion_not_found", "Vermilion encounter #%s not found.");
+            add("command.lastonthemoon.vermilion_reset", "Vermilion encounter #%s reset (lock preserved).");
         }
     }
 }

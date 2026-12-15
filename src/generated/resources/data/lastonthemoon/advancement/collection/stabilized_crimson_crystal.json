@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_stabilized_crimson_crystal": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:stabilized_crimson_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.stabilized_crimson_crystal"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:stabilized_crimson_crystal"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.stabilized_crimson_crystal"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_stabilized_crimson_crystal"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

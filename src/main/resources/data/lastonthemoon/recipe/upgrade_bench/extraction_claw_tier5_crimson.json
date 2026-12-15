@@ -1,0 +1,9 @@
+{
+  "type": "lastonthemoon:upgrade_bench",
+  "base": { "item": "lastonthemoon:extraction_claw_tier4" },
+  "circuit": { "item": "lastonthemoon:circuit_tier_4" },
+  "material": { "item": "lastonthemoon:crystallized_mandible" },
+  "result": { "id": "lastonthemoon:extraction_claw_tier5", "count": 1 },
+  "energy_per_tick": 90,
+  "process_time": 120
+}

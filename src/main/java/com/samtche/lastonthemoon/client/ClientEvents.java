@@ -124,6 +124,7 @@ public final class ClientEvents {
         event.registerEntityRenderer(ModEntities.SELENE_MOTH.get(), com.samtche.lastonthemoon.client.renderer.SeleneMothRenderer::new);
         event.registerEntityRenderer(ModEntities.SELENITE_WEAVER.get(), com.samtche.lastonthemoon.client.renderer.SeleniteWeaverRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_LURE.get(), com.samtche.lastonthemoon.client.renderer.SporeLureRenderer::new);
+        event.registerEntityRenderer(ModEntities.VERMILION.get(), com.samtche.lastonthemoon.client.renderer.VermilionRenderer::new);
         event.registerEntityRenderer(ModEntities.SPORE_PROJECTILE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.PLASMA_BOLT.get(), PlasmaBoltRenderer::new);
         event.registerBlockEntityRenderer(

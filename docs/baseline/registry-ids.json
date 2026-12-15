@@ -7,6 +7,7 @@
     "minecraft:block": [
       "alloy_smelter",
       "bulkhead_ribbed_pillar",
+      "corrupted_arena_gate",
       "corrupted_fossilized_rib",
       "corrupted_hive_pillar",
       "corrupted_lunar_basalt",
@@ -17,6 +18,7 @@
       "cracked_lunar_basalt_bricks",
       "crimson_biomass_block",
       "crimson_crystalline_spikes",
+      "crimson_resonance_portal",
       "crimson_rtg_generator",
       "crimson_spore_pod",
       "crimson_vein_mesh",
@@ -65,39 +67,46 @@
       "spore_lantern_mushroom",
       "spore_tendril",
       "thermal_berry_bush",
-      "titanium_block"
+      "titanium_block",
+      "upgrade_bench"
     ],
     "minecraft:block_entity_type": [
       "alloy_smelter",
       "cosmic_collector",
+      "crimson_portal",
       "crimson_rtg_generator",
       "electrolyzer",
       "electrostatic_separator",
       "emergency_locker",
+      "fabrication_bench",
       "geothermal_siphon",
       "hydrogen_generator",
       "hydroponic_planter",
       "icicle",
       "lunar_panel",
       "oxygen_sealer",
-      "spaceship_airlock_door"
+      "spaceship_airlock_door",
+      "upgrade_bench"
     ],
     "minecraft:creative_mode_tab": [
       "lastonthemoon_tab"
     ],
     "minecraft:data_component_type": [
       "energy_charge",
-      "oxygen_charge"
+      "oxygen_charge",
+      "plasma_rifle_mode"
     ],
     "minecraft:entity_type": [
       "anorthosite_tortoise",
       "corrupted_drill_drone",
       "lunar_crawler",
+      "plasma_bolt",
       "resonance_cyst",
       "selene_moth",
       "selenite_weaver",
       "spore_lure",
-      "spore_projectile"
+      "spore_projectile",
+      "vermilion"
     ],
     "minecraft:item": [
       "alloy_smelter",
@@ -115,6 +124,7 @@
       "corrupted_drill_drone_spawn_egg",
       "corrupted_fossilized_rib",
       "corrupted_hive_pillar",
+      "corrupted_key",
       "corrupted_lunar_basalt",
       "corrupted_lunar_ice",
       "corrupted_lunar_regolith",
@@ -124,17 +134,25 @@
       "cracked_lunar_basalt_bricks",
       "crimson_biomass_block",
       "crimson_crystalline_spikes",
+      "crimson_resonance_core",
       "crimson_rtg_generator",
       "crimson_shard",
       "crimson_spore_pod",
       "crimson_vein_mesh",
       "crystalline_crimson_cluster",
+      "crystallized_mandible",
       "damaged_thruster",
       "distilled_water_cell",
       "drone_battery",
       "electrolyzer",
       "electrostatic_separator",
       "emergency_locker",
+      "extraction_claw_tier1",
+      "extraction_claw_tier2",
+      "extraction_claw_tier3",
+      "extraction_claw_tier4",
+      "extraction_claw_tier5",
+      "extraction_claw_tier6",
       "fabrication_bench",
       "geothermal_siphon",
       "geothermal_vent",
@@ -182,6 +200,8 @@
       "oxygen_tank_tier2",
       "oxygen_tank_tier3",
       "oxygen_tank_tier4",
+      "plasma_pistol",
+      "plasma_rifle",
       "polished_lunar_basalt",
       "pulsing_spore_cap",
       "raw_ilmenite",
@@ -206,17 +226,22 @@
       "spore_lantern_mushroom",
       "spore_lure_spawn_egg",
       "spore_tendril",
+      "stabilized_crimson_crystal",
       "thermal_berry",
       "thermal_berry_bush",
       "titanium_block",
       "titanium_iron_alloy_ingot",
+      "upgrade_bench",
+      "vermilion_carapace_fragment",
+      "vermilion_spawn_egg",
       "visor_lamp_module"
     ],
     "minecraft:menu": [
       "emergency_locker_menu",
       "eva_suit_menu",
       "fabrication_bench_menu",
-      "machine_menu"
+      "machine_menu",
+      "upgrade_bench_menu"
     ],
     "minecraft:particle_type": [
       "corrupted_geyser_steam",
@@ -224,10 +249,27 @@
       "spore_smoke"
     ],
     "minecraft:recipe_serializer": [
-      "alloy_smelting"
+      "alloy_smelting",
+      "upgrade_bench"
     ],
     "minecraft:recipe_type": [
-      "alloy_smelting"
+      "alloy_smelting",
+      "upgrade_bench"
+    ],
+    "minecraft:sound_event": [
+      "block.airlock.close",
+      "block.airlock.open",
+      "block.corrupted_gate.locked",
+      "block.corrupted_gate.unlock",
+      "block.crimson_portal.hum",
+      "block.crimson_portal.travel",
+      "entity.vermilion.bite",
+      "entity.vermilion.burrow",
+      "entity.vermilion.death",
+      "entity.vermilion.emerge",
+      "entity.vermilion.hurt",
+      "entity.vermilion.resonance",
+      "entity.vermilion.roar"
     ],
     "minecraft:worldgen/feature": [
       "crimson_corruption",
@@ -236,9 +278,11 @@
       "lunar_tree"
     ],
     "minecraft:worldgen/structure_piece": [
+      "crimson_station_piece",
       "lunar_outpost_piece"
     ],
     "minecraft:worldgen/structure_type": [
+      "crimson_station",
       "lunar_outpost"
     ],
     "neoforge:attachment_types": [
@@ -260,6 +304,7 @@
   },
   "datapack": {
     "dimension_type": [
+      "crimson_nest_type",
       "lunar_dimension_type"
     ],
     "neoforge/biome_modifier": [
@@ -268,6 +313,7 @@
       "spawn_spore_lure"
     ],
     "worldgen/biome": [
+      "crimson_nest_biome",
       "lunar_corrupted_wastes",
       "lunar_hidden_forest",
       "lunar_ice_fields",
@@ -307,9 +353,11 @@
       "pocket_lunar_ice"
     ],
     "worldgen/structure": [
+      "crimson_station",
       "lunar_outpost"
     ],
     "worldgen/structure_set": [
+      "crimson_station",
       "lunar_outpost"
     ],
     "worldgen/world_preset": [

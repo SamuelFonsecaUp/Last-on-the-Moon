@@ -10,5 +10,72 @@
     "sounds": [
       "lastonthemoon:block/airlock_close"
     ]
+  },
+  "block.crimson_portal.hum": {
+    "subtitle": "subtitles.lastonthemoon.crimson_portal.hum",
+    "sounds": [
+      { "name": "minecraft:block/beacon/ambient", "pitch": 0.58, "volume": 0.35 }
+    ]
+  },
+  "block.crimson_portal.travel": {
+    "subtitle": "subtitles.lastonthemoon.crimson_portal.travel",
+    "sounds": [
+      { "name": "minecraft:block/respawn_anchor/deplete", "pitch": 0.72, "volume": 0.75 }
+    ]
+  },
+  "block.corrupted_gate.unlock": {
+    "subtitle": "subtitles.lastonthemoon.corrupted_gate.unlock",
+    "sounds": [
+      { "name": "minecraft:block/amethyst/break1", "pitch": 0.65, "volume": 0.9 },
+      { "name": "minecraft:block/amethyst/break2", "pitch": 0.65, "volume": 0.9 }
+    ]
+  },
+  "block.corrupted_gate.locked": {
+    "subtitle": "subtitles.lastonthemoon.corrupted_gate.locked",
+    "sounds": [
+      { "name": "minecraft:block/amethyst/hit1", "pitch": 0.55, "volume": 0.65 }
+    ]
+  },
+  "entity.vermilion.roar": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.roar",
+    "sounds": [
+      { "name": "minecraft:mob/warden/roar", "pitch": 0.82, "volume": 1.0 }
+    ]
+  },
+  "entity.vermilion.bite": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.bite",
+    "sounds": [
+      { "name": "minecraft:mob/ravager/bite", "pitch": 0.78, "volume": 1.0 }
+    ]
+  },
+  "entity.vermilion.burrow": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.burrow",
+    "sounds": [
+      { "name": "minecraft:mob/warden/dig", "pitch": 0.85, "volume": 0.9 }
+    ]
+  },
+  "entity.vermilion.emerge": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.emerge",
+    "sounds": [
+      { "name": "minecraft:mob/warden/emerge", "pitch": 0.85, "volume": 1.0 }
+    ]
+  },
+  "entity.vermilion.resonance": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.resonance",
+    "sounds": [
+      { "name": "minecraft:block/beacon/power_select", "pitch": 0.55, "volume": 1.0 }
+    ]
+  },
+  "entity.vermilion.hurt": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.hurt",
+    "sounds": [
+      { "name": "minecraft:mob/ravager/hurt", "pitch": 0.75, "volume": 0.9 }
+    ]
+  },
+  "entity.vermilion.death": {
+    "subtitle": "subtitles.lastonthemoon.vermilion.death",
+    "sounds": [
+      { "name": "minecraft:mob/warden/death", "pitch": 0.8, "volume": 1.0 }
+    ]
   }
 }

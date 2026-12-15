@@ -230,6 +230,38 @@ public final class ModItems {
             () -> new DeferredSpawnEggItem(ModEntities.SPORE_LURE, 0x2A4A45, 0x00E5FF, new Item.Properties())
     );
 
+    // Vermilion Encounter & Boss Rewards
+    public static final DeferredItem<Item> CORRUPTED_KEY = ITEMS.register(
+            "corrupted_key",
+            () -> new com.samtche.lastonthemoon.item.CorruptedKeyItem(
+                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<Item> CRIMSON_RESONANCE_CORE = ITEMS.register(
+            "crimson_resonance_core",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<Item> STABILIZED_CRIMSON_CRYSTAL = ITEMS.register(
+            "stabilized_crimson_crystal",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<Item> VERMILION_CARAPACE_FRAGMENT = ITEMS.register(
+            "vermilion_carapace_fragment",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON))
+    );
+
+    public static final DeferredItem<Item> CRYSTALLIZED_MANDIBLE = ITEMS.register(
+            "crystallized_mandible",
+            () -> new Item(new Item.Properties().rarity(Rarity.RARE))
+    );
+
+    public static final DeferredItem<DeferredSpawnEggItem> VERMILION_SPAWN_EGG = ITEMS.register(
+            "vermilion_spawn_egg",
+            () -> new DeferredSpawnEggItem(ModEntities.VERMILION, 0x4A0A14, 0xFF2E4C, new Item.Properties())
+    );
+
     static {
         // B-51: IDs removed upstream without an alias. Old saves read them as their replacements.
         ITEMS.addAlias(LunaDesolate.id("titanium_ingot"), TITANIUM_IRON_ALLOY_INGOT.getId()); // 3d68366

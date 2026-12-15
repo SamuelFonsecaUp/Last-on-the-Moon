@@ -70,6 +70,24 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
                         .setRolls(ConstantValue.exactly(1))
                         .when(LootItemRandomChanceCondition.randomChance(0.35F))
                         .add(LootItem.lootTableItem(ModItems.LUNAR_QUARTZ_CRYSTAL.get()))));
+
+        add(ModEntities.VERMILION.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.CRIMSON_RESONANCE_CORE.get())
+                                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.STABILIZED_CRIMSON_CRYSTAL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 4.0F)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.VERMILION_CARAPACE_FRAGMENT.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModItems.CRYSTALLIZED_MANDIBLE.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))));
     }
 
     @Override
@@ -78,7 +96,8 @@ public class ModEntityLootTableProvider extends EntityLootSubProvider {
                 ModEntities.LUNAR_CRAWLER.get(),
                 ModEntities.RESONANCE_CYST.get(),
                 ModEntities.CORRUPTED_DRILL_DRONE.get(),
-                ModEntities.ANORTHOSITE_TORTOISE.get()
+                ModEntities.ANORTHOSITE_TORTOISE.get(),
+                ModEntities.VERMILION.get()
         );
     }
 }

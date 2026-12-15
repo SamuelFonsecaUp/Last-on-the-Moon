@@ -1,0 +1,48 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "kill_vermilion": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "lastonthemoon:vermilion"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.kill.desc",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.vermilion"
+        }
+      ]
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.kill.title",
+      "with": [
+        {
+          "translate": "entity.lastonthemoon.vermilion"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "kill_vermilion"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

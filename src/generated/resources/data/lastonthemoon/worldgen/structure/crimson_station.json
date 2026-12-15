@@ -1,0 +1,10 @@
+{
+  "type": "lastonthemoon:crimson_station",
+  "biomes": [
+    "lastonthemoon:lunar_corrupted_wastes",
+    "lastonthemoon:lunar_surface"
+  ],
+  "spawn_overrides": {},
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin"
+}

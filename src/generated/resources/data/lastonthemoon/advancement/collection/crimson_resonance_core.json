@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_crimson_resonance_core": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:crimson_resonance_core"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.crimson_resonance_core"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:crimson_resonance_core"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.crimson_resonance_core"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_crimson_resonance_core"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

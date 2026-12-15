@@ -93,11 +93,23 @@ public final class ModWorldGen {
     public static final ResourceKey<WorldPreset> LUNAR_WORLD_PRESET =
             ResourceKey.create(Registries.WORLD_PRESET, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "lunar_world"));
 
+    // Crimson Nest Boss Dimension & Biome
+    public static final ResourceKey<net.minecraft.world.level.Level> CRIMSON_NEST_DIMENSION =
+            ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_nest"));
+    public static final ResourceKey<DimensionType> CRIMSON_NEST_DIMENSION_TYPE =
+            ResourceKey.create(Registries.DIMENSION_TYPE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_nest_type"));
+    public static final ResourceKey<Biome> CRIMSON_NEST_BIOME =
+            ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_nest_biome"));
+
     // Structures
     public static final ResourceKey<Structure> LUNAR_OUTPOST_STRUCTURE =
             ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "lunar_outpost"));
     public static final ResourceKey<StructureSet> LUNAR_OUTPOST_STRUCTURE_SET =
             ResourceKey.create(Registries.STRUCTURE_SET, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "lunar_outpost"));
+    public static final ResourceKey<Structure> CRIMSON_STATION_STRUCTURE =
+            ResourceKey.create(Registries.STRUCTURE, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_station"));
+    public static final ResourceKey<StructureSet> CRIMSON_STATION_STRUCTURE_SET =
+            ResourceKey.create(Registries.STRUCTURE_SET, ResourceLocation.fromNamespaceAndPath(LunaDesolate.MODID, "crimson_station"));
 
     // Configured Features
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_LUNAR_QUARTZ_CF =
@@ -369,6 +381,22 @@ public final class ModWorldGen {
         forestGen.addFeature(GenerationStep.Decoration.UNDERGROUND_ORES, ORE_GEOTHERMAL_VENT_PF);
         forestGen.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, LUNAR_TREE_PF);
         context.register(LUNAR_HIDDEN_FOREST_BIOME, buildLunarBiome(forestGen, 0x041414));
+
+        // 5. Crimson Nest (Void boss dimension biome — no natural mob spawns)
+        BiomeGenerationSettings.Builder nestGen = new BiomeGenerationSettings.Builder(placedFeatures, carvers);
+        context.register(CRIMSON_NEST_BIOME, new Biome.BiomeBuilder()
+                .hasPrecipitation(false)
+                .temperature(0.5F)
+                .downfall(0.0F)
+                .specialEffects(new BiomeSpecialEffects.Builder()
+                        .skyColor(0x0A0205)
+                        .fogColor(0x1D050A)
+                        .waterColor(0x4A0A14)
+                        .waterFogColor(0x1D050A)
+                        .build())
+                .mobSpawnSettings(new MobSpawnSettings.Builder().build())
+                .generationSettings(nestGen.build())
+                .build());
     }
 
     private static Biome buildLunarBiome(BiomeGenerationSettings.Builder genBuilder, int fogColor) {
@@ -408,6 +436,19 @@ public final class ModWorldGen {
                 GenerationStep.Decoration.SURFACE_STRUCTURES,
                 TerrainAdjustment.BEARD_THIN
         )));
+
+        HolderSet<Biome> crimsonStationBiomes = HolderSet.direct(
+                biomes.getOrThrow(LUNAR_CORRUPTED_WASTES_BIOME),
+                biomes.getOrThrow(LUNAR_SURFACE_BIOME)
+        );
+        context.register(CRIMSON_STATION_STRUCTURE, new com.samtche.lastonthemoon.worldgen.structure.CrimsonStationStructure(
+                new Structure.StructureSettings(
+                        crimsonStationBiomes,
+                        Map.of(),
+                        GenerationStep.Decoration.SURFACE_STRUCTURES,
+                        TerrainAdjustment.BEARD_THIN
+                )
+        ));
     }
 
     private static void bootstrapStructureSets(BootstrapContext<StructureSet> context) {
@@ -415,6 +456,10 @@ public final class ModWorldGen {
         context.register(LUNAR_OUTPOST_STRUCTURE_SET, new StructureSet(
                 structures.getOrThrow(LUNAR_OUTPOST_STRUCTURE),
                 new RandomSpreadStructurePlacement(10, 4, RandomSpreadType.LINEAR, 142857)
+        ));
+        context.register(CRIMSON_STATION_STRUCTURE_SET, new StructureSet(
+                structures.getOrThrow(CRIMSON_STATION_STRUCTURE),
+                new RandomSpreadStructurePlacement(18, 8, RandomSpreadType.LINEAR, 74207)
         ));
     }
 
@@ -434,6 +479,23 @@ public final class ModWorldGen {
                 BlockTags.INFINIBURN_OVERWORLD,
                 LUNAR_SKY_EFFECTS,
                 0.04F,
+                new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)
+        ));
+        context.register(CRIMSON_NEST_DIMENSION_TYPE, new DimensionType(
+                OptionalLong.of(18000L),
+                false,
+                true,
+                false,
+                false,
+                1.0,
+                true,
+                false,
+                0,
+                256,
+                256,
+                BlockTags.INFINIBURN_OVERWORLD,
+                LUNAR_SKY_EFFECTS,
+                0.08F,
                 new DimensionType.MonsterSettings(false, false, UniformInt.of(0, 7), 0)
         ));
     }

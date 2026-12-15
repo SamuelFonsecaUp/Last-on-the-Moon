@@ -133,6 +133,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
                         ))));
         dropSelf(ModBlocks.CORRUPTED_HIVE_PILLAR.get());
         dropSelf(ModBlocks.SPORE_GEYSER.get());
+        add(ModBlocks.CRIMSON_RESONANCE_PORTAL.get(), noDrop());
+        add(ModBlocks.CORRUPTED_ARENA_GATE.get(), noDrop());
     }
 
     @Override

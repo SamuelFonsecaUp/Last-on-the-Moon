@@ -1,0 +1,11 @@
+{
+  "type": "lastonthemoon:crimson_nest_type",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "lastonthemoon:crimson_nest_biome",
+      "layers": [],
+      "structure_overrides": []
+    }
+  }
+}

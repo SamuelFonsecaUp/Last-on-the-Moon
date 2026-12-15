@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_corrupted_key": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:corrupted_key"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.corrupted_key"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:corrupted_key"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.corrupted_key"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_corrupted_key"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

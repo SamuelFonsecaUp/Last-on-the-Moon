@@ -26,6 +26,12 @@ public final class ModStructures {
     public static final DeferredHolder<StructurePieceType, StructurePieceType> LUNAR_OUTPOST_PIECE =
             STRUCTURE_PIECE_TYPES.register("lunar_outpost_piece", () -> LunarOutpostPiece::new);
 
+    public static final DeferredHolder<StructureType<?>, StructureType<com.samtche.lastonthemoon.worldgen.structure.CrimsonStationStructure>> CRIMSON_STATION_TYPE =
+            STRUCTURE_TYPES.register("crimson_station", () -> () -> com.samtche.lastonthemoon.worldgen.structure.CrimsonStationStructure.CODEC);
+
+    public static final DeferredHolder<StructurePieceType, StructurePieceType> CRIMSON_STATION_PIECE =
+            STRUCTURE_PIECE_TYPES.register("crimson_station_piece", () -> com.samtche.lastonthemoon.worldgen.structure.CrimsonStationPiece::new);
+
     private ModStructures() {
     }
 

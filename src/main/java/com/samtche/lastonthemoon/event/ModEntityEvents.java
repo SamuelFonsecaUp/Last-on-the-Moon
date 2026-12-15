@@ -33,6 +33,7 @@ public final class ModEntityEvents {
         event.put(ModEntities.SELENE_MOTH.get(), SeleneMothEntity.createAttributes().build());
         event.put(ModEntities.SELENITE_WEAVER.get(), SeleniteWeaverEntity.createAttributes().build());
         event.put(ModEntities.SPORE_LURE.get(), SporeLureEntity.createAttributes().build());
+        event.put(ModEntities.VERMILION.get(), com.samtche.lastonthemoon.entity.VermilionEntity.createAttributes().build());
     }
 
     @SubscribeEvent

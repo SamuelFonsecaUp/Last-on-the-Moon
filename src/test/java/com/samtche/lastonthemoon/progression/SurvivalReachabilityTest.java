@@ -258,6 +258,8 @@ class SurvivalReachabilityTest {
             rules.addAll(vanillaRules());
             rules.addAll(machineRules());
             rules.addAll(jsonRecipes());
+            rules.add(Rule.of("Vermilion encounter", List.of(MOD + "corrupted_key"),
+                    new ArrayList<>(lootItems("entities/vermilion"))));
         }
 
         void close() {

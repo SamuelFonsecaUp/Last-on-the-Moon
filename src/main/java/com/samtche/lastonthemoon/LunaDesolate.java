@@ -49,6 +49,7 @@ public class LunaDesolate {
         ModFeatures.register(modEventBus);
         ModStructures.register(modEventBus);
         ModParticles.register(modEventBus);
+        com.samtche.lastonthemoon.registry.ModSounds.register(modEventBus);
         com.samtche.lastonthemoon.sound.AirlockSounds.register(modEventBus);
         LOGGER.info("Last on the Moon initialized.");
     }

@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "axis=z": { "model": "lastonthemoon:block/crimson_resonance_portal_ew" },
+    "axis=x": { "model": "lastonthemoon:block/crimson_resonance_portal_ns" }
+  }
+}

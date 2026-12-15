@@ -1,0 +1,43 @@
+{
+  "parent": "lastonthemoon:story/root",
+  "criteria": {
+    "has_vermilion_carapace_fragment": {
+      "conditions": {
+        "items": [
+          {
+            "items": "lastonthemoon:vermilion_carapace_fragment"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.lastonthemoon.collect.desc",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.vermilion_carapace_fragment"
+        }
+      ]
+    },
+    "icon": {
+      "count": 1,
+      "id": "lastonthemoon:vermilion_carapace_fragment"
+    },
+    "title": {
+      "translate": "advancement.lastonthemoon.collect.title",
+      "with": [
+        {
+          "translate": "item.lastonthemoon.vermilion_carapace_fragment"
+        }
+      ]
+    }
+  },
+  "requirements": [
+    [
+      "has_vermilion_carapace_fragment"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

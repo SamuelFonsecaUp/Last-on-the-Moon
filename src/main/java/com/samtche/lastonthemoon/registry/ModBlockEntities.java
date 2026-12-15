@@ -81,6 +81,10 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("fabrication_bench", () -> BlockEntityType.Builder
                     .of(com.samtche.lastonthemoon.block.entity.FabricationBenchBlockEntity::new, ModBlocks.FABRICATION_BENCH.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<com.samtche.lastonthemoon.block.entity.CrimsonPortalBlockEntity>> CRIMSON_PORTAL =
+            BLOCK_ENTITIES.register("crimson_portal", () -> BlockEntityType.Builder
+                    .of(com.samtche.lastonthemoon.block.entity.CrimsonPortalBlockEntity::new, ModBlocks.CRIMSON_RESONANCE_PORTAL.get()).build(null));
+
     private ModBlockEntities() {
     }
 

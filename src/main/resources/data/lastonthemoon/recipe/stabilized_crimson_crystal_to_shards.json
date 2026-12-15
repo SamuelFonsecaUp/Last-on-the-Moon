@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "lastonthemoon:stabilized_crimson_crystal" }
+  ],
+  "result": {
+    "id": "lastonthemoon:crimson_shard",
+    "count": 4
+  }
+}

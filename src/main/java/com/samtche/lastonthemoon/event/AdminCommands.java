@@ -61,6 +61,36 @@ public final class AdminCommands {
                                             rooms, volume), false);
                                     return 1;
                                 }))
+                        .then(Commands.literal("vermilion")
+                                .then(Commands.literal("status")
+                                        .executes(ctx -> {
+                                            var data = com.samtche.lastonthemoon.world.vermilion.CrimsonNestSavedData.get(ctx.getSource().getServer());
+                                            int total = data.getEncounters().size();
+                                            long unlocked = data.getEncounters().values().stream().filter(r -> r.gateUnlocked).count();
+                                            long defeated = data.getEncounters().values().stream().filter(r -> r.bossDefeated).count();
+                                            ctx.getSource().sendSuccess(() -> Component.translatable(
+                                                    "command.lastonthemoon.vermilion_status",
+                                                    total, unlocked, defeated), false);
+                                            return 1;
+                                        }))
+                                .then(Commands.literal("reset")
+                                        .then(Commands.argument("encounter_id", IntegerArgumentType.integer(0))
+                                                .executes(ctx -> {
+                                                    int id = IntegerArgumentType.getInteger(ctx, "encounter_id");
+                                                    var data = com.samtche.lastonthemoon.world.vermilion.CrimsonNestSavedData.get(ctx.getSource().getServer());
+                                                    var rec = data.getEncounter(id);
+                                                    if (rec == null) {
+                                                        ctx.getSource().sendFailure(Component.translatable("command.lastonthemoon.vermilion_not_found", id));
+                                                        return 0;
+                                                    }
+                                                    rec.bossSpawned = false;
+                                                    rec.bossDefeated = false;
+                                                    rec.activeBossUuid = null;
+                                                    data.setDirty();
+                                                    ctx.getSource().sendSuccess(() -> Component.translatable(
+                                                            "command.lastonthemoon.vermilion_reset", id), true);
+                                                    return 1;
+                                                }))))
         );
     }
 }

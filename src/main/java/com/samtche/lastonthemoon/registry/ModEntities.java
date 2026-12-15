@@ -72,6 +72,13 @@ public final class ModEntities {
                     .clientTrackingRange(10)
                     .build("spore_lure"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<com.samtche.lastonthemoon.entity.VermilionEntity>> VERMILION =
+            ENTITY_TYPES.register("vermilion", () -> EntityType.Builder
+                    .of(com.samtche.lastonthemoon.entity.VermilionEntity::new, MobCategory.MONSTER)
+                    .sized(2.1F, 2.8F)
+                    .clientTrackingRange(12)
+                    .build("vermilion"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<SporeProjectileEntity>> SPORE_PROJECTILE =
             ENTITY_TYPES.register("spore_projectile", () -> EntityType.Builder
                     .<SporeProjectileEntity>of(SporeProjectileEntity::new, MobCategory.MISC)
