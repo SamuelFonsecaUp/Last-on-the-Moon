@@ -16,7 +16,7 @@ import software.bernie.geckolib.renderer.GeoEntityRenderer;
  */
 public class VermilionRenderer extends GeoEntityRenderer<VermilionEntity> {
     public VermilionRenderer(EntityRendererProvider.Context context) {
-        super(context, new LunarGeoModel<>("vermilion", false));
+        super(context, new LunarGeoModel<>("vermilion", true));
         this.shadowRadius = 1.4F;
         addRenderLayer(new LunarEmissiveGeoLayer<>(this, "vermilion"));
     }

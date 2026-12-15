@@ -71,6 +71,8 @@ public class VermilionEntity extends Monster implements GeoEntity {
             SynchedEntityData.defineId(VermilionEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> PHASE =
             SynchedEntityData.defineId(VermilionEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<BlockPos> EMERGE_TARGET =
+            SynchedEntityData.defineId(VermilionEntity.class, EntityDataSerializers.BLOCK_POS);
 
     private static final RawAnimation ANIM_IDLE = RawAnimation.begin().thenLoop("animation.vermilion.idle");
     private static final RawAnimation ANIM_SLITHER = RawAnimation.begin().thenLoop("animation.vermilion.slither");
@@ -145,6 +147,7 @@ public class VermilionEntity extends Monster implements GeoEntity {
         builder.define(ACTION_TICK, 0);
         builder.define(SUBMERGED, false);
         builder.define(PHASE, 1);
+        builder.define(EMERGE_TARGET, BlockPos.ZERO);
     }
 
     @Override
@@ -186,9 +189,18 @@ public class VermilionEntity extends Monster implements GeoEntity {
         return this.entityData.get(SUBMERGED);
     }
 
+    public BlockPos getEmergeTarget() {
+        return this.entityData.get(EMERGE_TARGET);
+    }
+
     private void setSubmerged(boolean submerged) {
         this.entityData.set(SUBMERGED, submerged);
         this.noPhysics = submerged;
+        this.setNoGravity(submerged);
+        if (submerged) {
+            this.setDeltaMovement(Vec3.ZERO);
+            this.resetFallDistance();
+        }
     }
 
     public int getPhase() {
@@ -342,9 +354,13 @@ public class VermilionEntity extends Monster implements GeoEntity {
                 }
             }
             case STATE_BURROW -> {
+                this.resetFallDistance();
                 if (tick >= 26) {
+                    BlockPos emergePos = pickEmergencePoint(target);
+                    this.entityData.set(EMERGE_TARGET, emergePos);
+                    this.moveTo(emergePos.getX() + 0.5, emergePos.getY(), emergePos.getZ() + 0.5, this.getYRot(), 0.0F);
                     setSubmerged(true);
-                    submergedTicks = 34;
+                    submergedTicks = 45;
                 }
             }
             case STATE_BITE -> {
@@ -414,22 +430,56 @@ public class VermilionEntity extends Monster implements GeoEntity {
     }
 
     private void handleSubmergedMovement(ServerLevel level) {
+        this.setDeltaMovement(Vec3.ZERO);
+        this.resetFallDistance();
         submergedTicks--;
-        if (submergedTicks % 4 == 0) {
-            level.sendParticles(CRIMSON_SPARK, this.getX(), this.getY() + 0.25, this.getZ(), 8, 0.8, 0.1, 0.8, 0.04);
+        BlockPos emergePos = getEmergeTarget();
+        if (emergePos.equals(BlockPos.ZERO)) {
+            emergePos = this.blockPosition();
+        }
+        if (submergedTicks % 5 == 0) {
+            level.playSound(null, emergePos, ModSounds.VERMILION_BURROW.get(), SoundSource.HOSTILE, 0.7F, 0.72F);
+            level.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                    emergePos.getX() + 0.5, emergePos.getY() + 0.2, emergePos.getZ() + 0.5,
+                    4, 0.6, 0.1, 0.6, 0.02);
         }
         if (submergedTicks <= 0) {
-            BlockPos emergePos = pickEmergencePoint();
-            this.moveTo(emergePos.getX() + 0.5, emergePos.getY(), emergePos.getZ() + 0.5, this.getYRot(), 0.0F);
+            LivingEntity target = this.getTarget();
+            float yaw = this.getYRot();
+            if (target != null) {
+                double dx = target.getX() - (emergePos.getX() + 0.5);
+                double dz = target.getZ() - (emergePos.getZ() + 0.5);
+                yaw = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
+            }
+            this.moveTo(emergePos.getX() + 0.5, emergePos.getY(), emergePos.getZ() + 0.5, yaw, 0.0F);
+            this.setYRot(yaw);
+            this.yBodyRot = yaw;
+            this.yHeadRot = yaw;
             setSubmerged(false);
             setActionState(STATE_EMERGE);
         }
     }
 
-    private BlockPos pickEmergencePoint() {
+    private BlockPos pickEmergencePoint(@Nullable LivingEntity target) {
         if (!nestOrigin.equals(BlockPos.ZERO)) {
             BlockPos local = CrimsonNestMarkers.NEST_EMERGENCE_POINTS.get(this.random.nextInt(CrimsonNestMarkers.NEST_EMERGENCE_POINTS.size()));
             return nestOrigin.offset(local);
+        }
+        if (target != null) {
+            double angle = this.random.nextDouble() * Math.PI * 2.0;
+            double dist = 5.0 + this.random.nextDouble() * 4.0;
+            int tx = Mth.floor(target.getX() + Math.cos(angle) * dist);
+            int tz = Mth.floor(target.getZ() + Math.sin(angle) * dist);
+            int ty = target.blockPosition().getY();
+            BlockPos candidate = new BlockPos(tx, ty, tz);
+            // Snap down/up up to 4 blocks to find solid ground
+            for (int dy = 3; dy >= -4; dy--) {
+                BlockPos check = candidate.offset(0, dy, 0);
+                if (this.level().getBlockState(check.below()).isSolid() && this.level().isEmptyBlock(check)) {
+                    return check;
+                }
+            }
+            return target.blockPosition();
         }
         return this.blockPosition();
     }
@@ -456,8 +506,23 @@ public class VermilionEntity extends Monster implements GeoEntity {
         }
     }
 
+    @Override
+    public boolean isInvulnerableTo(DamageSource source) {
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return false;
+        }
+        if (source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.CRAMMING)
+                || source.is(DamageTypes.FALL) || source.is(DamageTypes.DROWN)) {
+            return true;
+        }
+        if (isSubmerged() || getActionState() == STATE_BURROW) {
+            return true;
+        }
+        return super.isInvulnerableTo(source);
+    }
+
     public boolean hurtFromPart(VermilionPartEntity part, DamageSource source, float amount) {
-        if (isSubmerged() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (isInvulnerableTo(source)) {
             return false;
         }
         float adjusted = (isCoreExposed() && part.isWeakPoint) ? amount * 1.5F : amount;
@@ -466,10 +531,7 @@ public class VermilionEntity extends Monster implements GeoEntity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (source.is(DamageTypes.IN_WALL) || source.is(DamageTypes.CRAMMING)) {
-            return false;
-        }
-        if (isSubmerged() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (isInvulnerableTo(source)) {
             return false;
         }
         boolean hit = super.hurt(source, amount);
@@ -518,12 +580,29 @@ public class VermilionEntity extends Monster implements GeoEntity {
     }
 
     private void spawnClientParticles() {
-        if (isSubmerged() || getActionState() == STATE_RESONANCE) {
+        if (isSubmerged()) {
+            BlockPos target = getEmergeTarget();
+            double cx = (target.equals(BlockPos.ZERO) ? this.getX() : target.getX() + 0.5);
+            double cy = (target.equals(BlockPos.ZERO) ? this.getY() : target.getY()) + 0.12;
+            double cz = (target.equals(BlockPos.ZERO) ? this.getZ() : target.getZ() + 0.5);
+            double radius = 2.4;
+            for (int i = 0; i < 6; i++) {
+                double angle = (this.tickCount * 0.25) + (i * Math.PI / 3.0);
+                double px = cx + Math.cos(angle) * radius;
+                double pz = cz + Math.sin(angle) * radius;
+                this.level().addParticle(CRIMSON_SPARK, px, cy, pz, 0.0, 0.08, 0.0);
+            }
             this.level().addParticle(CRIMSON_SPARK,
-                    this.getX() + (this.random.nextDouble() - 0.5) * 1.8,
-                    this.getY() + 0.3,
-                    this.getZ() + (this.random.nextDouble() - 0.5) * 1.8,
-                    0.0, 0.04, 0.0);
+                    cx + (this.random.nextDouble() - 0.5) * 1.1,
+                    cy + 0.2,
+                    cz + (this.random.nextDouble() - 0.5) * 1.1,
+                    0.0, 0.14, 0.0);
+        } else if (getActionState() == STATE_RESONANCE) {
+            this.level().addParticle(CRIMSON_SPARK,
+                    this.getX() + (this.random.nextDouble() - 0.5) * 2.0,
+                    this.getY() + 0.4,
+                    this.getZ() + (this.random.nextDouble() - 0.5) * 2.0,
+                    0.0, 0.06, 0.0);
         }
     }
 
@@ -553,9 +632,19 @@ public class VermilionEntity extends Monster implements GeoEntity {
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
-        controllers.add(new AnimationController<>(this, "main", 4, state -> {
+        controllers.add(new AnimationController<>(this, "locomotion", 4, state -> {
             if (this.isDeadOrDying()) {
                 return state.setAndContinue(ANIM_DEATH);
+            }
+            int action = getActionState();
+            if (action == STATE_EMERGE || action == STATE_BURROW || action == STATE_RESONANCE) {
+                return PlayState.STOP;
+            }
+            return state.setAndContinue(state.isMoving() ? ANIM_SLITHER : ANIM_IDLE);
+        }));
+        controllers.add(new AnimationController<>(this, "action", 2, state -> {
+            if (this.isDeadOrDying()) {
+                return PlayState.STOP;
             }
             return switch (getActionState()) {
                 case STATE_EMERGE -> state.setAndContinue(ANIM_EMERGE);
@@ -564,7 +653,7 @@ public class VermilionEntity extends Monster implements GeoEntity {
                 case STATE_CHARGE -> state.setAndContinue(ANIM_CHARGE);
                 case STATE_RESONANCE -> state.setAndContinue(ANIM_RESONANCE);
                 case STATE_EXPOSE_CORE -> state.setAndContinue(ANIM_EXPOSE_CORE);
-                default -> state.setAndContinue(state.isMoving() ? ANIM_SLITHER : ANIM_IDLE);
+                default -> PlayState.STOP;
             };
         }));
         controllers.add(new AnimationController<>(this, "hurt", 2, state -> PlayState.STOP)

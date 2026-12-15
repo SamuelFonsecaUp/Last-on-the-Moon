@@ -41,7 +41,12 @@ public class VermilionPartEntity extends PartEntity<VermilionEntity> {
 
     @Override
     public boolean isPickable() {
-        return !getParent().isSubmerged();
+        return !getParent().isSubmerged() && getParent().getActionState() != VermilionEntity.STATE_BURROW;
+    }
+
+    @Override
+    public boolean isInvulnerableTo(DamageSource source) {
+        return getParent().isInvulnerableTo(source);
     }
 
     @Override
