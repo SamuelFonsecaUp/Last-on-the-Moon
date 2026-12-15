@@ -4,6 +4,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 
 ## Estrutura das pastas
 - `blockbench/alloy_smelter/` — Forno de Arco / Ligas (`alloy_smelter.bbmodel`, `alloy_smelter_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
+- `blockbench/basic_eva_suit/` — Traje Espacial EVA Tier 1 MK-IV (`basic_eva_layer_1.bbmodel`, `.geo.json`, `.png`, `_glowmask.png`)
 - `blockbench/cosmic_collector/` — Coletor Cósmico (`cosmic_collector.bbmodel`, `cosmic_collector_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/crimson_rtg_generator/` — Reator RTG de Cristal Carmesim (`crimson_rtg.bbmodel`, `crimson_rtg_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/electrolyzer/` — Eletrolisador (`electrolyzer.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
