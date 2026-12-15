@@ -600,33 +600,6 @@ public final class ClientEvents {
     }
 
     @SubscribeEvent
-    public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
-        for (var entry : event.getModels().entrySet()) {
-            var mrl = entry.getKey();
-            if (!LunaDesolate.MODID.equals(mrl.id().getNamespace()) || "inventory".equals(mrl.getVariant())) {
-                continue;
-            }
-            String path = mrl.id().getPath();
-            if ("hull_plating_white".equals(path)) {
-                entry.setValue(new com.samtche.lastonthemoon.client.model.HullPlatingBakedModel(
-                        entry.getValue(),
-                        com.samtche.lastonthemoon.registry.ModBlocks.HULL_PLATING_WHITE.get(),
-                        "hull_plating_white"));
-            } else if ("hull_plating_dark".equals(path)) {
-                entry.setValue(new com.samtche.lastonthemoon.client.model.HullPlatingBakedModel(
-                        entry.getValue(),
-                        com.samtche.lastonthemoon.registry.ModBlocks.HULL_PLATING_DARK.get(),
-                        "hull_plating_dark"));
-            } else if ("reinforced_hull_cladding".equals(path)) {
-                entry.setValue(new com.samtche.lastonthemoon.client.model.HullPlatingBakedModel(
-                        entry.getValue(),
-                        com.samtche.lastonthemoon.registry.ModBlocks.REINFORCED_HULL_CLADDING.get(),
-                        "reinforced_hull_cladding"));
-            }
-        }
-    }
-
-    @SubscribeEvent
     public static void onScreenOpen(ScreenEvent.Opening event) {
         if (ModClientConfig.customTitleScreen()
                 && event.getNewScreen() instanceof TitleScreen && !(event.getNewScreen() instanceof LastTitleScreen)) {
