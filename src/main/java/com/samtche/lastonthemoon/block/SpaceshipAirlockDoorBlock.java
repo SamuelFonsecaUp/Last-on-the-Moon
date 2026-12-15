@@ -210,7 +210,7 @@ public class SpaceshipAirlockDoorBlock extends BaseEntityBlock {
             }
             level.playSound(null, lowerPos,
                     AirlockSounds.resolve(open),
-                    SoundSource.BLOCKS, 0.22F, 1.0F);
+                    SoundSource.BLOCKS, 0.30F, 1.0F);
         } else {
             level.setBlock(lowerPos, lowerState, 3);
         }
