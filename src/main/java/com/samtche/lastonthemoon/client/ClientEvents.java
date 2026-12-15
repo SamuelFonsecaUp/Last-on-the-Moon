@@ -143,6 +143,10 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.client.renderer.UpgradeBenchRenderer::new
         );
         event.registerBlockEntityRenderer(
+                com.samtche.lastonthemoon.registry.ModBlockEntities.ALLOY_SMELTER.get(),
+                com.samtche.lastonthemoon.client.renderer.AlloySmelterRenderer::new
+        );
+        event.registerBlockEntityRenderer(
                 com.samtche.lastonthemoon.registry.ModBlockEntities.OXYGEN_SEALER.get(),
                 com.samtche.lastonthemoon.client.renderer.OxygenSealerRenderer::new
         );
@@ -259,6 +263,7 @@ public final class ClientEvents {
         };
         event.registerItem(
                 animatedBlockItemExtensions,
+                com.samtche.lastonthemoon.registry.ModBlocks.ALLOY_SMELTER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.FABRICATION_BENCH.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.UPGRADE_BENCH.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.EMERGENCY_LOCKER.asItem(),

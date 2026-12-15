@@ -1,5 +1,6 @@
 package com.samtche.lastonthemoon.block.entity;
 
+import com.samtche.lastonthemoon.block.AlloySmelterBlock;
 import com.samtche.lastonthemoon.menu.MachineKind;
 import com.samtche.lastonthemoon.menu.MachineMenu;
 import com.samtche.lastonthemoon.recipe.AlloySmeltingRecipe;
@@ -8,10 +9,20 @@ import com.samtche.lastonthemoon.registry.ModRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.Optional;
 
@@ -19,7 +30,10 @@ import java.util.Optional;
  * Alloy Smelter BlockEntity (Forno de Arco):
  * Consumes 40 FE/t for 160 ticks to smelt two ingredients into Silicon Ingot + Slag.
  */
-public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity {
+public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity implements GeoBlockEntity {
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.alloy_smelter.idle");
+    private static final RawAnimation SMELTING_ANIM = RawAnimation.begin().thenLoop("animation.alloy_smelter.smelting");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     public static final int SLOT_INPUT_A = 0;
     public static final int SLOT_INPUT_B = 1;
     public static final int SLOT_OUTPUT = 2;
@@ -165,5 +179,31 @@ public class AlloySmelterBlockEntity extends AbstractMachineBlockEntity {
         if (tag.contains("MaxProgress")) {
             maxProgress = Math.max(1, tag.getInt("MaxProgress"));
         }
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "alloy_smelter_controller", 5, state -> {
+            boolean lit = getBlockState().hasProperty(AlloySmelterBlock.LIT)
+                    && getBlockState().getValue(AlloySmelterBlock.LIT);
+            return state.setAndContinue(lit ? SMELTING_ANIM : IDLE_ANIM);
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

@@ -1,0 +1,141 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.alloy_smelter.idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "agitator": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.alloy_smelter.activate": {
+      "loop": false,
+      "animation_length": 0.6,
+      "bones": {
+        "agitator": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              -0.24,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.alloy_smelter.smelting": {
+      "loop": true,
+      "animation_length": 2.4,
+      "bones": {
+        "agitator": {
+          "position": {
+            "0": [
+              0,
+              -0.24,
+              0
+            ],
+            "2.4": [
+              0,
+              -0.24,
+              0
+            ]
+          },
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.6": [
+              0,
+              90,
+              0
+            ],
+            "1.2": [
+              0,
+              180,
+              0
+            ],
+            "1.8": [
+              0,
+              270,
+              0
+            ],
+            "2.4": [
+              0,
+              360,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.alloy_smelter.complete": {
+      "loop": false,
+      "animation_length": 1.2,
+      "bones": {
+        "agitator": {
+          "position": {
+            "0": [
+              0,
+              -0.24,
+              0
+            ],
+            "0.4": [
+              0,
+              0,
+              0
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "casting_drawer": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.45": [
+              0,
+              0,
+              -0.7
+            ],
+            "0.85": [
+              0,
+              0,
+              -0.7
+            ],
+            "1.2": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

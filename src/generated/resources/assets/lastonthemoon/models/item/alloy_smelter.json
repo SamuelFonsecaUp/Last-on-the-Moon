@@ -1,3 +1,6 @@
 {
-  "parent": "lastonthemoon:block/alloy_smelter_off"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "lastonthemoon:block/alloy_smelter_front_on"
+  }
 }

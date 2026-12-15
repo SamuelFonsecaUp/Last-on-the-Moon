@@ -503,17 +503,23 @@ public final class ModBlocks {
             LunaDesolate.id("animations/block/oxygen_sealer.animation.json"),
             1.0F
     );
-    public static final DeferredBlock<Block> ALLOY_SMELTER = registerBlock(
+    public static final DeferredBlock<Block> ALLOY_SMELTER = registerAnimatedBlock(
             "alloy_smelter",
             () -> new AlloySmelterBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(3.5F, 8.0F)
                     .requiresCorrectToolForDrops()
+                    .noOcclusion()
                     .lightLevel(state -> state.hasProperty(AlloySmelterBlock.LIT) && state.getValue(AlloySmelterBlock.LIT)
                             ? 12
                             : (state.hasProperty(SimpleMachineBlock.POWERED)
                                     && state.getValue(SimpleMachineBlock.POWERED) ? 5 : 0))
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)),
+            LunaDesolate.id("geo/block/alloy_smelter.geo.json"),
+            LunaDesolate.id("textures/block/alloy_smelter.png"),
+            LunaDesolate.id("textures/block/alloy_smelter_glowmask.png"),
+            LunaDesolate.id("animations/block/alloy_smelter.animation.json"),
+            1.0F
     );
     public static final DeferredBlock<Block> ELECTROLYZER = registerAnimatedBlock(
             "electrolyzer",

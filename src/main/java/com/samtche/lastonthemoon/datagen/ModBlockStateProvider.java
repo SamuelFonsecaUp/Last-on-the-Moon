@@ -559,35 +559,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void registerAlloySmelter() {
-        ModelFile onModel = models().cube(
-                "alloy_smelter",
-                modLoc("block/alloy_smelter_bottom"),
-                modLoc("block/alloy_smelter_top"),
-                modLoc("block/alloy_smelter_front_on"),
-                modLoc("block/alloy_smelter_back"),
-                modLoc("block/alloy_smelter_side"),
-                modLoc("block/alloy_smelter_side")
-        ).texture("particle", modLoc("block/alloy_smelter_front_on"));
-
-        ModelFile offModel = models().cube(
-                "alloy_smelter_off",
-                modLoc("block/alloy_smelter_bottom"),
-                modLoc("block/alloy_smelter_top"),
-                modLoc("block/alloy_smelter_front_off"),
-                modLoc("block/alloy_smelter_back"),
-                modLoc("block/alloy_smelter_side"),
-                modLoc("block/alloy_smelter_side")
-        ).texture("particle", modLoc("block/alloy_smelter_front_off"));
-
-        getVariantBuilder(ModBlocks.ALLOY_SMELTER.get()).forAllStates(state -> {
-            Direction dir = state.getValue(SimpleMachineBlock.FACING);
-            boolean lit = state.getValue(com.samtche.lastonthemoon.block.AlloySmelterBlock.LIT);
-            return ConfiguredModel.builder()
-                    .modelFile(lit ? onModel : offModel)
-                    .rotationY(((int) dir.toYRot() + 180) % 360)
-                    .build();
-        });
-        simpleBlockItem(ModBlocks.ALLOY_SMELTER.get(), offModel);
+        ModelFile smelterParticle = models().getBuilder("block/alloy_smelter")
+                .texture("particle", modLoc("block/alloy_smelter_front_on"));
+        getVariantBuilder(ModBlocks.ALLOY_SMELTER.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(smelterParticle).build());
+        itemModels().getBuilder("alloy_smelter")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/alloy_smelter_front_on"));
     }
 
     private void registerHydrogenGenerator() {
