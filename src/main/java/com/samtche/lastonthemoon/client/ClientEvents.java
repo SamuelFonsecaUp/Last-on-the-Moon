@@ -250,6 +250,25 @@ public final class ClientEvents {
                 ModItems.EXTRACTION_CLAW_TIER6.get()
         );
 
+        IClientItemExtensions plasmaWeaponExtensions = new IClientItemExtensions() {
+            @Override
+            public HumanoidModel.ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                if (entityLiving == Minecraft.getInstance().player
+                        && hand == InteractionHand.MAIN_HAND
+                        && (plasmaAdsProgress > 0.05F
+                        || plasmaArmPoseTicks > 0
+                        || Minecraft.getInstance().options.keyAttack.isDown())) {
+                    return HumanoidModel.ArmPose.BOW_AND_ARROW;
+                }
+                return HumanoidModel.ArmPose.ITEM;
+            }
+        };
+        event.registerItem(
+                plasmaWeaponExtensions,
+                ModItems.PLASMA_PISTOL.get(),
+                ModItems.PLASMA_RIFLE.get()
+        );
+
         IClientItemExtensions animatedBlockItemExtensions = new IClientItemExtensions() {
             private com.samtche.lastonthemoon.client.renderer.AnimatedBlockItemRenderer renderer;
 
@@ -341,6 +360,7 @@ public final class ClientEvents {
     private static float prevPlasmaRecoilProgress = 0.0F;
     private static int plasmaHitmarkerTicks = 0;
     private static int plasmaClientFireCooldown = 0;
+    private static int plasmaArmPoseTicks = 0;
     private static boolean wasRifleShiftRight = false;
 
     public static void triggerPlasmaHitmarker() {
@@ -399,6 +419,9 @@ public final class ClientEvents {
         if (plasmaClientFireCooldown > 0) {
             plasmaClientFireCooldown--;
         }
+        if (plasmaArmPoseTicks > 0) {
+            plasmaArmPoseTicks--;
+        }
 
         boolean holdingPistol = mc.player != null
                 && mc.level != null
@@ -431,6 +454,7 @@ public final class ClientEvents {
                     && (mc.player.isCreative() || pistol.getEnergy(pistolStack) >= PlasmaPistolItem.ENERGY_PER_SHOT)) {
                 PacketDistributor.sendToServer(new ModNetwork.PlasmaPistolFirePayload(plasmaAdsProgress > 0.5F));
                 plasmaRecoilProgress = 1.0F;
+                plasmaArmPoseTicks = 12;
                 plasmaClientFireCooldown = PlasmaPistolItem.COOLDOWN_TICKS;
             }
         } else if (holdingRifle && mc.options.keyAttack.isDown() && plasmaClientFireCooldown == 0) {
@@ -440,6 +464,7 @@ public final class ClientEvents {
                     && (mc.player.isCreative() || rifle.getEnergy(rifleStack) >= rifle.getShotEnergyCost(rifleStack))) {
                 PacketDistributor.sendToServer(new ModNetwork.PlasmaRifleFirePayload(plasmaAdsProgress > 0.5F));
                 plasmaRecoilProgress = rifle.isPiercingMode(rifleStack) ? 1.25F : 0.65F;
+                plasmaArmPoseTicks = 12;
                 plasmaClientFireCooldown = rifle.getCooldownTicks(rifleStack);
             }
         }
