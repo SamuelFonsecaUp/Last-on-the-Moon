@@ -34,34 +34,24 @@ public class HullPlatingBakedModel extends BakedModelWrapper<BakedModel> {
     public static final ModelProperty<Long> FACE_CTM_INDICES = new ModelProperty<>();
 
     private static final int CTM_TILE_COUNT = 47;
-    private static final int[] MASK_TO_INDEX = new int[256];
-
-    static {
-        int idx = 0;
-        for (int n = 0; n <= 1; n++) {
-            for (int e = 0; e <= 1; e++) {
-                for (int s = 0; s <= 1; s++) {
-                    for (int w = 0; w <= 1; w++) {
-                        int maxNe = (n == 1 && e == 1) ? 1 : 0;
-                        int maxSe = (s == 1 && e == 1) ? 1 : 0;
-                        int maxSw = (s == 1 && w == 1) ? 1 : 0;
-                        int maxNw = (n == 1 && w == 1) ? 1 : 0;
-                        for (int ne = 0; ne <= maxNe; ne++) {
-                            for (int se = 0; se <= maxSe; se++) {
-                                for (int sw = 0; sw <= maxSw; sw++) {
-                                    for (int nw = 0; nw <= maxNw; nw++) {
-                                        int mask = (n) | (ne << 1) | (e << 2) | (se << 3)
-                                                | (s << 4) | (sw << 5) | (w << 6) | (nw << 7);
-                                        MASK_TO_INDEX[mask] = idx++;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+    private static final int[] MKII_CTM_INDEX = {
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+        0, 1, 2, 16, 4, 5, 6, 17, 8, 9, 10, 18, 12, 13, 14, 19,
+        0, 1, 2, 3, 4, 5, 20, 21, 8, 9, 10, 11, 12, 13, 22, 23,
+        0, 1, 2, 16, 4, 5, 20, 24, 8, 9, 10, 18, 12, 13, 22, 25,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 26, 27, 28, 29,
+        0, 1, 2, 16, 4, 5, 6, 17, 8, 9, 10, 18, 26, 27, 28, 30,
+        0, 1, 2, 3, 4, 5, 20, 21, 8, 9, 10, 11, 26, 27, 31, 32,
+        0, 1, 2, 16, 4, 5, 20, 24, 8, 9, 10, 18, 26, 27, 31, 33,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 34, 10, 35, 12, 36, 14, 37,
+        0, 1, 2, 16, 4, 5, 6, 17, 8, 34, 10, 38, 12, 36, 14, 39,
+        0, 1, 2, 3, 4, 5, 20, 21, 8, 34, 10, 35, 12, 36, 22, 40,
+        0, 1, 2, 16, 4, 5, 20, 24, 8, 34, 10, 38, 12, 36, 22, 41,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 34, 10, 35, 26, 42, 28, 43,
+        0, 1, 2, 16, 4, 5, 6, 17, 8, 34, 10, 38, 26, 42, 28, 44,
+        0, 1, 2, 3, 4, 5, 20, 21, 8, 34, 10, 35, 26, 42, 31, 45,
+        0, 1, 2, 16, 4, 5, 20, 24, 8, 34, 10, 38, 26, 42, 31, 46
+    };
 
     private final Block targetBlock;
     private final String textureFolder;
@@ -221,18 +211,22 @@ public class HullPlatingBakedModel extends BakedModelWrapper<BakedModel> {
         boolean nw = n && w && isConnected(level, pos, side, selfState, pos.relative(up).relative(left));
 
         int mask = (n ? 1 : 0)
-                | (ne ? 2 : 0)
-                | (e ? 4 : 0)
-                | (se ? 8 : 0)
-                | (s ? 16 : 0)
-                | (sw ? 32 : 0)
-                | (w ? 64 : 0)
+                | (e ? 2 : 0)
+                | (s ? 4 : 0)
+                | (w ? 8 : 0)
+                | (ne ? 16 : 0)
+                | (se ? 32 : 0)
+                | (sw ? 64 : 0)
                 | (nw ? 128 : 0);
-        return MASK_TO_INDEX[mask];
+        return MKII_CTM_INDEX[mask & 255];
     }
 
     private boolean isConnected(BlockAndTintGetter level, BlockPos pos, Direction side,
                                 BlockState selfState, BlockPos neighborPos) {
+        BlockPos coverPos = neighborPos.relative(side);
+        if (level.getBlockState(coverPos).isSolidRender(level, coverPos)) {
+            return false;
+        }
         BlockState neighborState = level.getBlockState(neighborPos);
         if (neighborState.is(targetBlock)) {
             return true;

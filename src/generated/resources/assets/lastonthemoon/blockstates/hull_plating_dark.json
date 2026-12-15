@@ -1,54 +1,7 @@
 {
   "variants": {
-    "": [
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_00"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_01"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_02"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_03"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_04"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_05"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_06"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_07"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_08"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_09"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_10"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_11"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_12"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_13"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_14"
-      },
-      {
-        "model": "lastonthemoon:block/hull_plating_dark_15"
-      }
-    ]
+    "": {
+      "model": "lastonthemoon:block/hull_plating_dark"
+    }
   }
 }

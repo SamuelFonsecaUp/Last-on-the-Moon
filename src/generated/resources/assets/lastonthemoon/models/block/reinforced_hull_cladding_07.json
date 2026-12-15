@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "lastonthemoon:block/reinforced_hull_cladding_07"
-  }
-}
