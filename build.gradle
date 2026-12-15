@@ -282,6 +282,8 @@ tasks.withType(JavaCompile).configureEach {
 def updateBaseline = providers.gradleProperty('update_baseline').getOrElse('false').toBoolean()
 tasks.named('test', Test).configure {
     useJUnitPlatform()
+    maxParallelForks = 1
+    maxHeapSize = '1G'
     // Tests read baseline files from the repository (docs/baseline, src/generated).
     systemProperty 'lastonthemoon.projectDir', project.projectDir.absolutePath
     // Declared so that editing a baseline file reruns the tests instead of reusing a cached result.
