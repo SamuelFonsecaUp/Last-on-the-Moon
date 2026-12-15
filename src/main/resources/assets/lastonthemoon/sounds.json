@@ -1,0 +1,14 @@
+{
+  "block.airlock.open": {
+    "subtitle": "subtitles.lastonthemoon.airlock.open",
+    "sounds": [
+      "lastonthemoon:block/airlock_open"
+    ]
+  },
+  "block.airlock.close": {
+    "subtitle": "subtitles.lastonthemoon.airlock.close",
+    "sounds": [
+      "lastonthemoon:block/airlock_close"
+    ]
+  }
+}

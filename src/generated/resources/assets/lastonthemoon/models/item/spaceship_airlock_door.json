@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:builtin/entity",
   "textures": {
-    "layer0": "lastonthemoon:item/spaceship_airlock_door"
+    "particle": "lastonthemoon:block/spaceship_airlock_door"
   }
 }

@@ -106,6 +106,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.LUNAR_PANEL, "Painel Lunar");
             addBlock(ModBlocks.GEOTHERMAL_SIPHON, "Sifão Geotérmico Lunar");
             addBlock(ModBlocks.SPACESHIP_AIRLOCK_DOOR, "Porta Automática da Nave");
+            add("subtitles.lastonthemoon.airlock.open", "Comporta abre");
+            add("subtitles.lastonthemoon.airlock.close", "Comporta fecha");
             addBlock(ModBlocks.EMERGENCY_LOCKER, "Armário de Emergência");
             addBlock(ModBlocks.LUNAR_GLASS, "Vidro Lunar Reforçado");
             addBlock(ModBlocks.LUNAR_LOG, "Tronco Lunar");
@@ -314,6 +316,8 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(ModBlocks.LUNAR_PANEL, "Lunar Panel");
             addBlock(ModBlocks.GEOTHERMAL_SIPHON, "Lunar Geothermal Siphon");
             addBlock(ModBlocks.SPACESHIP_AIRLOCK_DOOR, "Spaceship Airlock Door");
+            add("subtitles.lastonthemoon.airlock.open", "Airlock opens");
+            add("subtitles.lastonthemoon.airlock.close", "Airlock closes");
             addBlock(ModBlocks.EMERGENCY_LOCKER, "Emergency Locker");
             addBlock(ModBlocks.FABRICATION_BENCH, "Fabrication Station");
             addBlock(ModBlocks.UPGRADE_BENCH, "Upgrade Bench");

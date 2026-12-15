@@ -325,14 +325,19 @@ public final class ModBlocks {
                     .sound(SoundType.METAL))
     );
 
-    public static final DeferredBlock<Block> SPACESHIP_AIRLOCK_DOOR = registerBlock(
+    public static final DeferredBlock<Block> SPACESHIP_AIRLOCK_DOOR = registerAnimatedBlock(
             "spaceship_airlock_door",
             () -> new com.samtche.lastonthemoon.block.SpaceshipAirlockDoorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(5.0F, 10.0F)
                     .requiresCorrectToolForDrops()
                     .noOcclusion()
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)),
+            LunaDesolate.id("geo/spaceship_airlock_door.geo.json"),
+            LunaDesolate.id("textures/block/spaceship_airlock_door.png"),
+            LunaDesolate.id("textures/block/spaceship_airlock_door_glowmask.png"),
+            LunaDesolate.id("animations/spaceship_airlock_door.animation.json"),
+            0.55F
     );
 
     public static final DeferredBlock<Block> EMERGENCY_LOCKER = registerAnimatedBlock(

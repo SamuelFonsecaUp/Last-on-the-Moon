@@ -2,11 +2,13 @@ package com.samtche.lastonthemoon.block;
 
 import com.mojang.serialization.MapCodec;
 import com.samtche.lastonthemoon.block.entity.SpaceshipAirlockDoorBlockEntity;
+import com.samtche.lastonthemoon.sound.AirlockSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -174,6 +176,14 @@ public class SpaceshipAirlockDoorBlock extends BaseEntityBlock {
         }
     }
 
+    /** Consume the block interaction before the held item can be used or placed. */
+    @Override
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
+                                            BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        useWithoutItem(state, level, pos, player, hit);
+        return ItemInteractionResult.sidedSuccess(level.isClientSide);
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide) {
@@ -188,6 +198,9 @@ public class SpaceshipAirlockDoorBlock extends BaseEntityBlock {
     }
 
     public static void setOpen(Level level, BlockPos lowerPos, BlockState lowerState, boolean open) {
+        if (level.isClientSide) {
+            return;
+        }
         if (lowerState.getValue(OPEN) != open) {
             level.setBlock(lowerPos, lowerState.setValue(OPEN, open), 3);
             BlockPos upperPos = lowerPos.above();
@@ -196,8 +209,8 @@ public class SpaceshipAirlockDoorBlock extends BaseEntityBlock {
                 level.setBlock(upperPos, upperState.setValue(OPEN, open), 3);
             }
             level.playSound(null, lowerPos,
-                    open ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE,
-                    SoundSource.BLOCKS, 0.8F, open ? 1.15F : 0.9F);
+                    AirlockSounds.resolve(open),
+                    SoundSource.BLOCKS, 0.22F, 1.0F);
         } else {
             level.setBlock(lowerPos, lowerState, 3);
         }

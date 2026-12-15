@@ -289,6 +289,7 @@ public final class ClientEvents {
                 com.samtche.lastonthemoon.registry.ModBlocks.ALLOY_SMELTER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.FABRICATION_BENCH.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.UPGRADE_BENCH.asItem(),
+                com.samtche.lastonthemoon.registry.ModBlocks.SPACESHIP_AIRLOCK_DOOR.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.EMERGENCY_LOCKER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.OXYGEN_SEALER.asItem(),
                 com.samtche.lastonthemoon.registry.ModBlocks.ELECTROLYZER.asItem(),

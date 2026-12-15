@@ -179,6 +179,8 @@
   "message.lastonthemoon.vacuum.no_ignition": "[VÁCUO] Ignição impossível sem atmosfera.",
   "message.lastonthemoon.vacuum.pressurize_bed": "[ALERTA] Pressurize o módulo antes de repousar ou definir respawn.",
   "message.lastonthemoon.vacuum.water_sublimated": "[VÁCUO] Água sublimou instantaneamente na baixa pressão.",
+  "subtitles.lastonthemoon.airlock.close": "Comporta fecha",
+  "subtitles.lastonthemoon.airlock.open": "Comporta abre",
   "tooltip.lastonthemoon.circuit_tier_1": "Circuito básico para máquinas iniciais e painéis lunares.",
   "tooltip.lastonthemoon.circuit_tier_2": "Circuito condutor com contatos dourados para sistemas de O2.",
   "tooltip.lastonthemoon.circuit_tier_3": "Circuito reforçado de liga de titânio para automação avançada.",

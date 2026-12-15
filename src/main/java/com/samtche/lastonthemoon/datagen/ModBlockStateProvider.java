@@ -164,8 +164,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("particle", modLoc("block/spaceship_airlock_door"));
         getVariantBuilder(ModBlocks.SPACESHIP_AIRLOCK_DOOR.get())
                 .forAllStates(state -> ConfiguredModel.builder().modelFile(airlockParticleModel).build());
-        itemModels().withExistingParent("spaceship_airlock_door", mcLoc("item/generated"))
-                .texture("layer0", modLoc("item/spaceship_airlock_door"));
+        itemModels().getBuilder("spaceship_airlock_door")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/spaceship_airlock_door"));
 
         ModelFile lockerParticleModel = models().getBuilder("block/emergency_locker")
                 .texture("particle", modLoc("block/emergency_locker"));
