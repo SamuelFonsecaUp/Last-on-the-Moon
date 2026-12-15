@@ -1,0 +1,24 @@
+{
+  "status": "proposta para integra\u00e7\u00e3o Java",
+  "active": {
+    "animation": "animation.hydrogen_generator.active",
+    "texture": "hydrogen_generator.png",
+    "glowmask": "hydrogen_generator_glowmask.png",
+    "particles": {
+      "optional": true,
+      "color": "#70E8EF",
+      "origin_model_units": [
+        0,
+        15.3,
+        0
+      ],
+      "rate_per_second": 3,
+      "size": "pequena"
+    }
+  },
+  "inactive": {
+    "animation": "animation.hydrogen_generator.idle",
+    "texture": "hydrogen_generator_off.png",
+    "glowmask": "hydrogen_generator_off_glowmask.png"
+  }
+}

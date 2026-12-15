@@ -552,17 +552,23 @@ public final class ModBlocks {
             LunaDesolate.id("animations/block/cosmic_collector.animation.json"),
             1.0F
     );
-    public static final DeferredBlock<Block> HYDROGEN_GENERATOR = registerBlock(
+    public static final DeferredBlock<Block> HYDROGEN_GENERATOR = registerAnimatedBlock(
             "hydrogen_generator",
             () -> new HydrogenGeneratorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL)
                     .strength(3.5F, 8.0F)
                     .requiresCorrectToolForDrops()
+                    .noOcclusion()
                     .lightLevel(state -> state.hasProperty(HydrogenGeneratorBlock.LIT) && state.getValue(HydrogenGeneratorBlock.LIT)
                             ? 10
                             : (state.hasProperty(SimpleMachineBlock.POWERED)
                                     && state.getValue(SimpleMachineBlock.POWERED) ? 5 : 0))
-                    .sound(SoundType.METAL))
+                    .sound(SoundType.METAL)),
+            LunaDesolate.id("geo/block/hydrogen_generator.geo.json"),
+            LunaDesolate.id("textures/block/hydrogen_generator.png"),
+            LunaDesolate.id("textures/block/hydrogen_generator_glowmask.png"),
+            LunaDesolate.id("animations/block/hydrogen_generator.animation.json"),
+            1.0F
     );
     public static final DeferredBlock<Block> CRIMSON_RTG_GENERATOR = registerAnimatedBlock(
             "crimson_rtg_generator",

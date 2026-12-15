@@ -9,15 +9,28 @@ import com.samtche.lastonthemoon.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.Nullable;
+import software.bernie.geckolib.animatable.GeoBlockEntity;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 /**
  * Tier 1/2 Active Generator — Hydrogen Generator:
  * Burns hydrogen_cell produced by the Electrolyzer to generate 80 FE/t.
  */
-public class HydrogenGeneratorBlockEntity extends AbstractMachineBlockEntity {
+public class HydrogenGeneratorBlockEntity extends AbstractMachineBlockEntity implements GeoBlockEntity {
+    private static final RawAnimation IDLE_ANIM = RawAnimation.begin().thenLoop("animation.hydrogen_generator.idle");
+    private static final RawAnimation ACTIVE_ANIM = RawAnimation.begin().thenLoop("animation.hydrogen_generator.active");
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private static final int FE_PER_TICK = 80;
     private static final int BURN_TIME_PER_CELL = 200;
 
@@ -80,5 +93,31 @@ public class HydrogenGeneratorBlockEntity extends AbstractMachineBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         burnTicks = tag.getInt("BurnTicks");
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        CompoundTag tag = super.getUpdateTag(registries);
+        saveAdditional(tag, registries);
+        return tag;
+    }
+
+    @Override
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        controllers.add(new AnimationController<>(this, "hydrogen_generator_controller", 5, state -> {
+            boolean lit = getBlockState().hasProperty(HydrogenGeneratorBlock.LIT)
+                    && getBlockState().getValue(HydrogenGeneratorBlock.LIT);
+            return state.setAndContinue(lit ? ACTIVE_ANIM : IDLE_ANIM);
+        }));
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 }

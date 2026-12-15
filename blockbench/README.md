@@ -11,6 +11,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 - `blockbench/emergency_locker/` — Armário de Emergência (`emergency_cabinet.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmask)
 - `blockbench/extraction_claw/` — Garra Extratora Tiers 1 a 6 (`extraction_claw_tier1..6.bbmodel`, `.json`, `.png` e `_glowmask.png`)
 - `blockbench/fabrication_bench/` — Estação de Fabricação 3x2x1 (`fabrication_bench.bbmodel`, `.geo.json`, `.animation.json`, texturas)
+- `blockbench/hydrogen_generator/` — Gerador a Hidrogênio (`hydrogen_generator.bbmodel`, `hydrogen_generator_off.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/lunar_light_panel/` — Painel de Luz LED Lunar (`industrial_lamp.bbmodel`, `industrial_lamp_off.bbmodel`, `.json`, `.geo.json`, `.png` e `_glowmask.png`)
 - `blockbench/oxygen_sealer/` — Selador de Oxigênio (`oxygen_sealer.bbmodel`, `oxygen_sealer_pressurizing.bbmodel`, `oxygen_sealer_unsealed.bbmodel`, `.geo.json`, `.animation.json`, texturas e glowmasks)
 - `blockbench/plasma_pistol/` — Pistola de Plasma (`plasma_pistol.bbmodel`, `.json`, `.png`)
@@ -21,7 +22,7 @@ Esta pasta organiza os arquivos editáveis (`.bbmodel`, texturas e exports) sepa
 1. Abra o **Blockbench** e vá em **File -> Open Model** (ou arraste o arquivo para a janela).
 2. Se a pasta tiver **`.bbmodel`** (ex.: `plasma_rifle.bbmodel`, `fabrication_bench.bbmodel`), abra o **`.bbmodel`** — ele já vem com os grupos, pivôs, texturas e animações completos.
 3. Para itens/blocos sem `.bbmodel` (ex.: `extraction_claw_tier1.json`), abra o `.json` normalmente e carregue a textura `.png` da mesma pasta se o Blockbench pedir.
-4. Para modelos **GeckoLib** (`alloy_smelter`, `fabrication_bench`, `upgrade_bench`, `emergency_locker`, `electrolyzer`, `electrostatic_separator`, `oxygen_sealer`, `cosmic_collector`, `crimson_rtg_generator`), certifique-se de ter o plugin **GeckoLib Animation Utils** instalado no Blockbench (**File -> Plugins**).
+4. Para modelos **GeckoLib** (`alloy_smelter`, `fabrication_bench`, `hydrogen_generator`, `upgrade_bench`, `emergency_locker`, `electrolyzer`, `electrostatic_separator`, `oxygen_sealer`, `cosmic_collector`, `crimson_rtg_generator`), certifique-se de ter o plugin **GeckoLib Animation Utils** instalado no Blockbench (**File -> Plugins**).
 
 ## Onde exportar para o mod
 O Minecraft/NeoForge lê apenas os arquivos exportados em `src/main/resources/assets/lastonthemoon/`:

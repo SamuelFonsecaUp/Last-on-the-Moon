@@ -1,0 +1,130 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.hydrogen_generator.idle": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "1.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.hydrogen_generator.activate": {
+      "loop": false,
+      "animation_length": 0.8,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              0,
+              -22.5,
+              0
+            ],
+            "0.4": [
+              0,
+              -90,
+              0
+            ],
+            "0.6": [
+              0,
+              -202.5,
+              0
+            ],
+            "0.8": [
+              0,
+              -360,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.hydrogen_generator.active": {
+      "loop": true,
+      "animation_length": 0.8,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.2": [
+              0,
+              -90,
+              0
+            ],
+            "0.4": [
+              0,
+              -180,
+              0
+            ],
+            "0.6": [
+              0,
+              -270,
+              0
+            ],
+            "0.8": [
+              0,
+              -360,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.hydrogen_generator.deactivate": {
+      "loop": false,
+      "animation_length": 1.0,
+      "bones": {
+        "turbine": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.25": [
+              0,
+              -157.5,
+              0
+            ],
+            "0.5": [
+              0,
+              -270,
+              0
+            ],
+            "0.75": [
+              0,
+              -337.5,
+              0
+            ],
+            "1.0": [
+              0,
+              -360,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

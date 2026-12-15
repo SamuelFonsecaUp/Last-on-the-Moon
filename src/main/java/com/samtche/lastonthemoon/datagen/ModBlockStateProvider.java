@@ -569,35 +569,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void registerHydrogenGenerator() {
-        ModelFile onModel = models().cube(
-                "hydrogen_generator",
-                modLoc("block/hydrogen_generator_bottom"),
-                modLoc("block/hydrogen_generator_top"),
-                modLoc("block/hydrogen_generator_front_on"),
-                modLoc("block/hydrogen_generator_back"),
-                modLoc("block/hydrogen_generator_side"),
-                modLoc("block/hydrogen_generator_side")
-        ).texture("particle", modLoc("block/hydrogen_generator_front_on"));
-
-        ModelFile offModel = models().cube(
-                "hydrogen_generator_off",
-                modLoc("block/hydrogen_generator_bottom"),
-                modLoc("block/hydrogen_generator_top"),
-                modLoc("block/hydrogen_generator_front_off"),
-                modLoc("block/hydrogen_generator_back"),
-                modLoc("block/hydrogen_generator_side"),
-                modLoc("block/hydrogen_generator_side")
-        ).texture("particle", modLoc("block/hydrogen_generator_front_off"));
-
-        getVariantBuilder(ModBlocks.HYDROGEN_GENERATOR.get()).forAllStates(state -> {
-            Direction dir = state.getValue(SimpleMachineBlock.FACING);
-            boolean lit = state.getValue(com.samtche.lastonthemoon.block.HydrogenGeneratorBlock.LIT);
-            return ConfiguredModel.builder()
-                    .modelFile(lit ? onModel : offModel)
-                    .rotationY(((int) dir.toYRot() + 180) % 360)
-                    .build();
-        });
-        simpleBlockItem(ModBlocks.HYDROGEN_GENERATOR.get(), offModel);
+        ModelFile hgenParticle = models().getBuilder("block/hydrogen_generator")
+                .texture("particle", modLoc("block/hydrogen_generator_front_on"));
+        getVariantBuilder(ModBlocks.HYDROGEN_GENERATOR.get())
+                .forAllStates(state -> ConfiguredModel.builder().modelFile(hgenParticle).build());
+        itemModels().getBuilder("hydrogen_generator")
+                .parent(new ModelFile.UncheckedModelFile("builtin/entity"))
+                .texture("particle", modLoc("block/hydrogen_generator_front_on"));
     }
 
     private void registerCrimsonRtg() {
