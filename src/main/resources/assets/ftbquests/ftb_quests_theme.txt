@@ -1,0 +1,86 @@
+[*]
+# Last on the Moon — S.V. Brasílis (Tema Aeroespacial)
+background:          ftblibrary:textures/gui/background_squares.png; color=#EE0B1220; tile_size=64
+chapter_panel_background:          hollow_rectangle:{{widget_border}}; round_edges + ftblibrary:textures/gui/background_squares.png; color=#F00E1626; padding=1
+key_reference_background:          ftblibrary:textures/gui/background_squares.png; color=#EE0B1220; tile_size=64
+selected_chapter_highlight_1: #6000E5FF
+selected_chapter_highlight_2: #2800E5FF
+
+text_color:          #E6F4FA
+hover_text_color:    #38BDF8
+disabled_text_color: #64748B
+
+widget_border:     #1E3A5F
+widget_background: #66060B14
+symbol_in:         #00E5FF
+symbol_out:        #0284C7
+
+button:                hollow_rectangle:{{widget_border}}
+panel:                 {{container_slot}}
+disabled_button:       hollow_rectangle:{{widget_border}}
+hover_button:          {{button}} + {{widget_background}}; padding=1
+context_menu:          hollow_rectangle:{{widget_border}}; round_edges + ftblibrary:textures/gui/background_squares.png; color=#F00E1626; padding=1
+scroll_bar_background: {{widget_background}}
+scroll_bar:            {{button}} + {{widget_background}}; padding=1
+container_slot:        {{button}}; padding=-1
+text_box:              part:minecraft:textures/gui/container/enchanting_table.png; pos=0,185,108,19; corner=6
+
+icon:                 none
+check_icon:           builtin
+add_icon:             builtin
+alert_icon:           ftbquests:textures/gui/alert.png
+support_icon:         ftblibrary:textures/icons/support.png
+wiki_icon:            ftbquests:textures/gui/info.png
+wiki_url:             -
+pin_icon_on:          ftbquests:textures/gui/pin.png; color=#00E5FF
+pin_icon_off:         ftbquests:textures/gui/pin.png; color=#94A3B8
+editor_icon_on:       ftbquests:textures/gui/editor.png
+editor_icon_off:      ftbquests:textures/gui/editor_white.png
+hidden_icon:          ftbquests:textures/gui/hidden.png; color=#94A3B8
+link_icon:            ftbquests:textures/gui/link.png; color=#38BDF8
+save_icon:            ftbquests:textures/gui/save.png
+settings_icon:        ftbquests:textures/gui/settings.png
+prefs_icon:           ftblibrary:icons/player
+close_icon:           ftbquests:textures/gui/close.png
+emergency_items_icon: ftbquests:textures/gui/emergency_items.png; color=#38BDF8
+guide_icon:           ftbquests:textures/gui/guide.png; color=#F59E0B
+modpack_icon:         lastonthemoon:textures/item/basic_eva_helmet.png
+reward_table_icon:    ftblibrary:icons/money_bag
+shop_icon:            ftbquests:textures/gui/shop.png; color=#F59E0B
+collect_rewards_icon: ftbquests:textures/gui/collect_rewards.png; color=#F59E0B
+lock_icon:            ftbquests:textures/gui/quest_locked.png
+delete_icon:          ftblibrary:icons/remove
+reload_icon:          ftblibrary:icons/refresh
+download_icon:        ftblibrary:icons/down
+edit_icon:            ftblibrary:icons/settings
+move_up_icon:         ftblibrary:icons/up
+move_down_icon:       ftblibrary:icons/down
+left_arrow:           ftblibrary:icons/left
+right_arrow:          ftblibrary:icons/right
+undo_icon:            ftblibrary:icons/undo
+redo_icon:            ftblibrary:icons/redo
+
+full_screen_quest:                  0
+tasks_text_color:                   #38BDF8
+rewards_text_color:                 #FBBF24
+quest_view_background:              {{context_menu}}
+quest_view_border:                  {{widget_border}}
+quest_view_title:                   #38BDF8
+quest_completed_color:              #C810B981
+quest_started_color:                #C800E5FF
+quest_not_started_color:            #9694A3B8
+quest_locked_color:                 #FF475569
+dependency_line_texture:            ftbquests:textures/gui/dependency.png
+dependency_line_completed_color:    #10B981
+dependency_line_uncompleted_color:  #88334155
+dependency_line_unavailable_color:  #551E293B
+dependency_line_requires_color:     #00E5FF
+dependency_line_required_for_color: #F59E0B
+dependency_line_selected_speed:     1.0
+dependency_line_unselected_speed:   0.0
+dependency_line_thickness:          0.17
+quest_spacing:                      1.0
+pinned_quest_size:                  0.75
+
+checkmark_task_active:   ftblibrary:icons/accept
+checkmark_task_inactive: ftblibrary:icons/accept_gray

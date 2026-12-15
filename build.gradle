@@ -50,6 +50,20 @@ repositories {
         name = "Jared's maven"
         url = "https://maven.blamejared.com/"
     }
+    maven {
+        name = "FTB Releases"
+        url = "https://maven.ftb.dev/releases"
+        content {
+            includeGroup("dev.ftb.mods")
+        }
+    }
+    maven {
+        name = "Architectury"
+        url = "https://maven.architectury.dev/"
+        content {
+            includeGroup("dev.architectury")
+        }
+    }
     exclusiveContent {
         forRepository {
             maven {
@@ -180,9 +194,12 @@ dependencies {
         localRuntime "maven.modrinth:sodium:mc1.21.1-0.6.13-neoforge"
         localRuntime "maven.modrinth:iris:1.8.12+1.21.1-neoforge"
 
-        // Category 1: Info & Progression (Jade + Patchouli)
+        // Category 1: Info & Progression (Jade + Patchouli + FTB Quests)
         localRuntime "maven.modrinth:jade:15.11.0+neoforge"
         localRuntime "maven.modrinth:patchouli:1.21.1-93-neoforge"
+        localRuntime "dev.ftb.mods:ftb-library-neoforge:2101.1.41"
+        localRuntime "dev.ftb.mods:ftb-teams-neoforge:2101.1.12"
+        localRuntime "dev.ftb.mods:ftb-quests-neoforge:2101.1.41"
 
         // Category 2: Base Building
         localRuntime "maven.modrinth:effortless-building:YxnBXtLv"
